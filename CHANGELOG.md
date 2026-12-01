@@ -4,6 +4,11 @@ All notable changes to the RunForge VS Code extension will be documented in this
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-01
+
+- fix(deps): resolve cross-spawn critical, 3 high advisories, and bump typescript-eslint (#31)
+- fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#32)
+
 ## [1.2.2] - 2026-10-01
 
 ### Fixed
