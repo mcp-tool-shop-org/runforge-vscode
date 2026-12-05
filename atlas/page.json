@@ -41,21 +41,23 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 6,
+      "assigned": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
-      "removed": 0
+      "parts": 1,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 6 files changed content.",
+        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "7bda38cbdeded3f577e98b7ce438ae6bc574524a",
-      "generatedAt": "2026-11-11T22:38:57.891Z"
+      "commit": "653a49c67d5bd14a2a3e292d6ab0ae02265e0de3",
+      "generatedAt": "2026-12-05T18:09:53.797Z"
     },
     "unchanged": true
   },
@@ -64,7 +66,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "653a49c67d5bd14a2a3e292d6ab0ae02265e0de3",
+  "commit": "3374392253a436bf91981f8659cd6c4615db3e21",
   "defaultBranch": "main",
   "derived": "10 parts, mostly TypeScript (90 files), Python (45), JavaScript (3), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
@@ -336,9 +338,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:09:53.797Z",
+  "generatedAt": "2026-12-05T19:36:22.953Z",
   "limits": [
     "1 write and 9 reads use paths built at run time and are not named here.",
     "21 writes and 31 reads go to a path their caller passes, not to this repository.",
