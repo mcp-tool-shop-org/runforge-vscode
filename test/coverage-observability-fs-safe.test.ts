@@ -233,6 +233,17 @@ describe('fs-safe (coverage)', () => {
       expect(msg).toBe('No runs yet. Run a training to generate runs.');
     });
 
+    it('names the indexed run (not "No runs yet") for a missing run.json inside .ml', () => {
+      const msg = getActionableMessage({
+        code: 'NOT_FOUND',
+        message: 'x',
+        path: path.join(root, '.ml', 'runs', '20260101-000000-deadbeef', 'run.json'),
+      });
+      expect(msg).not.toBe('No runs yet. Run a training to generate runs.');
+      expect(msg).toContain('run.json is missing');
+      expect(msg).toContain('20260101-000000-deadbeef');
+    });
+
     it('names the file for NOT_FOUND outside .ml', () => {
       const msg = getActionableMessage({
         code: 'NOT_FOUND',

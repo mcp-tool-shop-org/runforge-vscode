@@ -315,9 +315,12 @@ describe('view-latest commands (coverage)', () => {
         expect(h.showInformationMessage).not.toHaveBeenCalled();
       });
 
-      it('rejects (nothing is opened) when run.json is corrupt: no friendly message exists for this case', async () => {
+      it('shows a friendly error (no throw, nothing opened) when run.json is corrupt JSON', async () => {
         await makeRun('run-1', { 'run.json': '{ not json' });
-        await expect(spec.run()).rejects.toThrow(SyntaxError);
+        await expect(spec.run()).resolves.toBeUndefined();
+        expect(h.showErrorMessage).toHaveBeenCalledWith(
+          expect.stringContaining('run.json is corrupted')
+        );
         expect(h.showTextDocument).not.toHaveBeenCalled();
       });
     }
@@ -340,13 +343,16 @@ describe('view-latest commands (coverage)', () => {
       expect(h.showWarningMessage).not.toHaveBeenCalled();
     });
 
-    it('rejects without opening anything when the artifact itself is corrupt JSON', async () => {
-      // Known gap, recorded rather than endorsed: the command has no try/catch,
-      // so VS Code shows its generic command-failed toast instead of a message.
+    it('shows a friendly error (no throw) when the artifact itself is corrupt JSON', async () => {
+      // The command now guards JSON.parse: a malformed artifact yields a
+      // file-specific showErrorMessage instead of an unhandled SyntaxError.
       const files = spec.subdir === '' ? { [spec.file]: '{ broken' } : {};
       const sub = spec.subdir === '' ? {} : { [spec.file]: '{ broken' };
       await makeRun('run-1', files, sub);
-      await expect(spec.run()).rejects.toThrow(SyntaxError);
+      await expect(spec.run()).resolves.toBeUndefined();
+      expect(h.showErrorMessage).toHaveBeenCalledWith(
+        expect.stringContaining(`${spec.file} is corrupted`)
+      );
       expect(h.showTextDocument).not.toHaveBeenCalled();
       expect(h.channel.appendLine).not.toHaveBeenCalled();
     });

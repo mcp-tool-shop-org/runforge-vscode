@@ -44,6 +44,32 @@ function readJsonSafe<T>(filePath: string): T | null {
 }
 
 /**
+ * Render a path relative to the workspace root, using forward slashes, so the
+ * exported Markdown never leaks a machine-specific absolute path (drive letter,
+ * `/home/...`, `/Users/...`).
+ *
+ * - A path inside the workspace becomes a workspace-relative posix path
+ *   (e.g. `.ml/runs/<id>/artifacts/model.pkl`).
+ * - A path outside the workspace (e.g. a dataset on another volume) is reduced
+ *   to its basename — the machine-specific prefix is redacted rather than
+ *   written verbatim. `path.relative` would otherwise emit `../../..`-style
+ *   traversals that still encode the absolute layout.
+ * - A path that is already relative is normalised to forward slashes and
+ *   returned unchanged.
+ */
+function toWorkspaceRelativePosix(targetPath: string, workspaceRoot: string): string {
+  if (!path.isAbsolute(targetPath)) {
+    return targetPath.replace(/\\/g, '/');
+  }
+  const rel = path.relative(workspaceRoot, targetPath);
+  // Outside the workspace (empty, absolute, or climbing out) → redact to basename.
+  if (rel === '' || path.isAbsolute(rel) || rel.startsWith('..')) {
+    return path.basename(targetPath);
+  }
+  return rel.replace(/\\/g, '/');
+}
+
+/**
  * Build the markdown content from run data.
  *
  * All user-controlled strings (class labels, artifact names, filenames) are
@@ -54,8 +80,12 @@ function buildMarkdown(
   metadata: RunMetadata,
   metricsV1: MetricsV1 | null,
   interpIndex: InterpIndex | null,
-  runDir: string
+  runDir: string,
+  workspaceRoot: string
 ): string {
+  // Render the run directory relative to the workspace so artifact rows never
+  // embed an absolute local/home path.
+  const runDirRel = toWorkspaceRelativePosix(runDir, workspaceRoot);
   const lines: string[] = [];
 
   // Title
@@ -83,7 +113,9 @@ function buildMarkdown(
   lines.push('');
   lines.push(`| Field | Value |`);
   lines.push(`|-------|-------|`);
-  lines.push(`| Path | \`${escapeTableCell(metadata.dataset.path)}\` |`);
+  // Relativize/redact the dataset path so an absolute local/home path never
+  // leaks into the exported file.
+  lines.push(`| Path | \`${escapeTableCell(toWorkspaceRelativePosix(metadata.dataset.path, workspaceRoot))}\` |`);
   lines.push(`| SHA-256 | \`${escapeTableCell(metadata.dataset.fingerprint_sha256.slice(0, 16))}...\` |`);
   lines.push('');
 
@@ -179,7 +211,9 @@ function buildMarkdown(
   lines.push(`| File | Path |`);
   lines.push(`|------|------|`);
   if (metadata.artifacts?.model_pkl) {
-    lines.push(`| Model | \`${escapeTableCell(metadata.artifacts.model_pkl)}\` |`);
+    // Relativize defensively: the schema stores this relative-from-run-dir, but
+    // redacting any absolute prefix keeps the "no absolute path" guarantee.
+    lines.push(`| Model | \`${escapeTableCell(toWorkspaceRelativePosix(metadata.artifacts.model_pkl, workspaceRoot))}\` |`);
   }
 
   // List files in the run directory.
@@ -193,8 +227,9 @@ function buildMarkdown(
       }
       const stat = fs.statSync(path.join(runDir, file));
       if (stat.isFile()) {
-        // path.posix.join: rendered output is OS-stable; path.join above is for IO.
-        lines.push(`| ${escapeTableCell(file)} | \`${escapeTableCell(path.posix.join(runDir, file))}\` |`);
+        // Workspace-relative + posix: rendered output is OS-stable and carries
+        // no absolute local/home prefix. path.join above is for IO only.
+        lines.push(`| ${escapeTableCell(file)} | \`${escapeTableCell(path.posix.join(runDirRel, file))}\` |`);
       }
     }
     // Check artifacts subdirectory
@@ -202,7 +237,7 @@ function buildMarkdown(
     if (fs.existsSync(artifactsDir)) {
       const artifactFiles = fs.readdirSync(artifactsDir);
       for (const file of artifactFiles) {
-        lines.push(`| artifacts/${escapeTableCell(file)} | \`${escapeTableCell(path.posix.join(runDir, 'artifacts', file))}\` |`);
+        lines.push(`| artifacts/${escapeTableCell(file)} | \`${escapeTableCell(path.posix.join(runDirRel, 'artifacts', file))}\` |`);
       }
     }
   } catch (err) {
@@ -266,7 +301,7 @@ export async function exportLatestRunAsMarkdown(): Promise<void> {
   const interpIndex = readJsonSafe<InterpIndex>(path.join(runDir, 'artifacts', ARTIFACT_FILENAMES.INTERPRETABILITY_INDEX_V1_JSON));
 
   // Build and write
-  const markdown = buildMarkdown(metadata, metricsV1, interpIndex, runDir);
+  const markdown = buildMarkdown(metadata, metricsV1, interpIndex, runDir, workspaceRoot);
   const summaryPath = path.join(runDir, 'run-summary.md');
   fs.writeFileSync(summaryPath, markdown, 'utf-8');
 

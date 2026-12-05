@@ -481,6 +481,23 @@ describe('export markdown and metadata (coverage)', () => {
       if (!result.ok) expect(result.message).toMatch(/^run\.json is corrupted\./);
     });
 
+    it('reports a SPECIFIC missing-run.json diagnostic (not "No runs yet") when an indexed run has no run.json', async () => {
+      // Index points at run-1, but its run.json never landed (or was deleted).
+      // This is NOT the empty-workspace case: a run IS indexed. The old code
+      // collapsed this NOT_FOUND into the misleading "No runs yet" because the
+      // missing path contains ".ml".
+      await writeIndex(['run-1']);
+      // Deliberately do NOT call writeRun — no run.json on disk for run-1.
+      const result = await getLatestRunMetadataSafe(root);
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.message).not.toBe('No runs yet. Run a training to generate runs.');
+        expect(result.message).toContain('run.json is missing');
+        // The diagnostic identifies the specific indexed run.
+        expect(result.message).toContain('run-1');
+      }
+    });
+
     it('returns the latest run metadata when everything is intact', async () => {
       await writeIndex(['run-1', 'run-2']);
       await writeRun('run-2');

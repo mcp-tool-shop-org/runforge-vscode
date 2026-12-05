@@ -10,7 +10,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { getLatestRunDir } from './fs-safe.js';
+import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 import { ARTIFACT_FILENAMES, type LinearCoefficients } from '../types.js';
 
@@ -110,9 +110,14 @@ export function formatLinearCoefficients(artifact: LinearCoefficients): string {
  * Open linear_coefficients.v1.json in editor with formatted preview
  */
 export async function openLinearCoefficientsInEditor(artifactPath: string): Promise<void> {
-  // Read and parse the artifact
-  const content = fs.readFileSync(artifactPath, 'utf-8');
-  const artifact = JSON.parse(content) as LinearCoefficients;
+  // Read and parse the artifact. A malformed artifact yields a friendly,
+  // file-specific error instead of an unhandled SyntaxError.
+  const parsed = readJsonFileSync<LinearCoefficients>(artifactPath);
+  if (!parsed.ok) {
+    vscode.window.showErrorMessage(getActionableMessage(parsed.error));
+    return;
+  }
+  const artifact = parsed.value;
   const formatted = formatLinearCoefficients(artifact);
 
   // Show in output channel for nice formatting
@@ -166,8 +171,13 @@ export async function viewLatestLinearCoefficients(): Promise<void> {
     // Check run.json to see if this run has linear coefficients
     const runJsonPath = path.join(latestRunDir, ARTIFACT_FILENAMES.RUN_JSON);
     if (fs.existsSync(runJsonPath)) {
-      const runJson = JSON.parse(fs.readFileSync(runJsonPath, 'utf-8'));
-      if (!runJson.linear_coefficients_schema_version) {
+      const runJsonResult = readJsonFileSync<{ linear_coefficients_schema_version?: string }>(runJsonPath);
+      if (!runJsonResult.ok) {
+        // Corrupt run.json: friendly error instead of an unhandled SyntaxError.
+        vscode.window.showErrorMessage(getActionableMessage(runJsonResult.error));
+        return;
+      }
+      if (!runJsonResult.value.linear_coefficients_schema_version) {
         vscode.window.showInformationMessage(
           'Linear coefficients are not available for this run. ' +
           'Only LogisticRegression and LinearSVC models support coefficient extraction.'

@@ -188,3 +188,105 @@ describe('export-markdown end-to-end escape coverage', () => {
     expect(md).not.toContain('dog\\|');
   });
 });
+
+describe('export-markdown path redaction (no absolute paths)', () => {
+  let tmpDir: string;
+  let workspaceRoot: string;
+  let runDir: string;
+  let summaryPath: string;
+
+  beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'runforge-md-abs-'));
+    workspaceRoot = tmpDir;
+    runDir = path.join(workspaceRoot, '.ml', 'runs', '20260424-120000-abc12345');
+    fs.mkdirSync(path.join(runDir, 'artifacts'), { recursive: true });
+    summaryPath = path.join(runDir, 'run-summary.md');
+  });
+
+  afterEach(() => {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  async function runExport(): Promise<string> {
+    const vscode = await import('vscode');
+    (vscode.workspace as { workspaceFolders: unknown }).workspaceFolders = [
+      { uri: { fsPath: workspaceRoot } },
+    ];
+    await exportLatestRunAsMarkdown();
+    return fs.readFileSync(summaryPath, 'utf-8');
+  }
+
+  function writeRunWithDatasetPath(datasetPath: string): void {
+    const runJson = {
+      run_id: '20260424-120000-abc12345',
+      runforge_version: '0.3.6.0',
+      schema_version: 'run.v0.3.6',
+      created_at: '2026-04-24T12:00:00+00:00',
+      label_column: 'target',
+      num_samples: 10,
+      num_features: 2,
+      dropped_rows_missing_values: 0,
+      dataset: { path: datasetPath, fingerprint_sha256: 'a'.repeat(64) },
+      artifacts: { model_pkl: 'artifacts/model.pkl' },
+      metrics: { accuracy: 0.95, num_samples: 10, num_features: 2 },
+    };
+    fs.writeFileSync(path.join(runDir, 'run.json'), JSON.stringify(runJson));
+    // A real artifact file so the Artifacts table lists a run-dir path.
+    fs.writeFileSync(path.join(runDir, 'artifacts', 'model.pkl'), 'binary');
+
+    const outputsDir = path.join(workspaceRoot, '.ml', 'outputs');
+    fs.mkdirSync(outputsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(outputsDir, 'index.json'),
+      JSON.stringify({
+        schema_version: 'index.v1',
+        runs: [
+          {
+            run_id: '20260424-120000-abc12345',
+            created_at: '2026-04-24T12:00:00+00:00',
+            dataset_fingerprint: 'a'.repeat(64),
+            label_column: 'target',
+            run_dir: '.ml/runs/20260424-120000-abc12345',
+            model_pkl: 'runs/20260424-120000-abc12345/artifacts/model.pkl',
+          },
+        ],
+      })
+    );
+  }
+
+  it('writes no absolute drive-letter / home / Users path and keeps references workspace-relative', async () => {
+    // An absolute dataset path on a different volume/home — the kind of value
+    // that previously leaked verbatim into the exported Markdown.
+    const absDataset =
+      process.platform === 'win32'
+        ? 'D:\\datasets\\customers\\train.csv'
+        : '/home/analyst/datasets/customers/train.csv';
+    writeRunWithDatasetPath(absDataset);
+
+    const md = await runExport();
+
+    // No machine-specific absolute prefixes anywhere in the document.
+    expect(md).not.toMatch(/[A-Za-z]:[\\/]/); // Windows drive-letter path
+    expect(md).not.toContain('/home/');
+    expect(md).not.toContain('/Users/');
+    expect(md).not.toContain('\\Users\\');
+    // The temp workspace root itself must not appear.
+    expect(md).not.toContain(workspaceRoot);
+
+    // The dataset is redacted to its basename (machine prefix stripped).
+    expect(md).toContain('train.csv');
+    expect(md).not.toContain('datasets/customers');
+    expect(md).not.toContain('datasets\\customers');
+
+    // Artifact rows reference the run via a workspace-relative posix path.
+    expect(md).toContain('.ml/runs/20260424-120000-abc12345/artifacts/model.pkl');
+  });
+
+  it('keeps an already-relative dataset path as a relative reference', async () => {
+    writeRunWithDatasetPath('data/train.csv');
+    const md = await runExport();
+    expect(md).toContain('data/train.csv');
+    expect(md).not.toMatch(/[A-Za-z]:[\\/]/);
+    expect(md).not.toContain(workspaceRoot);
+  });
+});

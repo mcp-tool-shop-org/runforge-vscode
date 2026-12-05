@@ -8,7 +8,7 @@ import * as vscode from 'vscode';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { ARTIFACT_FILENAMES, type MetricsV1 } from '../types.js';
-import { getLatestRunDir } from './fs-safe.js';
+import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 
 /**
@@ -100,9 +100,14 @@ function formatPercent(value: number): string {
  * Open metrics.v1.json in editor with formatted preview
  */
 export async function openMetricsV1InEditor(metricsPath: string): Promise<void> {
-  // Create a virtual document with formatted content
-  const content = fs.readFileSync(metricsPath, 'utf-8');
-  const metrics = JSON.parse(content) as MetricsV1;
+  // Read and parse the metrics file. A malformed file yields a friendly,
+  // file-specific error instead of an unhandled SyntaxError.
+  const parsed = readJsonFileSync<MetricsV1>(metricsPath);
+  if (!parsed.ok) {
+    vscode.window.showErrorMessage(getActionableMessage(parsed.error));
+    return;
+  }
+  const metrics = parsed.value;
   const formatted = formatMetricsV1(metrics);
 
   // Show in output channel for nice formatting
