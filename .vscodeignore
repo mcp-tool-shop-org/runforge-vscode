@@ -14,6 +14,8 @@ node_modules/**
 eslint-rules/**
 tsconfig.json
 vitest.config.ts
+atlas/**
+codecov.yml
 **/*.map
 **/*.ts
 !dist/**

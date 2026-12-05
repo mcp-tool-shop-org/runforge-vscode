@@ -9,7 +9,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { getLatestRunDir } from './fs-safe.js';
+import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 import { ARTIFACT_FILENAMES, type InterpretabilityIndex } from '../types.js';
 
@@ -118,9 +118,14 @@ export function formatInterpretabilityIndex(index: InterpretabilityIndex, runDir
  * Open interpretability.index.v1.json in editor with formatted preview
  */
 export async function openInterpretabilityIndexInEditor(artifactPath: string, runDir: string): Promise<void> {
-  // Read and parse the index
-  const content = fs.readFileSync(artifactPath, 'utf-8');
-  const index = JSON.parse(content) as InterpretabilityIndex;
+  // Read and parse the index. A malformed index yields a friendly,
+  // file-specific error instead of an unhandled SyntaxError.
+  const parsed = readJsonFileSync<InterpretabilityIndex>(artifactPath);
+  if (!parsed.ok) {
+    vscode.window.showErrorMessage(getActionableMessage(parsed.error));
+    return;
+  }
+  const index = parsed.value;
   const formatted = formatInterpretabilityIndex(index, runDir);
 
   // Show in output channel for nice formatting

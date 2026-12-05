@@ -4,8 +4,12 @@
  */
 
 import type { Preset, PresetId } from '../types.js';
-import stdTrain from './std-train.json' with { type: 'json' };
-import hqTrain from './hq-train.json' with { type: 'json' };
+// Plain JSON imports (resolveJsonModule). Import attributes (`with { type:
+// 'json' }`) require module=node18/nodenext/esnext; the project tsconfig uses
+// module=Node16, which rejects them (TS2823). A bare default import type-checks
+// under Node16 and is bundled correctly by esbuild (npm run compile).
+import stdTrain from './std-train.json';
+import hqTrain from './hq-train.json';
 
 /** All available presets (locked for Phase 1) */
 const PRESETS: Map<PresetId, Preset> = new Map([

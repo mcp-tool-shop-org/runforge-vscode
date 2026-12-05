@@ -7,7 +7,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { getLatestRunDir } from './fs-safe.js';
+import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 import { ARTIFACT_FILENAMES, type FeatureImportance } from '../types.js';
 
@@ -77,9 +77,14 @@ export function formatFeatureImportance(artifact: FeatureImportance): string {
  * Open feature_importance.v1.json in editor with formatted preview
  */
 export async function openFeatureImportanceInEditor(artifactPath: string): Promise<void> {
-  // Read and parse the artifact
-  const content = fs.readFileSync(artifactPath, 'utf-8');
-  const artifact = JSON.parse(content) as FeatureImportance;
+  // Read and parse the artifact. A malformed artifact yields a friendly,
+  // file-specific error instead of an unhandled SyntaxError.
+  const parsed = readJsonFileSync<FeatureImportance>(artifactPath);
+  if (!parsed.ok) {
+    vscode.window.showErrorMessage(getActionableMessage(parsed.error));
+    return;
+  }
+  const artifact = parsed.value;
   const formatted = formatFeatureImportance(artifact);
 
   // Show in output channel for nice formatting
@@ -133,8 +138,13 @@ export async function viewLatestFeatureImportance(): Promise<void> {
     // Check run.json to see if this run has feature importance
     const runJsonPath = path.join(latestRunDir, ARTIFACT_FILENAMES.RUN_JSON);
     if (fs.existsSync(runJsonPath)) {
-      const runJson = JSON.parse(fs.readFileSync(runJsonPath, 'utf-8'));
-      if (!runJson.feature_importance_schema_version) {
+      const runJsonResult = readJsonFileSync<{ feature_importance_schema_version?: string }>(runJsonPath);
+      if (!runJsonResult.ok) {
+        // Corrupt run.json: friendly error instead of an unhandled SyntaxError.
+        vscode.window.showErrorMessage(getActionableMessage(runJsonResult.error));
+        return;
+      }
+      if (!runJsonResult.value.feature_importance_schema_version) {
         vscode.window.showInformationMessage(
           'Feature importance is not available for this run. ' +
           'Only RandomForest models support feature importance in v1.'

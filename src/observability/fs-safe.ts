@@ -63,6 +63,63 @@ export function getLatestRunDir(workspaceRoot: string): string | null {
 }
 
 /**
+ * Synchronously read and parse a JSON file, returning a structured result
+ * instead of throwing.
+ *
+ * The observability "view latest ..." commands read run.json and their artifact
+ * files synchronously (callers are not async at the parse site). A malformed
+ * file previously propagated a raw `SyntaxError` out of the command, which VS
+ * Code surfaces as a generic "command failed" toast. Routing those reads
+ * through this helper lets each command show a friendly, file-specific error
+ * instead. Mirrors the async {@link readJsonFile} error taxonomy.
+ */
+export function readJsonFileSync<T>(filePath: string): SafeResult<T> {
+  let content: string;
+  try {
+    content = fsSync.readFileSync(filePath, 'utf-8');
+  } catch (readError) {
+    if (readError instanceof Error && 'code' in readError && readError.code === 'ENOENT') {
+      return {
+        ok: false,
+        error: {
+          code: 'NOT_FOUND',
+          message: `File not found`,
+          path: filePath,
+          recoveryHint: 'Run a training first to generate this file.',
+          retryable: false,
+        },
+      };
+    }
+    return {
+      ok: false,
+      error: {
+        code: 'READ_ERROR',
+        message: `Failed to read file`,
+        path: filePath,
+        retryable: true,
+        originalError: readError instanceof Error ? readError : undefined,
+      },
+    };
+  }
+
+  try {
+    return { ok: true, value: JSON.parse(content) as T };
+  } catch (parseError) {
+    return {
+      ok: false,
+      error: {
+        code: 'CORRUPT_JSON',
+        message: `Invalid JSON in file`,
+        path: filePath,
+        recoveryHint: 'Check the file for syntax errors or restore from backup.',
+        retryable: false,
+        originalError: parseError instanceof Error ? parseError : undefined,
+      },
+    };
+  }
+}
+
+/**
  * Check if a path exists
  */
 export async function exists(filePath: string): Promise<boolean> {
@@ -219,6 +276,20 @@ export function formatError(error: SafeError): string {
 export function getActionableMessage(error: SafeError): string {
   switch (error.code) {
     case 'NOT_FOUND':
+      // A missing run.json for a run that IS indexed is NOT the "no runs yet"
+      // case — the index points at a run whose metadata is gone. Surface a
+      // specific diagnostic that names the run instead of the misleading
+      // "No runs yet" (which only fits a genuinely empty workspace, i.e. the
+      // `.ml` root or index.json itself being absent).
+      if (path.basename(error.path) === ARTIFACT_FILENAMES.RUN_JSON) {
+        const runId = path.basename(path.dirname(error.path));
+        return (
+          `run.json is missing for run ${runId}. ` +
+          `The run is indexed but its metadata file was not found — ` +
+          `the run may have been partially deleted. ` +
+          `Run "RunForge: Recover Index" to reconcile the run list.`
+        );
+      }
       if (error.path.includes(WORKSPACE_PATHS.ML_ROOT)) {
         return 'No runs yet. Run a training to generate runs.';
       }
