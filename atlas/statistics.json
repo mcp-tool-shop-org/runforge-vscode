@@ -65,7 +65,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "eslint-rules",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -83,7 +83,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "python",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -115,7 +115,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "root",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -131,7 +131,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -144,12 +144,12 @@
           "test"
         ]
       },
-      "cohesion": 1,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 28,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -162,10 +162,10 @@
       },
       "cohesion": null,
       "cohesionDropped": false,
-      "confidence": "full",
+      "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 30,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     }
   ],
@@ -173,198 +173,63 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 35,
-        "path": ".eslintrc.json"
-      },
-      {
-        "commits": 1,
-        "lines": 13,
-        "path": ".github/CODEOWNERS"
-      },
-      {
-        "commits": 1,
-        "lines": 100,
-        "path": ".github/ISSUE_TEMPLATE/bug_report.yml"
-      },
-      {
-        "commits": 1,
-        "lines": 11,
-        "path": ".github/ISSUE_TEMPLATE/config.yml"
-      },
-      {
-        "commits": 1,
-        "lines": 49,
-        "path": ".github/ISSUE_TEMPLATE/feature_request.yml"
-      },
-      {
-        "commits": 1,
-        "lines": 34,
-        "path": ".github/ISSUE_TEMPLATE/question.yml"
-      },
-      {
-        "commits": 1,
-        "lines": 27,
-        "path": ".github/PULL_REQUEST_TEMPLATE.md"
-      },
-      {
-        "commits": 24,
-        "lines": 438,
+        "commits": 19,
+        "lines": 354,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 10,
-        "lines": 26,
+        "commits": 7,
+        "lines": 14,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 9,
-        "lines": 57,
+        "commits": 8,
+        "lines": 44,
         "path": ".github/workflows/publish.yml"
       },
       {
-        "commits": 4,
-        "lines": 6,
-        "path": ".gitignore"
-      },
-      {
-        "commits": 1,
-        "lines": 43,
-        "path": ".vscode-test.mjs"
-      },
-      {
-        "commits": 7,
-        "lines": 39,
-        "path": ".vscodeignore"
-      },
-      {
-        "commits": 12,
-        "lines": 392,
+        "commits": 3,
+        "lines": 53,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 2,
-        "lines": 43,
-        "path": "CLAUDE.md"
-      },
-      {
-        "commits": 3,
-        "lines": 305,
-        "path": "CONTRACT-PHASE-4.md"
-      },
-      {
-        "commits": 3,
-        "lines": 781,
+        "commits": 1,
+        "lines": 14,
         "path": "README.es.md"
       },
       {
-        "commits": 3,
-        "lines": 723,
+        "commits": 1,
+        "lines": 14,
         "path": "README.fr.md"
       },
       {
-        "commits": 3,
-        "lines": 1055,
+        "commits": 1,
+        "lines": 328,
         "path": "README.hi.md"
       },
       {
-        "commits": 3,
-        "lines": 708,
+        "commits": 1,
+        "lines": 14,
         "path": "README.it.md"
       },
       {
-        "commits": 3,
-        "lines": 642,
+        "commits": 1,
+        "lines": 14,
         "path": "README.ja.md"
       },
       {
-        "commits": 8,
-        "lines": 81,
-        "path": "README.md"
-      },
-      {
-        "commits": 3,
-        "lines": 683,
+        "commits": 1,
+        "lines": 14,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 3,
-        "lines": 555,
+        "commits": 1,
+        "lines": 14,
         "path": "README.zh.md"
       },
       {
-        "commits": 2,
-        "lines": 59,
-        "path": "SCORECARD.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "SHIP_GATE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 25,
-        "path": "assets/activity-icon.svg"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "assets/glyph-256.png"
-      },
-      {
-        "commits": 1,
-        "lines": 17,
-        "path": "assets/glyph-spark.svg"
-      },
-      {
-        "commits": 1,
-        "lines": 54,
-        "path": "assets/glyph.svg"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "assets/hero-spark-master.png"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "assets/hero-spark.png"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "assets/hero-spark.webp"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "assets/icon.png"
-      },
-      {
-        "commits": 1,
-        "lines": 90,
-        "path": "assets/marketplace/STORYBOARDS.md"
-      },
-      {
-        "commits": 1,
-        "lines": 27,
-        "path": "assets/walkthrough/01-open-workspace.svg"
-      },
-      {
-        "commits": 1,
-        "lines": 37,
-        "path": "assets/walkthrough/02-train-model.svg"
-      },
-      {
-        "commits": 1,
-        "lines": 28,
-        "path": "assets/walkthrough/03-inspect-results.svg"
-      },
-      {
-        "commits": 12,
-        "lines": 390,
+        "commits": 13,
+        "lines": 402,
         "path": "atlas/README.md"
       },
       {
@@ -373,18 +238,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 12,
-        "lines": 1574,
+        "commits": 13,
+        "lines": 1611,
         "path": "atlas/page.json"
       },
       {
-        "commits": 12,
-        "lines": 3012,
+        "commits": 13,
+        "lines": 3066,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 12,
-        "lines": 16378,
+        "commits": 13,
+        "lines": 16384,
         "path": "atlas/structure.json"
       },
       {
@@ -393,198 +258,18 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 3,
-        "lines": 413,
-        "path": "docs/CONTRACTS.md"
-      },
-      {
-        "commits": 2,
-        "lines": 188,
-        "path": "docs/GITHUB_DISCUSSION_v1.0.1.md"
-      },
-      {
-        "commits": 2,
-        "lines": 39,
-        "path": "docs/MARKETPLACE_NOTE_v1.0.1.md"
-      },
-      {
-        "commits": 1,
-        "lines": 185,
-        "path": "docs/PHASE-3.3-ACCEPTANCE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 164,
-        "path": "docs/PHASE-3.4-ACCEPTANCE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 170,
-        "path": "docs/PHASE-3.5-ACCEPTANCE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 176,
-        "path": "docs/PHASE-3.6-ACCEPTANCE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 17,
-        "path": "docs/RELEASE-PROVENANCE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 47,
-        "path": "eslint-rules/README.md"
-      },
-      {
-        "commits": 1,
-        "lines": 119,
-        "path": "eslint-rules/no-shadow-canonical-types.js"
-      },
-      {
         "commits": 8,
-        "lines": 15322,
+        "lines": 12918,
         "path": "package-lock.json"
       },
       {
-        "commits": 15,
-        "lines": 281,
+        "commits": 6,
+        "lines": 82,
         "path": "package.json"
       },
       {
-        "commits": 1,
-        "lines": 6,
-        "path": "python/ml_runner/__init__.py"
-      },
-      {
-        "commits": 1,
-        "lines": 11,
-        "path": "python/ml_runner/cli.py"
-      },
-      {
-        "commits": 1,
-        "lines": 58,
-        "path": "python/ml_runner/contracts/cancelled.schema.v1.0.0.json"
-      },
-      {
-        "commits": 1,
-        "lines": 149,
-        "path": "python/ml_runner/contracts/events.schema.v1.json"
-      },
-      {
-        "commits": 2,
-        "lines": 66,
-        "path": "python/ml_runner/contracts/index-orphan.schema.v1.0.0.json"
-      },
-      {
-        "commits": 1,
-        "lines": 102,
-        "path": "python/ml_runner/contracts/index.schema.v1.0.0.json"
-      },
-      {
-        "commits": 1,
-        "lines": 3,
-        "path": "python/ml_runner/contracts/linear_coefficients.schema.v1.json"
-      },
-      {
-        "commits": 1,
-        "lines": 208,
-        "path": "python/ml_runner/contracts/run.schema.v0.3.6.json"
-      },
-      {
-        "commits": 1,
-        "lines": 13,
-        "path": "python/ml_runner/interpretability_index.py"
-      },
-      {
-        "commits": 1,
-        "lines": 4,
-        "path": "python/ml_runner/linear_coefficients.py"
-      },
-      {
-        "commits": 1,
-        "lines": 56,
-        "path": "python/ml_runner/metadata.py"
-      },
-      {
-        "commits": 3,
-        "lines": 401,
-        "path": "python/ml_runner/provenance.py"
-      },
-      {
-        "commits": 6,
-        "lines": 1450,
-        "path": "python/ml_runner/runner.py"
-      },
-      {
-        "commits": 1,
-        "lines": 600,
-        "path": "python/ml_runner/test_cancellation_marker.py"
-      },
-      {
-        "commits": 2,
-        "lines": 267,
-        "path": "python/ml_runner/test_csv_actionability.py"
-      },
-      {
-        "commits": 2,
-        "lines": 494,
-        "path": "python/ml_runner/test_event_stream.py"
-      },
-      {
-        "commits": 1,
-        "lines": 6,
-        "path": "python/ml_runner/test_feature_importance.py"
-      },
-      {
-        "commits": 1,
-        "lines": 192,
-        "path": "python/ml_runner/test_index_orphan_marker.py"
-      },
-      {
-        "commits": 1,
-        "lines": 95,
-        "path": "python/ml_runner/test_metadata_metrics_v1_required.py"
-      },
-      {
-        "commits": 1,
-        "lines": 33,
-        "path": "python/ml_runner/test_metadata_phase32.py"
-      },
-      {
-        "commits": 1,
-        "lines": 41,
-        "path": "python/ml_runner/test_metadata_phase33.py"
-      },
-      {
-        "commits": 1,
-        "lines": 30,
-        "path": "python/ml_runner/test_metadata_phase35.py"
-      },
-      {
-        "commits": 2,
-        "lines": 102,
-        "path": "python/ml_runner/test_metrics_v1.py"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "python/ml_runner/test_model_selection.py"
-      },
-      {
-        "commits": 1,
-        "lines": 277,
-        "path": "python/ml_runner/test_observability.py"
-      },
-      {
-        "commits": 1,
-        "lines": 28,
-        "path": "site/astro.config.mjs"
-      },
-      {
         "commits": 4,
-        "lines": 6181,
+        "lines": 8349,
         "path": "site/package-lock.json"
       },
       {
@@ -593,199 +278,24 @@
         "path": "site/package.json"
       },
       {
-        "commits": 2,
-        "lines": 6,
-        "path": "site/src/content/docs/handbook/beginners.md"
-      },
-      {
-        "commits": 2,
-        "lines": 118,
-        "path": "site/src/content/docs/handbook/cancel-and-recovery.md"
-      },
-      {
         "commits": 3,
-        "lines": 15,
-        "path": "site/src/content/docs/handbook/getting-started.md"
-      },
-      {
-        "commits": 2,
-        "lines": 8,
-        "path": "site/src/content/docs/handbook/index.md"
-      },
-      {
-        "commits": 3,
-        "lines": 38,
-        "path": "site/src/content/docs/handbook/reference.md"
-      },
-      {
-        "commits": 2,
-        "lines": 42,
-        "path": "site/src/site-config.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 54,
-        "path": "src/extension.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 98,
-        "path": "src/notifications.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 77,
+        "lines": 27,
         "path": "src/observability/artifact-inspect-command.ts"
       },
       {
         "commits": 3,
-        "lines": 255,
-        "path": "src/observability/browse-runs-command.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 185,
-        "path": "src/observability/cancelled-marker-reader.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 429,
-        "path": "src/observability/event-stream-consumer.ts"
-      },
-      {
-        "commits": 8,
-        "lines": 228,
+        "lines": 39,
         "path": "src/observability/export-markdown-command.ts"
       },
       {
-        "commits": 4,
-        "lines": 84,
-        "path": "src/observability/feature-importance-command.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 98,
-        "path": "src/observability/fs-safe.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "src/observability/inspect-command.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 122,
-        "path": "src/observability/interpretability-index-command.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 110,
-        "path": "src/observability/linear-coefficients-command.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 109,
-        "path": "src/observability/metadata-command.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 94,
-        "path": "src/observability/metrics-v1-command.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 210,
-        "path": "src/observability/orphan-markers.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 603,
+        "commits": 3,
+        "lines": 138,
         "path": "src/observability/recover-index-command.ts"
       },
       {
-        "commits": 1,
-        "lines": 7,
-        "path": "src/observability/render/artifact-summary.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 18,
-        "path": "src/observability/render/diagnostics-summary.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 20,
-        "path": "src/observability/render/escape.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 121,
-        "path": "src/observability/render/recovery-report-summary.ts"
-      },
-      {
         "commits": 3,
-        "lines": 104,
-        "path": "src/observability/render/run-summary.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "src/runner/gpu-probe.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 187,
-        "path": "src/runner/python-runner.ts"
-      },
-      {
-        "commits": 10,
-        "lines": 852,
+        "lines": 87,
         "path": "src/runner/run-manager.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 177,
-        "path": "src/status-bar.ts"
-      },
-      {
-        "commits": 6,
-        "lines": 467,
-        "path": "src/types.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 14,
-        "path": "src/utils/format.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 12,
-        "path": "src/views/runs-picker.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 174,
-        "path": "src/workspace/index-manager.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 15,
-        "path": "src/workspace/run-folder.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 271,
-        "path": "test/browse-runs.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 331,
-        "path": "test/cancel-state-machine.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 224,
-        "path": "test/cancelled-marker-reader.test.ts"
       },
       {
         "commits": 3,
@@ -883,173 +393,8 @@
         "path": "test/coverage-views-runs-picker.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 101,
-        "path": "test/csv-edge-cases.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 218,
-        "path": "test/dataset-path-setting.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 309,
-        "path": "test/event-stream-consumer.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 198,
-        "path": "test/export-markdown.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 256,
-        "path": "test/extension-host/helpers.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 658,
-        "path": "test/extension-host/smoke.eh.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 18,
-        "path": "test/extension-host/tsconfig.json"
-      },
-      {
-        "commits": 1,
-        "lines": 52,
-        "path": "test/fixtures/extension-host-workspace/iris.csv"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "test/fixtures/iris-tiny.csv"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "test/fixtures/single-class.csv"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "test/fixtures/utf8-columns.csv"
-      },
-      {
-        "commits": 1,
-        "lines": 84,
-        "path": "test/formatters.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 67,
-        "path": "test/fs-safe.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 280,
-        "path": "test/index.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 944,
-        "path": "test/markdown-snapshots.test.ts"
-      },
-      {
-        "commits": 1,
+        "commits": 4,
         "lines": 26,
-        "path": "test/metadata.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 109,
-        "path": "test/notifications.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 359,
-        "path": "test/observability-orphan-banner.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 292,
-        "path": "test/orphan-markers.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 208,
-        "path": "test/python-runner.boundary.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 494,
-        "path": "test/recover-index-command.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 267,
-        "path": "test/recovery-report-render.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 116,
-        "path": "test/regression-coord-003.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 259,
-        "path": "test/regression-coord-008.test.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 269,
-        "path": "test/regression-coord-010.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 196,
-        "path": "test/regression-iter-5a.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 302,
-        "path": "test/regression-iter-5b.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 115,
-        "path": "test/renderers.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 282,
-        "path": "test/schema-validation.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 197,
-        "path": "test/status-bar.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 606,
-        "path": "test/subprocess-boundary.integration.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 27,
-        "path": "test/version.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 221,
-        "path": "test/workspace-trust-guard.test.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 31,
         "path": "vitest.config.ts"
       }
     ]
@@ -1058,59 +403,52 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-11-11T22:38:57.891Z",
+  "generatedAt": "2026-12-05T18:09:53.797Z",
   "generatedFrom": {
-    "commit": "7bda38cbdeded3f577e98b7ce438ae6bc574524a"
+    "commit": "653a49c67d5bd14a2a3e292d6ab0ae02265e0de3"
   },
   "pairs": [
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
-    },
-    {
-      "a": "src/observability/export-markdown-command.ts",
-      "b": "src/observability/interpretability-index-command.ts",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
     }
   ],
   "parameters": {
@@ -1123,16 +461,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-10-01T16:51:18-07:00",
+    "headDate": "2026-12-01T08:03:53-05:00",
     "inScopeFiles": 254,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 98,
+    "qualifyingCommits": 36,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-04-04T23:51:18.000Z",
+    "since": "2026-06-04T13:03:53.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

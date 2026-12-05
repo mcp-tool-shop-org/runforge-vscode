@@ -200,7 +200,7 @@ jobs:
 
       - name: Run npm audit
         timeout-minutes: 10
-        run: npm audit --omit=dev || true
+        run: npm audit --omit=dev
 
   # Extension Host smoke (FT-TEST-001 — CONTRACT-PHASE-4 §3.4).
   # Exercises the full call chain — extension activation → command dispatch →
