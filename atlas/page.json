@@ -41,47 +41,30 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 1,
+      "changed": 6,
       "moved": 0,
-      "parts": 1,
+      "parts": 3,
       "removed": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-10-01; 1 file changed content.",
+        "sentence": "Nothing structural changed since 2026-11-11; 6 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b4242c55dacfdb41c35027356334f955983091c9",
-      "generatedAt": "2026-10-01T23:48:06.337Z"
+      "commit": "7bda38cbdeded3f577e98b7ce438ae6bc574524a",
+      "generatedAt": "2026-11-11T22:38:57.891Z"
     },
     "unchanged": true
   },
-  "changesTogether": [
-    {
-      "a": "src/observability/export-markdown-command.ts",
-      "b": "src/observability/interpretability-index-command.ts",
-      "either": 6,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7bda38cbdeded3f577e98b7ce438ae6bc574524a",
+  "commit": "653a49c67d5bd14a2a3e292d6ab0ae02265e0de3",
   "defaultBranch": "main",
   "derived": "10 parts, mostly TypeScript (90 files), Python (45), JavaScript (3), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
@@ -355,7 +338,7 @@
   ],
   "engine": "1.26.0",
   "generated": [],
-  "generatedAt": "2026-11-11T22:38:57.891Z",
+  "generatedAt": "2026-12-05T18:09:53.797Z",
   "limits": [
     "1 write and 9 reads use paths built at run time and are not named here.",
     "21 writes and 31 reads go to a path their caller passes, not to this repository.",
