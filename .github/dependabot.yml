@@ -9,6 +9,13 @@ updates:
       npm-deps:
         patterns:
           - "*"
+    # Hold TypeScript on the 6.0.x line. @typescript-eslint@8 (parser and
+    # eslint-plugin) declares a `typescript` peer of ">=4.8.4 <6.1.0", so
+    # TypeScript 7+ would break the lint and typecheck toolchain. Ignore the
+    # 7.x major until @typescript-eslint ships a release that supports it.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">= 7.0.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

@@ -278,6 +278,8 @@
   "overrides": {
     "@vscode/test-cli": {
       "mocha": "$mocha"
-    }
+    },
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
