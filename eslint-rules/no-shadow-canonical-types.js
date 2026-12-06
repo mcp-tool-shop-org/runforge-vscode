@@ -90,7 +90,9 @@ module.exports = {
   },
 
   create(context) {
-    const filename = context.getFilename();
+    // ESLint 9+ exposes `context.filename`; `context.getFilename()` was
+    // removed in ESLint 10. Prefer the property, fall back for older engines.
+    const filename = context.filename ?? context.getFilename();
     if (isAllowedFile(filename)) {
       return {};
     }

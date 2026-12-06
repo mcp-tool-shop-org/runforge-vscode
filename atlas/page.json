@@ -9,6 +9,16 @@
   ],
   "breaks": [
     {
+      "doors": 0,
+      "importedBy": [
+        "root"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "eslint-rules",
+      "partLabel": "eslint-rules"
+    },
+    {
       "doors": 3,
       "importedBy": [],
       "importedByTests": [],
@@ -40,35 +50,51 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 1,
+      "changed": 20,
       "moved": 0,
-      "parts": 1,
-      "removed": 0,
+      "parts": 5,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "the repository root now imports eslint-rules.",
+        "subjects": [
+          "root",
+          "eslint-rules"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "src/types.ts is now also read by eslint.config.js.",
+        "subjects": [
+          "src/types.ts",
+          "eslint.config.js"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
+        "sentence": "1 file added, 1 removed and 20 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "653a49c67d5bd14a2a3e292d6ab0ae02265e0de3",
-      "generatedAt": "2026-12-05T18:09:53.797Z"
+      "commit": "3374392253a436bf91981f8659cd6c4615db3e21",
+      "generatedAt": "2026-12-05T19:36:22.953Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "3374392253a436bf91981f8659cd6c4615db3e21",
+  "commit": "a1d1584f52a89ee7b6c2a0d9c743cb062d1bb0c4",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly TypeScript (90 files), Python (45), JavaScript (3), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
+  "derived": "10 parts, mostly TypeScript (90 files), Python (45), JavaScript (4), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
     {
       "builds": [
@@ -340,10 +366,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T19:36:22.953Z",
+  "generatedAt": "2026-12-06T00:46:45.380Z",
   "limits": [
-    "1 write and 9 reads use paths built at run time and are not named here.",
-    "21 writes and 31 reads go to a path their caller passes, not to this repository.",
+    "1 write and 7 reads use paths built at run time and are not named here.",
+    "21 writes and 28 reads go to a path their caller passes, not to this repository.",
     "4 commands are built at run time and not followed, 2 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],

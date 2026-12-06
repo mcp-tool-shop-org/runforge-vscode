@@ -12,6 +12,14 @@
     "resolveJsonModule": true,
     "sourceMap": true,
     "moduleResolution": "node",
+    // TypeScript 6 deprecated classic ("node10") resolution; it still
+    // functions through the 6.x line. This test project uses CommonJS with
+    // extensionless relative imports (e.g. `from './helpers'`), so classic
+    // Node resolution is deliberate — moving to node16/nodenext would force
+    // explicit .js extensions on every relative import. Silence the
+    // deprecation per the TS6 directive (https://aka.ms/ts6) until a future
+    // migration off CommonJS; TS7 will require that move.
+    "ignoreDeprecations": "6.0",
     "types": ["node", "mocha"]
   },
   "include": ["./**/*.ts"]
