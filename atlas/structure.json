@@ -37,15 +37,15 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "b763610e142a481edfd08ec92d6d04b6cab33d0e4ab2ba45e58635cc68638a8c",
+          "hash": "39643fbf5a498fcf9768e3cc82ced19f2bd16a46313112e9d7f14db037d3b779",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "36725af7a62fe7d24c6757d5e806eaa344eab6cc41b21e3a999e8a256f214aad",
+          "hash": "a1f448fce966ea948cc4a7db242a90c776c8083c6c928cfa8ba7fc41446d3e0e",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "7dbbf79a9254b2925fe71d0471d7dc42ee17da0407deed5c8e349450f694f2c8",
+          "hash": "04ea3a1cb444eb83da3ef0e3dbcd53e0a3dbc7785356a348ffde84131d6640f7",
           "path": ".github/workflows/publish.yml"
         }
       ],
@@ -272,7 +272,7 @@
           "path": "eslint-rules/README.md"
         },
         {
-          "hash": "8912a28c286c3d588c450f1a59747526a4571878ee97fbd21c4a73c9ff0b68c1",
+          "hash": "73e0888891980af6a239b93deb19732e4f5df0893844855435d5ad81f7bf2ff7",
           "path": "eslint-rules/no-shadow-canonical-types.js"
         }
       ],
@@ -1310,10 +1310,6 @@
       "externals": 0,
       "files": [
         {
-          "hash": "3d70103d5d5a09250800d93bb18ef48e5404f71b3f91a695747833f91d54f7b3",
-          "path": ".eslintrc.json"
-        },
-        {
           "hash": "50415fe1f804707e83f4489f02d3504a4943b985d2a12dacc492f385a67779fa",
           "path": ".gitignore"
         },
@@ -1342,7 +1338,7 @@
           "path": ".vscode-test.mjs"
         },
         {
-          "hash": "71017535e23f160df18729721a393bb88eccbe11139413f1a29dcdf3c3df74be",
+          "hash": "e8c7c29eacda30a69d17dfbe582660250f1e423f2a2accc07d4894c48538762c",
           "path": ".vscodeignore"
         },
         {
@@ -1418,15 +1414,58 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "b480a2b860e1a0569e8e9daaf734dff204071c3bb27c3ee446dfa5e23cb54fd0",
+          "hash": "bf44212cb34d289a520b12f70e7de4cc4a8545c19d1223e3579d394730e05811",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 18,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40eslint/js",
+              "specifier": "@eslint/js",
+              "typeOnly": false
+            },
+            {
+              "form": "require",
+              "line": 19,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40typescript-eslint/eslint-plugin",
+              "specifier": "@typescript-eslint/eslint-plugin",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "eslint-rules/no-shadow-canonical-types.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40eslint/js"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40typescript-eslint/eslint-plugin"
+            }
+          ],
+          "path": "eslint.config.js"
+        },
+        {
+          "hash": "c03120516855ca04ccbea83bed7809d7bd3346faef1760158ae52dd24ab17b3b",
           "path": "package-lock.json"
         },
         {
-          "hash": "162273ba384782ce5bd9cb61a435c0fe1db0222ba12361df07ede0f8c80ddf8e",
+          "hash": "e72023e037850976fc2851edd38934a59b34506bc6bef5173332eefce24ae6bc",
           "path": "package.json"
         },
         {
-          "hash": "17d981b74ceaf70301fcfd48b4f54b0786644ddd484dbcb40bfe451146ac5dbc",
+          "hash": "e3a3cae0bfe04103f29306a050f1530c396bf48a76e54b4f18243c4d0e7663da",
           "path": "tsconfig.json"
         },
         {
@@ -1748,7 +1787,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 9,
+      "dynamicReads": 7,
       "dynamicSpawns": 2,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -2646,10 +2685,10 @@
             {
               "in": "buildMarkdown",
               "kind": "catch",
-              "line": 208
+              "line": 243
             }
           ],
-          "hash": "00e3268e103b5a23c69e1893bba0174dbcb2ee788a63d82f860276b54c63a17e",
+          "hash": "772b448dcfce93417ba7376ddcc9e5651c610cda6d0884ba396dfad9f4f6c98f",
           "importNames": [
             {
               "form": "import",
@@ -2690,7 +2729,7 @@
             "openFeatureImportanceInEditor",
             "viewLatestFeatureImportance"
           ],
-          "hash": "dd51f6c4f7cea287ab369401d1f4fb8d1bc39a7cdae7b2a3ed99f02f7cafe020",
+          "hash": "77734fc85d9a27c7450104a69548f6803c6e5733bd2a09cd6d91bd92fcb5723f",
           "importNames": [
             {
               "form": "import",
@@ -2725,32 +2764,43 @@
             "getActionableMessage",
             "getLatestRunDir",
             "readJsonFile",
+            "readJsonFileSync",
             "safeReadIndex",
             "safeReadRunJson"
           ],
           "failurePaths": [
             {
+              "in": "readJsonFileSync",
+              "kind": "catch",
+              "line": 80
+            },
+            {
+              "in": "readJsonFileSync",
+              "kind": "catch",
+              "line": 107
+            },
+            {
               "in": "exists",
               "kind": "catch",
-              "line": 72
+              "line": 129
             },
             {
               "in": "readJsonFile",
               "kind": "catch",
-              "line": 88
+              "line": 145
             },
             {
               "in": "readJsonFile",
               "kind": "catch",
-              "line": 101
+              "line": 158
             },
             {
               "in": "safeReadIndex",
               "kind": "catch",
-              "line": 176
+              "line": 233
             }
           ],
-          "hash": "d90bd2e40e9a8ad100acf8bc5a4d430131fe3f158cdfe48865894bfafb270419",
+          "hash": "99f8652fca4f4996dbfb49ad3d3e8c266c2143947ff32d99ae3f4e6395c90d40",
           "importsFiles": [
             "src/types.ts"
           ],
@@ -2799,7 +2849,7 @@
             "openInterpretabilityIndexInEditor",
             "viewLatestInterpretabilityIndex"
           ],
-          "hash": "2b93afa2801ffb9b076aad412160f1749f556a819cf990405857def2429dc6f2",
+          "hash": "41c66aa394c6450a390b39ea8f2cc0fd0b1d4e6a4f08add24895e65b37d08592",
           "importNames": [
             {
               "form": "import",
@@ -2833,7 +2883,7 @@
             "openLinearCoefficientsInEditor",
             "viewLatestLinearCoefficients"
           ],
-          "hash": "a3d401c7aae75b1f94fc6e50c4c02d444658c1ceb5a24ef636e86882453ebd51",
+          "hash": "e30bb9174296824a648a2ebb89eadc551f22f2ed57665ab894eccc3b3c424340",
           "importNames": [
             {
               "form": "import",
@@ -3000,7 +3050,7 @@
             "openMetricsV1InEditor",
             "viewLatestMetricsV1"
           ],
-          "hash": "d4526ea12876e1afafc042ec715b36c2f262f9a693ce3cce944a2d7cd698b41b",
+          "hash": "adba3ca4dce50695568343c678cf20dd9c4ffb61aa00d944bfa40febdba18307",
           "importNames": [
             {
               "form": "import",
@@ -3224,12 +3274,7 @@
             {
               "in": "getPreset",
               "kind": "throw",
-              "line": 26
-            },
-            {
-              "in": "validateRegistry",
-              "kind": "throw",
-              "line": 52
+              "line": 30
             },
             {
               "in": "validateRegistry",
@@ -3239,15 +3284,20 @@
             {
               "in": "validateRegistry",
               "kind": "throw",
-              "line": 59
+              "line": 60
             },
             {
               "in": "validateRegistry",
               "kind": "throw",
-              "line": 62
+              "line": 63
+            },
+            {
+              "in": "validateRegistry",
+              "kind": "throw",
+              "line": 66
             }
           ],
-          "hash": "4569952b2fcc8e257b7eb7fc171a276e7cf9d895b04f3f487cf9cd4348c9981d",
+          "hash": "e6e0ffda1440862be28a697fdf2885d6ba19635f90ac9ab52d68f1c4cf07f118",
           "importOrder": [
             "src/types.ts",
             "src/presets/std-train.json",
@@ -3779,14 +3829,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 20,
+          "reads": 17,
           "where": [
             "caller"
           ],
           "writes": 9
         }
       ],
-      "outsideReads": 20,
+      "outsideReads": 17,
       "outsideWrites": 9,
       "role": "code",
       "testRunners": [
@@ -4170,7 +4220,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "79c4682613a953393e5dee651fe753c69ea57a2045570d14dfccbecc3b915586",
+          "hash": "db1d41fd03ed4c1347e87d4890abd982e853f6469d22a138b69de6ed5fb88f7f",
           "importNames": [
             {
               "form": "import",
@@ -4346,7 +4396,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "be615bfe122dd85d03bdcc506fb1a2164187db556c757edbc45bf299b2c1c744",
+          "hash": "f5ad00a8def694c09440adc6d70847ccf00cb9d5f0c28339f435a659de3d462f",
           "importNames": [
             {
               "form": "import",
@@ -4392,7 +4442,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "805d969cb095300fd8d9508abd8e7adb833aab63f2932d018bb2cb6f93b05db5",
+          "hash": "dd3f10e0b562d2a4818b6cf6ca23a0afa60828de845b8f96722b71b53d09ac9c",
           "importNames": [
             {
               "form": "import",
@@ -4904,7 +4954,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "3a8aaff12bd75453008a278cd231452e181c05069dc99e460911519c02533b84",
+          "hash": "1aac229cb380f1112cee097110d11b1f913dfaeac2fb583099f7db1e77ed15eb",
           "importNames": [
             {
               "form": "import",
@@ -4936,6 +4986,18 @@
             {
               "form": "dynamic",
               "line": 140,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 211,
               "names": [
                 {
                   "name": "*"
@@ -5032,7 +5094,7 @@
           "path": "test/extension-host/smoke.eh.ts"
         },
         {
-          "hash": "8bfcac04b9764eeb105e7b155287a5759649aab7c84b580e699ca4a8bfe43f74",
+          "hash": "ef8678ad39ecf41c3bdb8835fc0447917a0dba49573a5aa9f179cd13e812309e",
           "path": "test/extension-host/tsconfig.json"
         },
         {
@@ -7806,6 +7868,11 @@
   ],
   "edges": [
     {
+      "from": "root",
+      "kind": "file",
+      "to": "eslint-rules"
+    },
+    {
       "from": "src",
       "kind": "spawns",
       "to": "python"
@@ -7819,7 +7886,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3374392253a436bf91981f8659cd6c4615db3e21",
+    "commit": "a1d1584f52a89ee7b6c2a0d9c743cb062d1bb0c4",
     "tracked": 249
   },
   "landings": [
@@ -7866,17 +7933,6 @@
         }
       ],
       "target": "package.json",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".eslintrc.json",
-          "call": "literal",
-          "confidence": "text"
-        }
-      ],
-      "target": "python",
       "writers": []
     },
     {
@@ -7947,17 +8003,6 @@
     {
       "readers": [
         {
-          "by": ".eslintrc.json",
-          "call": "literal",
-          "confidence": "text"
-        }
-      ],
-      "target": "site",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -7981,23 +8026,12 @@
     {
       "readers": [
         {
-          "by": ".eslintrc.json",
+          "by": "eslint.config.js",
           "call": "literal",
-          "confidence": "text"
+          "confidence": "ast"
         }
       ],
       "target": "src/types.ts",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".eslintrc.json",
-          "call": "literal",
-          "confidence": "text"
-        }
-      ],
-      "target": "test",
       "writers": []
     },
     {
@@ -8137,6 +8171,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "@eslint/js",
+      "purl": "pkg:npm/%40eslint/js",
+      "range": "^10.0.1",
+      "version": "10.0.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "@types/mocha",
       "purl": "pkg:npm/%40types/mocha",
       "range": "^10.0.10",
@@ -8149,8 +8193,8 @@
       "manifest": "package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^22.0.0",
-      "version": "22.20.5",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "package-lock.json"
     },
     {
@@ -8160,7 +8204,7 @@
       "name": "@types/vscode",
       "purl": "pkg:npm/%40types/vscode",
       "range": "^1.85.0",
-      "version": "1.140.0",
+      "version": "1.146.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -8189,8 +8233,8 @@
       "manifest": "package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "^5.0.3",
-      "version": "5.0.3",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -8239,8 +8283,8 @@
       "manifest": "package.json",
       "name": "eslint",
       "purl": "pkg:npm/eslint",
-      "range": "^8.57.1",
-      "version": "8.57.1",
+      "range": "^10.16.0",
+      "version": "10.16.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -8259,8 +8303,8 @@
       "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^5.3.3",
-      "version": "5.9.3",
+      "range": "^6.0.3",
+      "version": "6.0.3",
       "versionFrom": "package-lock.json"
     },
     {
@@ -8269,8 +8313,8 @@
       "manifest": "package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^5.0.3",
-      "version": "5.0.3",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "package-lock.json"
     },
     {

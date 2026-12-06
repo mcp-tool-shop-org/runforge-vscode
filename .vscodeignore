@@ -10,7 +10,7 @@ node_modules/**
 .github/**
 .gitignore
 .vscodeignore
-.eslintrc.json
+eslint.config.js
 eslint-rules/**
 tsconfig.json
 vitest.config.ts
