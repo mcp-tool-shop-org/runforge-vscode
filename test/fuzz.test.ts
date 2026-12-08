@@ -199,11 +199,14 @@ describe('property-based fuzz suite', () => {
       fc.property(fc.string(), (s) => {
         const escaped = escapeTableCell(s);
         expect(escaped).not.toMatch(/[\r\n]/);
-        // Every pipe must be preceded by a backslash
+        // Every pipe must be preceded by an odd number of backslashes
         for (let i = 0; i < escaped.length; i++) {
           if (escaped[i] === '|') {
-            expect(i).toBeGreaterThan(0);
-            expect(escaped[i - 1]).toBe('\\');
+            let slashes = 0;
+            for (let j = i - 1; j >= 0 && escaped[j] === '\\'; j--) {
+              slashes++;
+            }
+            expect(slashes % 2).toBe(1);
           }
         }
       }),
