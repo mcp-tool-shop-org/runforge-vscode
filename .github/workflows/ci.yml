@@ -9,6 +9,8 @@ on:
       - 'python/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - 'tsconfig.json'
       - 'vitest.config.ts'
       - '.github/workflows/**'
@@ -37,9 +39,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   quality-gates:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       matrix:
         # vitest 5, vsce 4 and @vscode/test-electron 3 need Node 22 or later;
@@ -51,6 +57,8 @@ jobs:
       COVERAGE_LEG: ${{ matrix.node-version == '22' && (github.event_name == 'pull_request' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -63,18 +71,40 @@ jobs:
         if: matrix.node-version == '22'
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
-      - name: Setup Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          enable-cache: true
           python-version: '3.12'
 
-      - name: Install Python deps for ml_runner boundary tests
+      - name: Install locked Python deps for ml_runner boundary tests
         timeout-minutes: 10
-        run: pip install scikit-learn pandas numpy joblib jsonschema
+        run: |
+          if [ "${{ matrix.node-version }}" = "22" ]; then
+            uv sync --frozen
+          else
+            uv sync --frozen --no-dev
+          fi
+          echo "${{ github.workspace }}/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Run Python runner tests
+        if: matrix.node-version == '22'
+        timeout-minutes: 10
+        run: uv run pytest
 
       - name: Install dependencies
         timeout-minutes: 10
         run: npm ci
+
+      - name: Lint
+        if: matrix.node-version == '22'
+        timeout-minutes: 5
+        run: npm run lint
+
+      - name: Typecheck
+        if: matrix.node-version == '22'
+        timeout-minutes: 5
+        run: npx tsc --noEmit
 
       - name: Run tests
         timeout-minutes: 10
@@ -185,8 +215,12 @@ jobs:
 
   dep-audit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -216,6 +250,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -223,14 +259,17 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Setup Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          enable-cache: true
           python-version: '3.12'
 
-      - name: Install Python deps for ml_runner subprocess
+      - name: Install locked Python deps for ml_runner subprocess
         timeout-minutes: 10
-        run: pip install scikit-learn pandas numpy joblib jsonschema
+        run: |
+          uv sync --frozen --no-dev
+          echo "${{ github.workspace }}/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Install Node dependencies
         timeout-minutes: 10

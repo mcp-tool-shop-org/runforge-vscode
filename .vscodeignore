@@ -22,6 +22,7 @@ codecov.yml
 !python/**
 python/**/__pycache__/**
 python/**/*.pyc
+python/**/fuzz_*.py
 docs/**
 resources/**
 CONTRACT.md
@@ -39,6 +40,10 @@ test_datasets/**
 generate_test_runs.py
 .benchmarks/**
 .pytest_cache/**
+.ruff_cache/**
+.venv/**
+pyproject.toml
+uv.lock
 coverage/**
 **/__pycache__/**
 **/*.pyc

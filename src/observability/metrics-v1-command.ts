@@ -76,7 +76,8 @@ export function formatMetricsV1(metrics: MetricsV1): string {
     lines.push('Per-Class Metrics');
     lines.push('-'.repeat(40));
     lines.push('  Class     Precision  Recall     F1');
-    for (let i = 0; i < labels.length; i++) {
+    const count = Math.min(labels.length, precision.length, recall.length, f1.length);
+    for (let i = 0; i < count; i++) {
       const label = String(labels[i]).padEnd(8);
       const p = formatPercent(precision[i]).padStart(8);
       const r = formatPercent(recall[i]).padStart(8);
@@ -93,7 +94,7 @@ export function formatMetricsV1(metrics: MetricsV1): string {
  * Format a number as percentage
  */
 function formatPercent(value: number): string {
-  return (value * 100).toFixed(2) + '%';
+  return Number.isFinite(value) ? (value * 100).toFixed(2) + '%' : 'N/A';
 }
 
 /**

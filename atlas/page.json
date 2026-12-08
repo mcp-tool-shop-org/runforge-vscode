@@ -50,9 +50,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 7,
       "assigned": 0,
-      "changed": 20,
+      "changed": 18,
       "moved": 0,
       "parts": 5,
       "removed": 1,
@@ -60,30 +60,59 @@
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "the repository root now imports eslint-rules.",
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `pyproject.toml` and `uv.lock`.",
         "subjects": [
-          "root",
-          "eslint-rules"
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs python/ml_runner/ and test/fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "python/ml_runner/",
+          "test/fuzz.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also checks src/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "src/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 3 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now read by pyproject.toml.",
+        "subjects": [
+          "README.md",
+          "pyproject.toml"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "src/types.ts is now also read by eslint.config.js.",
+        "sentence": "python/ml_runner/ is now read by pyproject.toml.",
         "subjects": [
-          "src/types.ts",
-          "eslint.config.js"
+          "python/ml_runner/",
+          "pyproject.toml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added, 1 removed and 20 changed content, across 5 parts.",
+        "sentence": "7 files added, 1 removed and 18 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3374392253a436bf91981f8659cd6c4615db3e21",
-      "generatedAt": "2026-12-05T19:36:22.953Z"
+      "commit": "a1d1584f52a89ee7b6c2a0d9c743cb062d1bb0c4",
+      "generatedAt": "2026-12-06T00:46:45.380Z"
     },
     "unchanged": false
   },
@@ -92,18 +121,19 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a1d1584f52a89ee7b6c2a0d9c743cb062d1bb0c4",
+  "commit": "224d68699f4d34ef0555a9e120427f72db595981",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly TypeScript (90 files), Python (45), JavaScript (4), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
+  "derived": "10 parts, mostly TypeScript (91 files), Python (47), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
     {
       "builds": [
         "test/extension-host/"
       ],
       "checks": [
-        "src/extension.ts"
+        "src/extension.ts",
+        "src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -112,6 +142,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "python",
+          "depth": 0,
+          "files": 47
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 34
@@ -119,15 +154,11 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 55
-        },
-        {
-          "boundary": "python",
-          "depth": 2,
-          "files": 18
+          "files": 56
         }
       ],
       "runs": [
+        "python/ml_runner/",
         "test/browse-runs.test.ts",
         "test/cancel-state-machine.test.ts",
         "test/cancelled-marker-reader.test.ts",
@@ -156,6 +187,7 @@
         "test/export-markdown.test.ts",
         "test/formatters.test.ts",
         "test/fs-safe.test.ts",
+        "test/fuzz.test.ts",
         "test/gpu-gating.test.ts",
         "test/index.test.ts",
         "test/markdown-snapshots.test.ts",
@@ -182,23 +214,24 @@
         "test/version.test.ts",
         "test/workspace-trust-guard.test.ts"
       ],
-      "runsCount": 53,
-      "runsMore": 50,
+      "runsCount": 55,
+      "runsMore": 52,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 13 paths",
+        "on a push to main touching 15 paths",
         "or by hand"
       ]
     },
     {
       "checks": [
-        "src/extension.ts"
+        "src/extension.ts",
+        "src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/publish.yml",
       "id": ".github/workflows/publish.yml",
@@ -214,11 +247,11 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 53
+          "files": 54
         },
         {
           "boundary": "python",
-          "depth": 2,
+          "depth": 1,
           "files": 18
         }
       ],
@@ -251,6 +284,7 @@
         "test/export-markdown.test.ts",
         "test/formatters.test.ts",
         "test/fs-safe.test.ts",
+        "test/fuzz.test.ts",
         "test/gpu-gating.test.ts",
         "test/index.test.ts",
         "test/markdown-snapshots.test.ts",
@@ -277,10 +311,10 @@
         "test/version.test.ts",
         "test/workspace-trust-guard.test.ts"
       ],
-      "runsCount": 53,
-      "runsMore": 50,
+      "runsCount": 54,
+      "runsMore": 51,
       "sends": [
-        "creates a GitHub release and uploads SHA256SUMS.txt and files named at run time to the release on a tag push",
+        "creates a GitHub release on a tag push",
         "publishes to the VS Code Marketplace when run by hand"
       ],
       "stages": [],
@@ -317,6 +351,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`13 13 * * 3`), Wednesday at 13:13 UTC",
         "or by hand"
       ]
     },
@@ -366,7 +423,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-06T00:46:45.380Z",
+  "generatedAt": "2026-12-08T18:50:53.448Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "21 writes and 28 reads go to a path their caller passes, not to this repository.",
@@ -393,30 +450,29 @@
   "startBeside": [
     {
       "files": [
-        "src/runner/gpu-probe.ts",
-        "src/presets/registry.ts",
-        "src/workspace/run-folder.ts",
-        "src/workspace/index-manager.ts",
-        "src/utils/format.ts"
+        "src/observability/orphan-markers.ts",
+        "src/observability/render/run-summary.ts",
+        "src/observability/open-summary.ts",
+        "src/observability/render/diagnostics-summary.ts",
+        "src/observability/artifact-inspect-command.ts"
       ],
-      "from": "src/runner/run-manager.ts"
+      "from": "src/observability/browse-runs-command.ts"
     }
   ],
-  "startDoor": "package.json#runforge",
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
-    "src/extension.ts",
-    "src/runner/run-manager.ts",
-    "src/runner/python-runner.ts",
+    ".github/workflows/ci.yml",
+    "src/observability/browse-runs-command.ts",
+    "src/observability/fs-safe.ts",
     "src/types.ts"
   ],
-  "startReason": "This path follows runforge (the extension people install from the VS Code Marketplace) from its entry, since CI runs only tests and checks, and builds test/extension-host/.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 83,
+  "testFiles": 85,
   "testedBy": {
     "eslint-rules": 0,
-    "python": 14,
-    "src": 51
+    "python": 15,
+    "src": 52
   },
   "testedCodeParts": 3,
   "unnamedWrites": 1,
@@ -430,8 +486,6 @@
       "testedBy": 0
     }
   ],
-  "untestedNote": [
-    "23 test files run in no workflow: python/ml_runner/test_artifact_inspect.py, python/ml_runner/test_cancellation_marker.py, python/ml_runner/test_csv_actionability.py and 20 more."
-  ],
+  "untestedNote": [],
   "written": 0
 }

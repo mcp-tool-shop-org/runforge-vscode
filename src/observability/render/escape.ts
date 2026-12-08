@@ -16,5 +16,5 @@
  * booleans, etc. without an extra cast.
  */
 export function escapeTableCell(s: unknown): string {
-  return String(s).replace(/\|/g, '\\|');
+  return String(s).replace(/\|/g, '\\|').replace(/\r?\n|\r/g, ' ');
 }
