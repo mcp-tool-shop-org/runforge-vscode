@@ -8,6 +8,7 @@ Provides:
 - Actionable error messages
 """
 
+import math
 from typing import Dict, Any, List, Optional, Union, Callable
 from dataclasses import dataclass
 
@@ -74,11 +75,14 @@ def _parse_int(value: str) -> int:
 
 
 def _parse_float(value: str) -> float:
-    """Parse string to float."""
+    """Parse string to finite float."""
     try:
-        return float(value)
+        parsed = float(value)
     except ValueError:
         raise ValueError(f"Cannot convert '{value}' to float")
+    if not math.isfinite(parsed):
+        raise ValueError(f"Float value '{value}' must be finite")
+    return parsed
 
 
 def _parse_bool(value: str) -> bool:

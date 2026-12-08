@@ -9,10 +9,6 @@
       "externals": 0,
       "files": [
         {
-          "hash": "d6f2545b480d134e8d379cb163c73857a52f1a91c2ac54671f2cf802786ee773",
-          "path": ".github/CODEOWNERS"
-        },
-        {
           "hash": "8edf369037f39b4a337c6549b6e4a6ef65a2af1c75f2cadeb26262504aace15f",
           "path": ".github/ISSUE_TEMPLATE/bug_report.yml"
         },
@@ -33,20 +29,24 @@
           "path": ".github/PULL_REQUEST_TEMPLATE.md"
         },
         {
-          "hash": "6107d2856b7c7405739a11e79d75694aee6ebef8554121d0b9d558cfe3faf8e9",
+          "hash": "3ae81dde6ff843bd3186816e6490662394ad59d67fc3c18a600e5a5ce0cb6927",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "39643fbf5a498fcf9768e3cc82ced19f2bd16a46313112e9d7f14db037d3b779",
+          "hash": "f3649192d2156c43cc56c187b074dc102e672eb72c3c8f0ede7a969a1dc67ade",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "a1f448fce966ea948cc4a7db242a90c776c8083c6c928cfa8ba7fc41446d3e0e",
+          "hash": "05ced05091ec3fa59c7de6f6fb8683813a9221ceaab5ced5558aa2e27344e70e",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "04ea3a1cb444eb83da3ef0e3dbcd53e0a3dbc7785356a348ffde84131d6640f7",
+          "hash": "0ebc1662ddaf5820ecb8cc082bb04180f1b00ff954b29161334a9e34de345154",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "439c6436abd0da08f7fe05f0becb166e1e164f93337087a5a2b6cc6cfeb8fbcc",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -521,6 +521,45 @@
         },
         {
           "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 11
+            },
+            {
+              "in": "_fuzz_params",
+              "kind": "except",
+              "line": 28
+            },
+            {
+              "in": "_fuzz_params",
+              "kind": "except",
+              "line": 32
+            },
+            {
+              "in": "_fuzz_params",
+              "kind": "except",
+              "line": 38
+            },
+            {
+              "in": "_fuzz_csv_header",
+              "kind": "except",
+              "line": 48
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 66
+            }
+          ],
+          "hash": "5ed196ea174f32a928695292d069c56e90e00c29ba04fe20c491d3fe3df7c573",
+          "path": "python/ml_runner/fuzz_ml_runner.py"
+        },
+        {
+          "exports": [
             "get_valid_params",
             "validate_and_convert"
           ],
@@ -528,60 +567,65 @@
             {
               "in": "_parse_int",
               "kind": "except",
-              "line": 72
+              "line": 73
             },
             {
               "in": "_parse_int",
               "kind": "raise",
-              "line": 73
+              "line": 74
             },
             {
               "in": "_parse_float",
               "kind": "except",
-              "line": 80
+              "line": 81
             },
             {
               "in": "_parse_float",
               "kind": "raise",
-              "line": 81
+              "line": 82
+            },
+            {
+              "in": "_parse_float",
+              "kind": "raise",
+              "line": 84
             },
             {
               "in": "_parse_bool",
               "kind": "raise",
-              "line": 92
+              "line": 96
             },
             {
               "in": "get_valid_params",
               "kind": "raise",
-              "line": 179
+              "line": 183
             },
             {
               "in": "validate_and_convert",
               "kind": "raise",
-              "line": 209
+              "line": 213
             },
             {
               "in": "validate_and_convert",
               "kind": "raise",
-              "line": 217
+              "line": 221
             },
             {
               "in": "validate_and_convert",
               "kind": "except",
-              "line": 224
+              "line": 228
             },
             {
               "in": "validate_and_convert",
               "kind": "raise",
-              "line": 225
+              "line": 229
             },
             {
               "in": "validate_and_convert",
               "kind": "raise",
-              "line": 231
+              "line": 235
             }
           ],
-          "hash": "b31fe425083ff26fcf00cfc3d14cbd4924d95e818ba099d3520c44d620bb7f71",
+          "hash": "c416a23ed121edd2fd69f2252e48614675e4615ec3dd271ef3aa1f1e19e76eeb",
           "path": "python/ml_runner/hyperparams.py"
         },
         {
@@ -1126,6 +1170,16 @@
           "testFramework": "pytest"
         },
         {
+          "exports": [
+            "test_fuzz_corpus_does_not_crash",
+            "test_hyperparams_rejects_non_finite_floats"
+          ],
+          "hash": "80c095bd7a5a28109e64b245c3d4853c393b79291732d367435e9a90b36320aa",
+          "path": "python/ml_runner/test_fuzz_ml_runner.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "b88200db0b9052dfec862567414f29595d0d9f022c189b18ebb28aa6ccf5fbe8",
           "path": "python/ml_runner/test_hyperparams.py",
           "pytestStyle": true,
@@ -1273,9 +1327,10 @@
       "outsideWrites": 12,
       "role": "code",
       "testRunners": [
+        "pytest",
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -1310,7 +1365,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "50415fe1f804707e83f4489f02d3504a4943b985d2a12dacc492f385a67779fa",
+          "hash": "6a6d5f45027fafd3939a24fd0ad71fcb38580f8de50378a8603365082550d47d",
           "path": ".gitignore"
         },
         {
@@ -1338,7 +1393,7 @@
           "path": ".vscode-test.mjs"
         },
         {
-          "hash": "e8c7c29eacda30a69d17dfbe582660250f1e423f2a2accc07d4894c48538762c",
+          "hash": "d14265beb5ae56783c19204c73edbc1d7bec9cbf8131b66f15e850bd81aab7f1",
           "path": ".vscodeignore"
         },
         {
@@ -1360,6 +1415,10 @@
         {
           "hash": "7766b175dbcaafa6124788c3d4b0a81c631adbe77c6610170fdfbbcd3710e5ba",
           "path": "CONTRACT.md"
+        },
+        {
+          "hash": "976eaac2f0d78aaeefd3f6e8fae827a788b8bf2cbba56674debbe6c65f142280",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -1386,7 +1445,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "8412d83fcc294308c2072b79a22eb3b21597192647b0ee5205ff12877fd48499",
+          "hash": "a0e8152457b37f37279220bca7c6c616c7c698f44fb1908e8c554076d050ace9",
           "path": "README.md"
         },
         {
@@ -1402,7 +1461,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "8b7b19d294e8a3f7a18deb19116c338e6f185643c190adef8902fbb7941251dc",
+          "hash": "2a90635dbc57d7c0e42f5835fdb1026c8a2f6c6f57c3e816dc5dd87c4218cf9b",
           "path": "SECURITY.md"
         },
         {
@@ -1457,16 +1516,24 @@
           "path": "eslint.config.js"
         },
         {
-          "hash": "c03120516855ca04ccbea83bed7809d7bd3346faef1760158ae52dd24ab17b3b",
+          "hash": "783b8428057d6bdb3b520ced57426e27a88b5da6933994db03a9b981d36606a4",
           "path": "package-lock.json"
         },
         {
-          "hash": "e72023e037850976fc2851edd38934a59b34506bc6bef5173332eefce24ae6bc",
+          "hash": "f89d291157dcd2a610ae17f8dd1fa62246b2e759dab495c07f26d49b906f15c5",
           "path": "package.json"
+        },
+        {
+          "hash": "9fe8a0d1f277a6456ed1bdee5af6f5d9c702c2e5d2239a8096c1fa0bf9aaf8ae",
+          "path": "pyproject.toml"
         },
         {
           "hash": "e3a3cae0bfe04103f29306a050f1530c396bf48a76e54b4f18243c4d0e7663da",
           "path": "tsconfig.json"
+        },
+        {
+          "hash": "817cc08da633a9bb9801de0eb8dad15b6bf4a4e4c543e51013826326873c3e2c",
+          "path": "uv.lock"
         },
         {
           "hash": "828466da64d73228c7fb3fe091cc81ba43b27ed9e2075edd2f83ed0895e38fec",
@@ -2729,7 +2796,7 @@
             "openFeatureImportanceInEditor",
             "viewLatestFeatureImportance"
           ],
-          "hash": "77734fc85d9a27c7450104a69548f6803c6e5733bd2a09cd6d91bd92fcb5723f",
+          "hash": "13912abd19df3747691bbfc4870abec24e039a39cc51a23e684391a0bab4379a",
           "importNames": [
             {
               "form": "import",
@@ -2883,7 +2950,7 @@
             "openLinearCoefficientsInEditor",
             "viewLatestLinearCoefficients"
           ],
-          "hash": "e30bb9174296824a648a2ebb89eadc551f22f2ed57665ab894eccc3b3c424340",
+          "hash": "050424abc8b477848637cd77b4c7296d832c4f6a74ac94bfaed069d1ee1e85ba",
           "importNames": [
             {
               "form": "import",
@@ -3050,7 +3117,7 @@
             "openMetricsV1InEditor",
             "viewLatestMetricsV1"
           ],
-          "hash": "adba3ca4dce50695568343c678cf20dd9c4ffb61aa00d944bfa40febdba18307",
+          "hash": "57a78871902bae5463bbed3db03afdc4565739bf32439e520d3b48607c30e57f",
           "importNames": [
             {
               "form": "import",
@@ -3219,7 +3286,7 @@
           "exports": [
             "escapeTableCell"
           ],
-          "hash": "bbb008d984b0cf0f8eea82056a7e8a1ddb35175f29c2380730f84ae0b2390e11",
+          "hash": "bd31672d2cd191795f9f55b5b30c57afe55e433429b5b81516cdb91181182cd6",
           "path": "src/observability/render/escape.ts"
         },
         {
@@ -3333,7 +3400,7 @@
               "line": 166
             }
           ],
-          "hash": "17a2c17250105979eacc10235bebfe7c940eaa67ee232340f32111146f43c4fb",
+          "hash": "b39a7f6b115f6cd574a03fb91775b777156d01b71fd2cca16bf2f0f70cf0eb5c",
           "importsFiles": [
             "src/runner/python-runner.ts"
           ],
@@ -3684,7 +3751,7 @@
           "exports": [
             "formatDuration"
           ],
-          "hash": "16e154fadafc00a64ad36c9e4e76fbedc62956f41e91e61118e865f49278cbe7",
+          "hash": "049789122a46483550fb00db79f0278841f52404afcdbf0f0205c0c3f31a7f69",
           "path": "src/utils/format.ts"
         },
         {
@@ -3808,10 +3875,10 @@
             {
               "in": "readMetrics",
               "kind": "catch",
-              "line": 147
+              "line": 148
             }
           ],
-          "hash": "b13cd69d013d0877e570760bf2f8c7d49aebd97509285635c58537f29bedf8b8",
+          "hash": "ce94c7ce2697f866f20281059fdcb028f42193c4f3232034c3ed4d91f60b0499",
           "importsFiles": [
             "src/types.ts"
           ],
@@ -3842,7 +3909,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 51,
+      "testedBy": 52,
       "unresolvedSites": 0
     },
     {
@@ -5204,6 +5271,84 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "ee0dc90db1c520c3865e325fec92bc8f6beaeb158a711a50bc8d529d33929d3f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/observability/event-stream-consumer.ts",
+            "src/observability/cancelled-marker-reader.ts",
+            "src/observability/render/escape.ts",
+            "src/observability/render/recovery-report-summary.ts",
+            "src/observability/render/run-summary.ts",
+            "src/observability/render/artifact-summary.ts",
+            "src/observability/feature-importance-command.ts",
+            "src/observability/linear-coefficients-command.ts",
+            "src/observability/metrics-v1-command.ts",
+            "src/runner/gpu-probe.ts",
+            "src/utils/format.ts",
+            "src/workspace/run-folder.ts"
+          ],
+          "importsFiles": [
+            "src/observability/cancelled-marker-reader.ts",
+            "src/observability/event-stream-consumer.ts",
+            "src/observability/feature-importance-command.ts",
+            "src/observability/linear-coefficients-command.ts",
+            "src/observability/metrics-v1-command.ts",
+            "src/observability/render/artifact-summary.ts",
+            "src/observability/render/escape.ts",
+            "src/observability/render/recovery-report-summary.ts",
+            "src/observability/render/run-summary.ts",
+            "src/runner/gpu-probe.ts",
+            "src/utils/format.ts",
+            "src/workspace/run-folder.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "6a6af71923d3ee68fd80a6ba3db6c558ec3159242095f1549afbe023848511f3",
           "importNames": [
             {
@@ -6263,7 +6408,7 @@
   ],
   "doors": [
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
@@ -6277,9 +6422,18 @@
           "dir": "",
           "job": "quality-gates",
           "programs": [
-            "pip"
+            "echo",
+            "uv"
           ],
-          "step": "Install Python deps for ml_runner boundary tests"
+          "step": "Install locked Python deps for ml_runner boundary tests"
+        },
+        {
+          "dir": "",
+          "job": "quality-gates",
+          "programs": [
+            "uv"
+          ],
+          "step": "Run Python runner tests"
         },
         {
           "dir": "",
@@ -6288,6 +6442,22 @@
             "npm"
           ],
           "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "quality-gates",
+          "programs": [
+            "npm"
+          ],
+          "step": "Lint"
+        },
+        {
+          "dir": "",
+          "job": "quality-gates",
+          "programs": [
+            "npx"
+          ],
+          "step": "Typecheck"
         },
         {
           "dir": "",
@@ -6341,9 +6511,10 @@
           "dir": "",
           "job": "extension-host-smoke",
           "programs": [
-            "pip"
+            "echo",
+            "uv"
           ],
-          "step": "Install Python deps for ml_runner subprocess"
+          "step": "Install locked Python deps for ml_runner subprocess"
         },
         {
           "dir": "",
@@ -6403,17 +6574,6 @@
               "step": "Setup Node.js ${{ matrix.node-version }}",
               "uses": "actions/setup-node",
               "version": "${{ matrix.node-version }}"
-            },
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "Setup Python",
-              "uses": "actions/setup-python",
-              "version": "3.12"
             }
           ]
         },
@@ -6488,17 +6648,6 @@
               "step": "Setup Node.js",
               "uses": "actions/setup-node",
               "version": "22"
-            },
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "Setup Python",
-              "uses": "actions/setup-python",
-              "version": "3.12"
             }
           ]
         }
@@ -6513,6 +6662,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "python",
+          "depth": 0,
+          "files": 47
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 34
@@ -6520,20 +6674,27 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 55
-        },
-        {
-          "boundary": "python",
-          "depth": 2,
-          "enters": {
-            "file": "python/ml_runner/__main__.py",
-            "from": "src/observability/artifact-inspect-command.ts"
-          },
-          "files": 18
+          "files": 56
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "quality-gates",
+          "matched": true,
+          "path": "python/ml_runner/",
+          "runKind": "executes",
+          "via": "pytest pyproject.toml"
+        },
+        {
+          "directory": true,
+          "job": "quality-gates",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.js"
+        },
         {
           "job": "extension-host-smoke",
           "path": "src/extension.ts",
@@ -6752,6 +6913,13 @@
         {
           "job": "quality-gates",
           "matched": true,
+          "path": "test/fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "quality-gates",
+          "matched": true,
           "path": "test/gpu-gating.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -6925,7 +7093,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 55,
+      "runsCount": 58,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -6940,8 +7108,15 @@
       "stages": [],
       "tests": [
         {
+          "config": "pyproject.toml",
+          "files": 47,
+          "job": "quality-gates",
+          "runner": "pytest",
+          "step": "Run Python runner tests"
+        },
+        {
           "config": "vitest.config.ts",
-          "files": 53,
+          "files": 54,
           "job": "quality-gates",
           "runner": "vitest",
           "step": "Run tests",
@@ -6952,7 +7127,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 53,
+          "files": 54,
           "job": "quality-gates",
           "junit": true,
           "runner": "vitest",
@@ -6985,6 +7160,7 @@
             "codecov.yml",
             "package-lock.json",
             "package.json",
+            "pyproject.toml",
             "python/**",
             "site/astro.config.mjs",
             "site/package-lock.json",
@@ -6992,6 +7168,7 @@
             "src/**",
             "test/**",
             "tsconfig.json",
+            "uv.lock",
             "vitest.config.ts"
           ]
         },
@@ -6999,12 +7176,32 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "extension-host-smoke",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked Python deps for ml_runner subprocess",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "quality-gates",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked Python deps for ml_runner boundary tests",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -7152,15 +7349,16 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
           "job": "build",
           "programs": [
-            "pip"
+            "echo",
+            "uv"
           ],
-          "step": "Install Python deps for ml_runner boundary tests"
+          "step": "Install locked Python deps for ml_runner boundary tests"
         },
         {
           "dir": "",
@@ -7184,6 +7382,22 @@
           "programs": [
             "npm"
           ],
+          "step": "Lint"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npx"
+          ],
+          "step": "Typecheck"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
           "step": "Compile (production)"
         },
         {
@@ -7199,26 +7413,46 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "npx"
+            "./node_modules/.bin/vsce"
           ],
           "step": "Package VSIX"
         },
         {
           "dir": "",
-          "job": "build",
+          "job": "release",
           "programs": [
-            "echo",
-            "node"
+            "npm"
           ],
-          "step": "Get version"
+          "step": "Install dependencies"
         },
         {
           "dir": "",
-          "job": "build",
+          "job": "release",
           "programs": [
+            "./node_modules/.bin/vsce"
+          ],
+          "step": "Package VSIX"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "echo",
+            "node",
             "sha256sum"
           ],
-          "step": "Generate SHA256"
+          "step": "Get version and generate SHA256"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage draft GitHub Release and seal immutable release"
         },
         {
           "dir": "",
@@ -7232,7 +7466,7 @@
           "dir": "",
           "job": "publish_marketplace",
           "programs": [
-            "npx"
+            "./node_modules/.bin/vsce"
           ],
           "step": "Package VSIX"
         },
@@ -7240,8 +7474,8 @@
           "dir": "",
           "job": "publish_marketplace",
           "programs": [
-            "echo",
-            "npx"
+            "./node_modules/.bin/vsce",
+            "echo"
           ],
           "step": "Publish to VS Code Marketplace"
         }
@@ -7251,12 +7485,11 @@
       "gated": [
         {
           "jobs": [
-            "build"
+            "build",
+            "release"
           ],
           "pushes": false,
           "sends": [
-            "assets:file:SHA256SUMS.txt",
-            "assets:files",
             "releases"
           ],
           "stages": [],
@@ -7306,17 +7539,35 @@
               "step": "Setup Node.js",
               "uses": "actions/setup-node",
               "version": "22"
-            },
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
             {
               "ranges": [
                 {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "Setup Python",
-              "uses": "actions/setup-python",
-              "version": "3.12"
+              "step": "Setup Node.js",
+              "uses": "actions/setup-node",
+              "version": "22"
             }
           ]
         },
@@ -7355,11 +7606,18 @@
         {
           "job": "build",
           "path": "package.json"
+        },
+        {
+          "job": "release",
+          "path": "package.json"
         }
       ],
       "name": "Build and Release",
       "permissions": [
-        "contents:write"
+        "attestations:write",
+        "contents:read",
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -7371,11 +7629,11 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 53
+          "files": 54
         },
         {
           "boundary": "python",
-          "depth": 2,
+          "depth": 1,
           "enters": {
             "file": "python/ml_runner/__main__.py",
             "from": "src/observability/artifact-inspect-command.ts"
@@ -7385,6 +7643,14 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "src/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.js"
+        },
         {
           "job": "build",
           "path": "src/extension.ts",
@@ -7589,6 +7855,13 @@
         {
           "job": "build",
           "matched": true,
+          "path": "test/fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build",
+          "matched": true,
           "path": "test/gpu-gating.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -7762,7 +8035,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 54,
+      "runsCount": 56,
       "secrets": [
         "GITHUB_TOKEN",
         "VSCE_PAT"
@@ -7781,7 +8054,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 53,
+          "files": 54,
           "job": "build",
           "runner": "vitest",
           "step": "Run tests",
@@ -7801,13 +8074,93 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "build",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked Python deps for ml_runner boundary tests",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-node",
-        "actions/setup-python",
-        "softprops/action-gh-release"
+        "astral-sh/setup-uv"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "13 13 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -7886,8 +8239,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a1d1584f52a89ee7b6c2a0d9c743cb062d1bb0c4",
-    "tracked": 249
+    "commit": "224d68699f4d34ef0555a9e120427f72db595981",
+    "tracked": 255
   },
   "landings": [
     {
@@ -7900,6 +8253,17 @@
         }
       ],
       "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "README.md",
       "writers": []
     },
     {
@@ -7933,6 +8297,17 @@
         }
       ],
       "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "python/ml_runner",
       "writers": []
     },
     {
@@ -8291,6 +8666,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "mocha",
       "purl": "pkg:npm/mocha",
       "range": "^12.0.3",
@@ -8372,31 +8757,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 83,
-  "testsNotRun": [
-    "python/ml_runner/test_artifact_inspect.py",
-    "python/ml_runner/test_cancellation_marker.py",
-    "python/ml_runner/test_csv_actionability.py",
-    "python/ml_runner/test_determinism_phase32.py",
-    "python/ml_runner/test_diagnostics.py",
-    "python/ml_runner/test_event_stream.py",
-    "python/ml_runner/test_feature_importance.py",
-    "python/ml_runner/test_hyperparams.py",
-    "python/ml_runner/test_index_orphan_marker.py",
-    "python/ml_runner/test_integration_phase32.py",
-    "python/ml_runner/test_interpretability_index.py",
-    "python/ml_runner/test_linear_coefficients.py",
-    "python/ml_runner/test_metadata_metrics_v1_required.py",
-    "python/ml_runner/test_metadata_phase32.py",
-    "python/ml_runner/test_metadata_phase33.py",
-    "python/ml_runner/test_metadata_phase35.py",
-    "python/ml_runner/test_metrics_v1.py",
-    "python/ml_runner/test_model_selection.py",
-    "python/ml_runner/test_observability.py",
-    "python/ml_runner/test_params.py",
-    "python/ml_runner/test_profiles.py",
-    "python/ml_runner/test_resolver.py",
-    "python/ml_runner/test_runner.py"
-  ],
+  "testFiles": 85,
   "unassigned": []
 }

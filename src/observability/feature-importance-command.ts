@@ -15,9 +15,11 @@ import { ARTIFACT_FILENAMES, type FeatureImportance } from '../types.js';
  * Format importance as percentage bar
  */
 function formatImportanceBar(importance: number, maxWidth: number = 20): string {
-  const filledWidth = Math.round(importance * maxWidth);
+  const safeMax = Math.max(0, Math.floor(maxWidth));
+  const clamped = Number.isFinite(importance) ? Math.min(1, Math.max(0, importance)) : 0;
+  const filledWidth = Math.round(clamped * safeMax);
   const filled = '█'.repeat(filledWidth);
-  const empty = '░'.repeat(maxWidth - filledWidth);
+  const empty = '░'.repeat(safeMax - filledWidth);
   return filled + empty;
 }
 

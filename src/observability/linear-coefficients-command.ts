@@ -18,9 +18,13 @@ import { ARTIFACT_FILENAMES, type LinearCoefficients } from '../types.js';
  * Format coefficient as a visual bar
  */
 function formatCoefficientBar(absCoef: number, maxAbs: number, maxWidth: number = 20): string {
-  const normalizedWidth = Math.round((absCoef / maxAbs) * maxWidth);
+  const safeMaxWidth = Math.max(0, Math.floor(maxWidth));
+  const ratio = Number.isFinite(absCoef) && Number.isFinite(maxAbs) && maxAbs > 0
+    ? Math.min(1, Math.max(0, absCoef / maxAbs))
+    : 0;
+  const normalizedWidth = Math.round(ratio * safeMaxWidth);
   const filled = '\u2588'.repeat(normalizedWidth);
-  const empty = '\u2591'.repeat(maxWidth - normalizedWidth);
+  const empty = '\u2591'.repeat(safeMaxWidth - normalizedWidth);
   return filled + empty;
 }
 

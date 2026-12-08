@@ -54,6 +54,7 @@ export function toSlug(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')  // Replace non-alphanumeric with dashes
     .replace(/^-+|-+$/g, '')       // Trim leading/trailing dashes
     .substring(0, 32)              // Limit length
+    .replace(/-+$/g, '')           // Trim trailing dash exposed by truncation
     || 'run';                      // Default if empty
 }
 
