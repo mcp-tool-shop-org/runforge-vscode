@@ -1,6 +1,6 @@
 [project]
 name = "runforge-ml-runner"
-version = "1.2.3"
+version = "1.2.4"
 description = "Deterministic ML training runner for RunForge VS Code"
 readme = "README.md"
 license = "MIT"
