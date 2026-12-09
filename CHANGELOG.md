@@ -4,6 +4,21 @@ All notable changes to the RunForge VS Code extension will be documented in this
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-08
+
+### Security & Supply Chain
+- Added OpenSSF Scorecard workflow and OpenSSF Best Practices passing badge (#45, #46, #47).
+- Hardened GitHub Actions workflows with SHA-pinned actions, strict job permissions, build provenance attestation, and immutable draft-then-seal releases (#46).
+- Remediated `glob` and `minimatch` advisories via npm overrides and enforced `npm audit --omit=dev` in CI (#37, #42).
+- Added `pyproject.toml` + `uv.lock` locked Python dependencies and Dependabot consolidation (#40, #46).
+
+### Added
+- Added property-based fuzzing suite (`test/fuzz.test.ts` with `fast-check` and `python/ml_runner/fuzz_ml_runner.py` / `test_fuzz_ml_runner.py`) and backslash escaping in Markdown table rendering (#46).
+
+### Fixed
+- Hardened VSIX package hygiene (`.vscodeignore`), guarded `JSON.parse` on corrupt observability artifacts, redacted local/home paths in Markdown exports, improved missing `run.json` diagnostics, and fixed `tsc` JSON imports (#39).
+- Updated ESLint 10 flat config, pinned Atlas `1.28.0`, and refreshed CI workflow pins (#38, #40, #43, #44).
+
 ## [1.2.3] - 2026-12-01
 
 - fix(deps): resolve cross-spawn critical, 3 high advisories, and bump typescript-eslint (#31)
