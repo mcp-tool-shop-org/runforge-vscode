@@ -153,8 +153,8 @@ interface ActiveRun {
   abortReason?: string;
   /**
    * Phase 4 (FT-BACK-001): cancel-intent flag.
-   * Set when the user fires the CancellationToken (or `killActiveRun` is
-   * called). Distinct from `aborted` — `aborted` covers any abnormal end
+   * Set when the user cancels via the notification or command palette.
+   * Distinct from `aborted` — `aborted` covers any abnormal end
    * (OOM kill, deactivate, cancel), while `cancelIntentFired` is specific
    * to user-initiated SIGTERM and is the input signal to
    * `detectCancelTerminalState`.
@@ -166,7 +166,7 @@ interface ActiveRun {
    * disk OR `run_cancelled` event observed → graceful.
    */
   events: EventStreamConsumer;
-  /** Phase 4: armed when SIGTERM is sent. Cleared on exit / cancel-rescind. */
+  /** Escalation timer for cancellation, deactivation or OOM. Cleared on exit. */
   sigkillTimer: NodeJS.Timeout | null;
 }
 
@@ -318,8 +318,7 @@ export function isRunning(): boolean {
  * after exit and consults the §3.1.3 marker/event ledger via
  * `detectCancelTerminalState`.
  *
- * Backward-compatible: callers that don't pass a token (legacy command
- * surface) retain the prior shape.
+ * Resolves after terminal handling, so the progress UI stays attached to the run.
  *
  * @param workspaceRoot Absolute path to the workspace folder (run dir + index live under .ml/).
  * @param presetId Which preset to load (std-train | hq-train).
@@ -374,6 +373,8 @@ export async function executeRun(
     channel.appendLine(`ERROR: ${safeError.message}`);
     return;
   }
+
+  if (cancellationToken?.isCancellationRequested) return;
 
   // Check if already running
   if (activeRun) {
@@ -458,6 +459,7 @@ export async function executeRun(
   channel.appendLine('Checking Python installation...');
   const pythonCheck = await checkPython(pythonPath);
 
+  if (cancellationToken?.isCancellationRequested) return;
   if (!pythonCheck.available) {
     channel.appendLine(`ERROR: ${pythonCheck.error}`);
     void vscode.window.showErrorMessage(
@@ -524,6 +526,8 @@ export async function executeRun(
     channel.appendLine(`  ✓ Using CPU (as requested by preset)`);
   }
 
+  if (cancellationToken?.isCancellationRequested || isRunning()) return;
+
   // Generate run ID and create folder
   const runId = generateRunId(name);
   const runDir = await createRunFolder(workspaceRoot, runId);
@@ -558,6 +562,20 @@ export async function executeRun(
     gpu_reason: gpuReason,
   };
   await writeRequest(runDir, request);
+  // A preflight cancellation can land during either filesystem operation.
+  // Pair the request with a terminal result without touching another active run.
+  if (cancellationToken?.isCancellationRequested || isRunning()) {
+    await writeResult(runDir, {
+      run_id: runId,
+      status: 'failed',
+      exit_code: -1,
+      duration_ms: 0,
+      error: cancellationToken?.isCancellationRequested
+        ? 'Cancelled before launch'
+        : 'Another training run started during setup',
+    });
+    return;
+  }
 
   // Create run token for callback safety
   const runToken = Symbol(runId);
@@ -589,7 +607,7 @@ export async function executeRun(
   };
 
   // Set active run (process will be set after spawn)
-  activeRun = {
+  const run: ActiveRun = {
     token: runToken,
     runId,
     runDir,
@@ -602,6 +620,8 @@ export async function executeRun(
     sigkillTimer: null,
   };
 
+  activeRun = run;
+
   // Wave 3a (FE F-004): publish the `runforge:hasActiveRun` context key so
   // command-palette `when`-clauses and the cancel keybinding gate on
   // training state. Cleared in `handleRunComplete`'s `finally`.
@@ -611,14 +631,15 @@ export async function executeRun(
     true
   );
 
-  // Create callbacks for streaming.
-  // Contract: each callback guards on activeRun.token === runToken — late callbacks from a
-  // prior run are dropped silently. onExit is the sole authority for handleRunComplete.
+  // Keep withProgress alive until the child has exited and its result is persisted.
+  let exited = false;
+  let resolveExit!: (result: RunResult) => void;
+  const exit = new Promise<RunResult>(resolve => { resolveExit = resolve; });
   const callbacks: RunnerCallbacks = {
     /** Stdout line from runner; written to channel + appended to log file. */
     onStdout: (line) => {
       // Guard against late callbacks from a different run
-      if (!activeRun || activeRun.token !== runToken) return;
+      if (exited || activeRun !== run) return;
 
       channel.appendLine(line);
       enqueueLog(line);
@@ -637,7 +658,7 @@ export async function executeRun(
      */
     onStderr: (line) => {
       // Guard against late callbacks from a different run
-      if (!activeRun || activeRun.token !== runToken) return;
+      if (exited || activeRun !== run) return;
 
       // Feed the event consumer first so the §3.1.3 ledger captures
       // run_cancelled / artifacts_written even if the OutputChannel append
@@ -697,92 +718,16 @@ export async function executeRun(
         killRunOnOom(runToken, channel);
       }
     },
-    /**
-     * Process exit; aborted state overrides result before handleRunComplete.
-     *
-     * Phase 4 (FT-BACK-001) — terminal-state detection per §3.1.3:
-     * After exit (graceful or via SIGKILL), invoke
-     * `detectCancelTerminalState` with the §3.1.3 inputs (marker on disk +
-     * events observed + exit code + cancel intent). The detector NEVER
-     * consults exit-timing; it only consults the marker/event ledger. The
-     * result is logged + surfaced; downstream `handleRunComplete` keeps
-     * its existing F-SP-002 run.json check (which is the same source-of-
-     * truth principle applied to the success path — see §3.1.3 antecedent).
-     */
-    onExit: async (result) => {
-      // Guard against late callbacks from a different run
-      if (!activeRun || activeRun.token !== runToken) return;
-
-      // Snapshot detector inputs before clearing state.
-      const cancelIntentFired = activeRun.cancelIntentFired;
-      const observedEvents = activeRun.events.snapshot();
-
-      // Clear any pending SIGKILL timer — process has already exited.
-      if (activeRun.sigkillTimer) {
-        clearTimeout(activeRun.sigkillTimer);
-        activeRun.sigkillTimer = null;
-      }
-
-      // §3.1.3 detector: marker/event ledger first, exit-timing last.
-      // Run only when cancel intent was actually fired — avoids a marker
-      // walk on every successful run.
-      if (cancelIntentFired) {
-        try {
-          const terminalState = await detectCancelTerminalState({
-            runDir,
-            observedEvents,
-            exitCode: result.exit_code,
-            cancelIntentFired,
-          });
-          channel.appendLine(`[cancel-detector] terminal state: ${terminalState}`);
-
-          // Re-classify the result based on the §3.1.3 detector. Successful
-          // races (training finished before cancel landed) keep their
-          // 'succeeded' status; cancelled-graceful/forced both surface as
-          // failed with a specific abortReason.
-          if (terminalState === 'completed') {
-            // Race case: leave result as-is — training succeeded.
-          } else if (terminalState === 'cancelled-graceful') {
-            result = {
-              ...result,
-              status: 'failed',
-              error: 'Cancelled (graceful) — partial cleanup completed',
-            };
-          } else if (terminalState === 'cancelled-forced') {
-            result = {
-              ...result,
-              status: 'failed',
-              error: 'Cancelled (forced) — SIGKILL fired before cleanup completed',
-            };
-          } else if (terminalState === 'crashed') {
-            result = {
-              ...result,
-              status: 'failed',
-              error: result.error ?? 'Crashed during cancel handling',
-            };
-          }
-        } catch (err) {
-          // Detector should never throw — defensive log only.
-          const msg = err instanceof Error ? err.message : String(err);
-          channel.appendLine(`[cancel-detector] error: ${msg}`);
-        }
-      }
-
-      // Legacy abort path for non-cancel aborts (OOM, deactivate). The
-      // cancel-intent path above already overrides the result; only
-      // non-cancel aborts use the prior abortReason fallback.
-      if (activeRun.aborted && !cancelIntentFired) {
-        result = {
-          ...result,
-          status: 'failed',
-          error: activeRun.abortReason || 'Run aborted',
-        };
-      }
-
-      await handleRunComplete(workspaceRoot, runDir, request, result, actualDevice, runToken);
+    onExit: (result) => {
+      if (exited) return;
+      exited = true;
+      run.process = null;
+      resolveExit(result);
     },
   };
 
+  let subscription: vscode.Disposable | undefined;
+  let result: RunResult;
   // Spawn the runner with explicit device using bundled module
   try {
     const proc = spawnRunner(pythonPath, BUNDLED_RUNNER_MODULE, {
@@ -797,41 +742,113 @@ export async function executeRun(
       profile: profile || undefined,
     }, callbacks, bundledRunnerParent);
 
-    // Store process handle for potential kill
-    if (activeRun && activeRun.token === runToken) {
-      activeRun.process = proc;
-    }
-
-    // Phase 4 (FT-BACK-001): wire the CancellationToken to SIGTERM + 5s
-    // SIGKILL trigger per CONTRACT-PHASE-4.md §3.1.1. The token comes from
-    // `vscode.window.withProgress`; clicking the X on the progress
-    // notification fires it. The progress reporter (also from withProgress)
-    // is captured in the onStderr handler above to render the
-    // "Cancelling… Ns" countdown driven by Python's `cancelling` events.
-    if (cancellationToken) {
-      const tokenDisposable = cancellationToken.onCancellationRequested(() => {
+    if (!exited) {
+      run.process = proc;
+      subscription = cancellationToken?.onCancellationRequested(() => {
         cancelActiveRun(runToken, 'user cancelled via VS Code progress UI', channel);
       });
-      // Best-effort cleanup: if the token disposes (e.g. progress closes
-      // without firing cancel), drop the listener.
-      proc.on('close', () => {
-        tokenDisposable.dispose();
-      });
     }
+    result = await exit;
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     channel.appendLine(`ERROR: Failed to start training: ${errorMessage}`);
 
     // Still write a failed result
-    const failedResult: RunResult = {
+    result = {
       run_id: runId,
       status: 'failed',
       exit_code: -1,
       duration_ms: 0,
       error: errorMessage,
     };
-    await handleRunComplete(workspaceRoot, runDir, request, failedResult, actualDevice, runToken);
+  } finally {
+    if (run.sigkillTimer) clearTimeout(run.sigkillTimer);
+    subscription?.dispose();
   }
+
+  if (activeRun?.token !== runToken) return;
+  // Snapshot detector inputs before clearing state.
+  const cancelIntentFired = run.cancelIntentFired;
+  const observedEvents = run.events.snapshot();
+
+  // §3.1.3 detector: marker/event ledger first, exit-timing last.
+  // Run only when cancel intent was actually fired — avoids a marker
+  // walk on every successful run.
+  if (cancelIntentFired) {
+    try {
+      const terminalState = await detectCancelTerminalState({
+        runDir,
+        observedEvents,
+        exitCode: result.exit_code,
+        cancelIntentFired,
+      });
+      channel.appendLine(`[cancel-detector] terminal state: ${terminalState}`);
+
+      // Re-classify the result based on the §3.1.3 detector. Successful
+      // races (training finished before cancel landed) keep their
+      // 'succeeded' status; cancelled-graceful/forced both surface as
+      // failed with a specific abortReason.
+      if (terminalState === 'completed') {
+        // Race case: leave result as-is — training succeeded.
+      } else if (terminalState === 'cancelled-graceful') {
+        result = {
+          ...result,
+          status: 'failed',
+          error: 'Cancelled (graceful) — partial cleanup completed',
+        };
+      } else if (terminalState === 'cancelled-forced') {
+        result = {
+          ...result,
+          status: 'failed',
+          error: 'Cancelled (forced) — SIGKILL fired before cleanup completed',
+        };
+      } else if (terminalState === 'crashed') {
+        result = {
+          ...result,
+          status: 'failed',
+          error: result.error ?? 'Crashed during cancel handling',
+        };
+      }
+    } catch (err) {
+      // Detector should never throw — defensive log only.
+      const msg = err instanceof Error ? err.message : String(err);
+      channel.appendLine(`[cancel-detector] error: ${msg}`);
+    }
+  }
+
+  // Legacy abort path for non-cancel aborts (OOM, deactivate). The
+  // cancel-intent path above already overrides the result; only
+  // non-cancel aborts use the prior abortReason fallback.
+  if (run.aborted && !cancelIntentFired) {
+    result = {
+      ...result,
+      status: 'failed',
+      error: run.abortReason || 'Run aborted',
+    };
+  }
+
+  await handleRunComplete(workspaceRoot, runDir, request, result, actualDevice, runToken);
+}
+
+/** The palette and notification share the same cancellation window and detector. */
+export function requestRunCancellation(): void {
+  if (activeRun) {
+    cancelActiveRun(activeRun.token, 'user cancelled via runforge.cancelActiveRun command', getOutputChannel());
+  }
+}
+
+// Keep escalation attached to the originating child, including on error without close.
+function armEscalation(run: ActiveRun, proc: ChildProcess, delay: number, channel?: vscode.OutputChannel): void {
+  if (run.sigkillTimer) clearTimeout(run.sigkillTimer);
+  run.sigkillTimer = setTimeout(() => {
+    if (activeRun !== run || run.process !== proc || !isProcessRunning(proc)) return;
+    try {
+      channel?.appendLine('[cancel] grace window elapsed — sending SIGKILL');
+      proc.kill('SIGKILL');
+    } catch {
+      // The process may have exited between the check and the signal.
+    }
+  }, delay);
 }
 
 /** Force kill timeout in ms (legacy / non-cancel paths) */
@@ -853,7 +870,7 @@ function cancelActiveRun(
   channel: vscode.OutputChannel
 ): void {
   if (!activeRun || activeRun.token !== runToken) return;
-  if (activeRun.cancelIntentFired) return; // idempotent — multiple cancel clicks
+  if (!activeRun.process || activeRun.aborted) return;
 
   channel.appendLine('');
   channel.appendLine(`Cancel requested: ${reason}`);
@@ -863,8 +880,6 @@ function cancelActiveRun(
   activeRun.abortReason = reason;
 
   const proc = activeRun.process;
-  if (!proc) return;
-
   try {
     proc.kill('SIGTERM');
   } catch {
@@ -874,19 +889,7 @@ function cancelActiveRun(
   // 5s SIGKILL trigger per §3.1.1. Control-flow only — does NOT determine
   // terminal state. The §3.1.3 detector runs after exit and consults the
   // marker/event ledger.
-  if (activeRun.sigkillTimer) {
-    clearTimeout(activeRun.sigkillTimer);
-  }
-  activeRun.sigkillTimer = setTimeout(() => {
-    try {
-      if (isProcessRunning(proc)) {
-        channel.appendLine('[cancel] grace window elapsed — sending SIGKILL');
-        proc.kill('SIGKILL');
-      }
-    } catch {
-      // Already exited.
-    }
-  }, CANCEL_SIGKILL_WINDOW_MS);
+  armEscalation(activeRun, proc, CANCEL_SIGKILL_WINDOW_MS, channel);
 }
 
 /**
@@ -921,15 +924,7 @@ export function killActiveRun(reason: string): void {
       // Process may have already exited; ignore.
     }
 
-    setTimeout(() => {
-      try {
-        if (isProcessRunning(proc)) {
-          proc.kill('SIGKILL');
-        }
-      } catch {
-        // Already exited; ignore.
-      }
-    }, FORCE_KILL_TIMEOUT_MS);
+    armEscalation(activeRun, proc, FORCE_KILL_TIMEOUT_MS);
   }
 }
 
@@ -951,17 +946,7 @@ function killRunOnOom(runToken: symbol, channel: vscode.OutputChannel): void {
     // Graceful kill first
     proc.kill();
 
-    // Force kill fallback after timeout (belt-and-suspenders for stuck processes)
-    setTimeout(() => {
-      try {
-        // Check if process is still alive (exitCode / signalCode stay unset until it exits)
-        if (isProcessRunning(proc)) {
-          proc.kill('SIGKILL'); // Force kill
-        }
-      } catch {
-        // Process already exited, ignore
-      }
-    }, FORCE_KILL_TIMEOUT_MS);
+    armEscalation(activeRun, proc, FORCE_KILL_TIMEOUT_MS);
   }
 
   void vscode.window.showErrorMessage('Training stopped due to memory limits. See logs for details.');

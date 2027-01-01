@@ -27,6 +27,7 @@ const h = vi.hoisted(() => {
     executeRun: vi.fn(),
     isRunning: vi.fn(),
     killActiveRun: vi.fn(),
+    requestRunCancellation: vi.fn(),
     showRunsPicker: vi.fn(),
     inspectDataset: vi.fn(),
     formatInspectResult: vi.fn(),
@@ -71,6 +72,7 @@ vi.mock('../src/runner/run-manager.js', () => ({
   isRunning: h.isRunning,
   setExtensionPath: vi.fn(),
   killActiveRun: h.killActiveRun,
+  requestRunCancellation: h.requestRunCancellation,
 }));
 vi.mock('../src/views/runs-picker.js', () => ({ showRunsPicker: h.showRunsPicker }));
 vi.mock('../src/observability/inspect-command.js', () => ({
@@ -619,13 +621,11 @@ describe('commands that delegate to their observability module', () => {
 });
 
 describe('cancelActiveRun', () => {
-  it('kills the active run with a user-cancel reason naming the command', async () => {
+  it('uses the user cancellation path instead of deactivation', async () => {
     await activated();
     await run('runforge.cancelActiveRun');
 
-    expect(h.killActiveRun).toHaveBeenCalledTimes(1);
-    expect(h.killActiveRun).toHaveBeenCalledWith(
-      'user cancelled via runforge.cancelActiveRun command'
-    );
+    expect(h.requestRunCancellation).toHaveBeenCalledTimes(1);
+    expect(h.killActiveRun).not.toHaveBeenCalled();
   });
 });

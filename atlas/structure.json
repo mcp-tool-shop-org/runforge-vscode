@@ -1874,15 +1874,15 @@
             {
               "in": "runInspectDataset",
               "kind": "catch",
-              "line": 249
+              "line": 242
             },
             {
               "in": "runInspectArtifact",
               "kind": "catch",
-              "line": 334
+              "line": 327
             }
           ],
-          "hash": "02a34c1f2e55cb799179fd18a960df030d3a88e8e508915f48a5711753da948f",
+          "hash": "ac1c8be156bdf70482befa73b90207f9edbe1a2605a449ab1a71dc620efa86c6",
           "importNames": [
             {
               "form": "import",
@@ -1928,6 +1928,14 @@
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
+                },
+                {
+                  "line": 61,
+                  "name": "requestRunCancellation",
+                  "passed": true,
+                  "target": {
+                    "file": "src/runner/run-manager.ts"
+                  }
                 }
               ],
               "exported": true,
@@ -1938,14 +1946,14 @@
             {
               "calls": [
                 {
-                  "line": 82,
+                  "line": 75,
                   "name": "killActiveRun",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 83,
+                  "line": 76,
                   "name": "disposeOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
@@ -1960,14 +1968,14 @@
             {
               "calls": [
                 {
-                  "line": 98,
+                  "line": 91,
                   "name": "isRunning",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 143,
                   "name": "executeRun",
                   "target": {
                     "file": "src/runner/run-manager.ts"
@@ -1982,7 +1990,7 @@
             {
               "calls": [
                 {
-                  "line": 173,
+                  "line": 166,
                   "name": "showRunsPicker",
                   "target": {
                     "file": "src/views/runs-picker.ts"
@@ -1997,21 +2005,21 @@
             {
               "calls": [
                 {
-                  "line": 230,
+                  "line": 223,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 236,
+                  "line": 229,
                   "name": "inspectDataset",
                   "target": {
                     "file": "src/observability/inspect-command.ts"
                   }
                 },
                 {
-                  "line": 238,
+                  "line": 231,
                   "name": "formatInspectResult",
                   "target": {
                     "file": "src/observability/inspect-command.ts"
@@ -2026,14 +2034,14 @@
             {
               "calls": [
                 {
-                  "line": 268,
+                  "line": 261,
                   "name": "getLatestRunMetadataSafe",
                   "target": {
                     "file": "src/observability/metadata-command.ts"
                   }
                 },
                 {
-                  "line": 275,
+                  "line": 268,
                   "name": "openMetadataInEditor",
                   "target": {
                     "file": "src/observability/metadata-command.ts"
@@ -2048,28 +2056,28 @@
             {
               "calls": [
                 {
-                  "line": 318,
+                  "line": 311,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 324,
+                  "line": 317,
                   "name": "inspectArtifact",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 326,
+                  "line": 319,
                   "name": "formatArtifactInspectResult",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 329,
+                  "line": 322,
                   "name": "openInspectionInEditor",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2084,14 +2092,14 @@
             {
               "calls": [
                 {
-                  "line": 362,
+                  "line": 355,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 364,
+                  "line": 357,
                   "name": "browseRuns",
                   "target": {
                     "file": "src/observability/browse-runs-command.ts"
@@ -3430,6 +3438,7 @@
             "isOomError",
             "isRunning",
             "killActiveRun",
+            "requestRunCancellation",
             "setExtensionPath"
           ],
           "failurePaths": [
@@ -3441,60 +3450,50 @@
             {
               "in": "executeRun",
               "kind": "catch",
-              "line": 490
-            },
-            {
-              "in": "onExit",
-              "kind": "catch",
-              "line": 764
+              "line": 492
             },
             {
               "in": "executeRun",
               "kind": "catch",
-              "line": 821
+              "line": 752
+            },
+            {
+              "in": "executeRun",
+              "kind": "catch",
+              "line": 812
+            },
+            {
+              "in": "armEscalation",
+              "kind": "catch",
+              "line": 848
             },
             {
               "in": "cancelActiveRun",
               "kind": "catch",
-              "line": 870
-            },
-            {
-              "in": "cancelActiveRun",
-              "kind": "catch",
-              "line": 886
+              "line": 885
             },
             {
               "in": "killActiveRun",
               "kind": "catch",
-              "line": 920
-            },
-            {
-              "in": "killActiveRun",
-              "kind": "catch",
-              "line": 929
-            },
-            {
-              "in": "killRunOnOom",
-              "kind": "catch",
-              "line": 961
+              "line": 923
             },
             {
               "in": "handleRunComplete",
               "kind": "catch",
-              "line": 1026
+              "line": 1011
             },
             {
               "in": "handleRunComplete",
               "kind": "catch",
-              "line": 1038
+              "line": 1023
             },
             {
               "in": "handleRunComplete",
               "kind": "catch",
-              "line": 1047
+              "line": 1032
             }
           ],
-          "hash": "512fd26ed2b69c1135c990ab5976f9853fa9514c491621c38a0dbc217343e0f5",
+          "hash": "f73aafeae42a811dc083dfb3cd39bce6146c1b54a62d596b90c643485b4f9462",
           "importNames": [
             {
               "form": "import",
@@ -3548,89 +3547,105 @@
             {
               "calls": [
                 {
-                  "line": 459,
+                  "line": 460,
                   "name": "checkPython",
                   "target": {
                     "file": "src/runner/python-runner.ts"
                   }
                 },
                 {
-                  "line": 489,
+                  "line": 491,
                   "name": "detectGpu",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 505,
+                  "line": 507,
                   "name": "selectDevice",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 510,
+                  "line": 512,
                   "name": "getPreset",
                   "target": {
                     "file": "src/presets/registry.ts"
                   }
                 },
                 {
-                  "line": 518,
+                  "line": 520,
                   "name": "getCpuFallbackMessage",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 522,
+                  "line": 524,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 528,
+                  "line": 532,
                   "name": "generateRunId",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 529,
+                  "line": 533,
                   "name": "createRunFolder",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 530,
+                  "line": 534,
                   "name": "createTimestamp",
                   "target": {
                     "file": "src/workspace/index-manager.ts"
                   }
                 },
                 {
-                  "line": 560,
+                  "line": 564,
                   "name": "writeRequest",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 788,
+                  "branch": "cancellationToken?.isCancellationRequested || isRunning()",
+                  "line": 568,
+                  "name": "writeResult",
+                  "target": {
+                    "file": "src/workspace/run-folder.ts"
+                  }
+                },
+                {
+                  "line": 733,
                   "name": "spawnRunner",
                   "target": {
                     "file": "src/runner/python-runner.ts"
                   }
                 },
                 {
-                  "line": 812,
+                  "line": 747,
                   "name": "onCancellationRequested",
                   "target": null
                 },
                 {
-                  "line": 1037,
+                  "line": 267,
+                  "name": "readCancelledMarker",
+                  "target": {
+                    "file": "src/observability/cancelled-marker-reader.ts"
+                  },
+                  "via": "detectCancelTerminalState"
+                },
+                {
+                  "line": 1022,
                   "name": "writeResult",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
@@ -3638,7 +3653,7 @@
                   "via": "handleRunComplete"
                 },
                 {
-                  "line": 1046,
+                  "line": 1031,
                   "name": "readMetrics",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
@@ -3646,7 +3661,7 @@
                   "via": "handleRunComplete"
                 },
                 {
-                  "line": 1056,
+                  "line": 1041,
                   "name": "formatDuration",
                   "target": {
                     "file": "src/utils/format.ts"
@@ -3662,9 +3677,53 @@
             {
               "calls": [
                 {
-                  "line": 858,
+                  "line": 875,
+                  "name": "appendLine",
+                  "target": null,
+                  "via": "cancelActiveRun"
+                },
+                {
+                  "line": 847,
+                  "name": "kill",
+                  "target": null,
+                  "via": "armEscalation"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "requestRunCancellation"
+            },
+            {
+              "calls": [
+                {
+                  "line": 846,
                   "name": "appendLine",
                   "target": null
+                },
+                {
+                  "line": 847,
+                  "name": "kill",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "armEscalation"
+            },
+            {
+              "calls": [
+                {
+                  "line": 875,
+                  "name": "appendLine",
+                  "target": null
+                },
+                {
+                  "line": 847,
+                  "name": "kill",
+                  "target": null,
+                  "via": "armEscalation"
                 }
               ],
               "exported": false,
@@ -3675,9 +3734,35 @@
             {
               "calls": [
                 {
-                  "line": 943,
+                  "line": 846,
+                  "name": "appendLine",
+                  "target": null,
+                  "via": "armEscalation"
+                },
+                {
+                  "line": 847,
+                  "name": "kill",
+                  "target": null,
+                  "via": "armEscalation"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "killActiveRun"
+            },
+            {
+              "calls": [
+                {
+                  "line": 938,
                   "name": "appendLine",
                   "target": null
+                },
+                {
+                  "line": 847,
+                  "name": "kill",
+                  "target": null,
+                  "via": "armEscalation"
                 }
               ],
               "exported": false,
@@ -3688,21 +3773,21 @@
             {
               "calls": [
                 {
-                  "line": 1037,
+                  "line": 1022,
                   "name": "writeResult",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 1046,
+                  "line": 1031,
                   "name": "readMetrics",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 1056,
+                  "line": 1041,
                   "name": "formatDuration",
                   "target": {
                     "file": "src/utils/format.ts"
@@ -3909,7 +3994,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 52,
+      "testedBy": 53,
       "unresolvedSites": 0
     },
     {
@@ -4071,7 +4156,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "b5bdde99fe8a2dba83c799cc6a10329267a367ab5ec6a33684c8d7e3fb812666",
+          "hash": "7701e7c497b2796405fc6c75162feeac9d6cd8e6aab47589e35e657d7445cf81",
           "importNames": [
             {
               "form": "import",
@@ -4111,7 +4196,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a6acb24fd750a183904f552ee6c452bf964cc413e8f7f524d6b48bf67470aefe",
+          "hash": "1db92763419c7fbad94faaaf1e4534c442081fe4f9ab854265ca7125fc222166",
           "importNames": [
             {
               "form": "import",
@@ -4826,7 +4911,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d2372d12eec8f88a76cf0359f1ec4655f51f98de4a223b81f627416e6433ed82",
+          "hash": "fbddb7c2a4d901670357ef2f005fc6f1da75bc68130564acc4d101bdb85a89db",
           "importNames": [
             {
               "form": "import",
@@ -6113,6 +6198,50 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "23f82158d432796db1d029d68dd681158bea85bc13d0e5838a4fbee0035e58a5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/runner/python-runner.ts",
+            "src/runner/run-manager.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/run-lifetime.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "dfaf7138c45fb5a982aec5fd9eb08d5f06fcd7b7fe17cbab9f13559fdf1b15bd",
           "importNames": [
             {
@@ -6674,7 +6803,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 56
+          "files": 57
         }
       ],
       "readers": [],
@@ -7046,6 +7175,13 @@
         {
           "job": "quality-gates",
           "matched": true,
+          "path": "test/run-lifetime.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "quality-gates",
+          "matched": true,
           "path": "test/run-manager-pure.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -7093,7 +7229,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 58,
+      "runsCount": 59,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -7116,7 +7252,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 54,
+          "files": 55,
           "job": "quality-gates",
           "runner": "vitest",
           "step": "Run tests",
@@ -7127,7 +7263,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 54,
+          "files": 55,
           "job": "quality-gates",
           "junit": true,
           "runner": "vitest",
@@ -7629,7 +7765,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 54
+          "files": 55
         },
         {
           "boundary": "python",
@@ -7988,6 +8124,13 @@
         {
           "job": "build",
           "matched": true,
+          "path": "test/run-lifetime.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build",
+          "matched": true,
           "path": "test/run-manager-pure.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -8035,7 +8178,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 56,
+      "runsCount": 57,
       "secrets": [
         "GITHUB_TOKEN",
         "VSCE_PAT"
@@ -8054,7 +8197,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 54,
+          "files": 55,
           "job": "build",
           "runner": "vitest",
           "step": "Run tests",
@@ -8239,8 +8382,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c5321955ef023cdae55bb19c1c2f5e41ee411d6c",
-    "tracked": 255
+    "commit": "9b016782330a9258741907b83993a21c56392d4c",
+    "tracked": 256
   },
   "landings": [
     {
@@ -8757,6 +8900,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 85,
+  "testFiles": 86,
   "unassigned": []
 }
