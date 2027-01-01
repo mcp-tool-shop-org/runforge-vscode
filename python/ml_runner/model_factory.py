@@ -49,7 +49,7 @@ def create_estimator(
         random_state: Random seed for reproducibility
         **kwargs: Additional parameters passed to the estimator
             For logistic_regression: C, solver, max_iter, warm_start
-            For random_forest: n_estimators, max_depth
+            For random_forest: n_estimators, max_depth, min_samples_split, min_samples_leaf
             For linear_svc: C, max_iter
 
     Returns:
@@ -96,6 +96,8 @@ def _create_random_forest(random_state: int, **kwargs: Any) -> Any:
     params: Dict[str, Any] = {
         "n_estimators": kwargs.get("n_estimators", 100),
         "max_depth": kwargs.get("max_depth", None),
+        "min_samples_split": kwargs.get("min_samples_split", 2),
+        "min_samples_leaf": kwargs.get("min_samples_leaf", 1),
         "random_state": random_state,
         "n_jobs": 1,  # Single-threaded for determinism
     }

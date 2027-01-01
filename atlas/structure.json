@@ -777,7 +777,7 @@
               "line": 72
             }
           ],
-          "hash": "0d02c66919224593c896206e49a9cace3041105039bb18fcc5dd0203dfdae1a2",
+          "hash": "e315a43c223bc288d9caf4fe7cc62a5dba9d948ef62be743499584e5c2a82ff1",
           "path": "python/ml_runner/model_factory.py"
         },
         {
@@ -1072,7 +1072,7 @@
               "line": 1250
             }
           ],
-          "hash": "be71e49f521b7a9faf8c7e5fb55679ff9fd498ed5e54e6ef04b91ff1b294f163",
+          "hash": "71a1b039b92acea8fd7852805ac7fe3da0ed8e1c227b48de783d9fed4a95fffb",
           "importOrder": [
             "python/ml_runner/presets.py",
             "python/ml_runner/inspect.py",
@@ -1244,7 +1244,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "c2687b11c14ccbd56e1eb5c9e8cf26ab938c4919c510b4babb7c35bf3091f93d",
+          "hash": "d0f981dc5e5e9fe857eb816690641815b2c9c1e00ed50aff3e7f1112c4b6b4f5",
           "path": "python/ml_runner/test_model_selection.py",
           "pytestStyle": true,
           "testFramework": "pytest"
@@ -1365,7 +1365,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6a6d5f45027fafd3939a24fd0ad71fcb38580f8de50378a8603365082550d47d",
+          "hash": "b6a201aec01d8818d17b525b2c8760b1a5012f48c4201ab86a46298a39609129",
           "path": ".gitignore"
         },
         {
@@ -1393,11 +1393,11 @@
           "path": ".vscode-test.mjs"
         },
         {
-          "hash": "d14265beb5ae56783c19204c73edbc1d7bec9cbf8131b66f15e850bd81aab7f1",
+          "hash": "256bf0b5ed16a7bd84957c7a524f84d17cac29531fa240f2500b91db3fe39649",
           "path": ".vscodeignore"
         },
         {
-          "hash": "c9f7e8c9f2816641f8ae7e9605ea6e91b33e2dc945dd54681cc151fe94a6ce76",
+          "hash": "78550f9506294072d91a275abd07d411fa2fa94132648e2abb3389f30e476e45",
           "path": "CHANGELOG.md"
         },
         {
@@ -1445,7 +1445,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "a0e8152457b37f37279220bca7c6c616c7c698f44fb1908e8c554076d050ace9",
+          "hash": "23a3783d3230a6d2afa548e954d6507023db914a6d70b685844690f84e460a50",
           "path": "README.md"
         },
         {
@@ -1516,15 +1516,15 @@
           "path": "eslint.config.js"
         },
         {
-          "hash": "783b8428057d6bdb3b520ced57426e27a88b5da6933994db03a9b981d36606a4",
+          "hash": "6375da0c048d1753fd4989c4b04c233e676de66a934f6f9396f256ebdd23d012",
           "path": "package-lock.json"
         },
         {
-          "hash": "f89d291157dcd2a610ae17f8dd1fa62246b2e759dab495c07f26d49b906f15c5",
+          "hash": "5abc194c3ea8867b449de32724305e767650f900b9f9b40a8ead31bccea0c4b7",
           "path": "package.json"
         },
         {
-          "hash": "9fe8a0d1f277a6456ed1bdee5af6f5d9c702c2e5d2239a8096c1fa0bf9aaf8ae",
+          "hash": "53b2d97747ceb2c4513e58748eeb83a01004d458e22802b4d117ddd5a16360a1",
           "path": "pyproject.toml"
         },
         {
@@ -1532,7 +1532,7 @@
           "path": "tsconfig.json"
         },
         {
-          "hash": "817cc08da633a9bb9801de0eb8dad15b6bf4a4e4c543e51013826326873c3e2c",
+          "hash": "b74aa11594abacffdce9e19351a6e105f68b201d5f29734a96d4b64a480e2082",
           "path": "uv.lock"
         },
         {
@@ -3286,7 +3286,7 @@
           "exports": [
             "escapeTableCell"
           ],
-          "hash": "bd31672d2cd191795f9f55b5b30c57afe55e433429b5b81516cdb91181182cd6",
+          "hash": "cca697e91fda8f8ea5599b692ba4767d1bbb58d07fd642f3347a2cab1c9e3f4a",
           "path": "src/observability/render/escape.ts"
         },
         {
@@ -5271,7 +5271,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ee0dc90db1c520c3865e325fec92bc8f6beaeb158a711a50bc8d529d33929d3f",
+          "hash": "ecfe95a1f8be770ada9bbacddf28c115ec292d3d276e2a38a2e6528dfe78c756",
           "importNames": [
             {
               "form": "import",
@@ -8239,7 +8239,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "224d68699f4d34ef0555a9e120427f72db595981",
+    "commit": "c5321955ef023cdae55bb19c1c2f5e41ee411d6c",
     "tracked": 255
   },
   "landings": [
@@ -8529,7 +8529,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.2.3"
+      "version": "1.2.4"
     },
     {
       "name": "site",

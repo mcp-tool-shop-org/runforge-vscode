@@ -253,6 +253,57 @@ class TestModelFactory:
         assert get_model_display_name("unknown") == "unknown"
 
 
+class TestForestParameters:
+    @pytest.mark.parametrize("overrides, split, leaf", [
+        ({}, 2, 1),
+        ({"min_samples_split": 5}, 5, 1),
+        ({"min_samples_leaf": 4}, 2, 4),
+    ])
+    def test_factory_forwards_typed_limits(self, overrides, split, leaf):
+        from ml_runner.model_factory import create_estimator
+
+        with patch("sklearn.ensemble.RandomForestClassifier") as constructor:
+            create_estimator("random_forest", random_state=19, **overrides)
+        constructor.assert_called_once_with(
+            n_estimators=100, max_depth=None, min_samples_split=split,
+            min_samples_leaf=leaf, random_state=19, n_jobs=1,
+        )
+
+    def test_validated_limits_reach_constructor_before_fit(self):
+        from ml_runner.hyperparams import validate_and_convert
+        from ml_runner.runner import train_model
+
+        class ConstructorReached(Exception):
+            pass
+
+        params = validate_and_convert("random_forest", {
+            "n_estimators": "23", "max_depth": "6",
+            "min_samples_split": "7", "min_samples_leaf": "3",
+        })
+        with (
+            patch("sklearn.model_selection.train_test_split", return_value=([], [], [], [])),
+            patch("sklearn.ensemble.RandomForestClassifier", side_effect=ConstructorReached) as ctor,
+            pytest.raises(ConstructorReached),
+        ):
+            train_model(
+                [], [], model_family="random_forest", regularization=1.0,
+                solver="lbfgs", max_iter=10, epochs=1, seed=19, hyperparams=params,
+            )
+        ctor.assert_called_once_with(
+            n_estimators=23, max_depth=6, min_samples_split=7,
+            min_samples_leaf=3, random_state=19, n_jobs=1,
+        )
+
+    @pytest.mark.parametrize("name, value", [
+        ("min_samples_split", "1"), ("min_samples_leaf", "0"),
+    ])
+    def test_invalid_limits_are_rejected(self, name, value):
+        from ml_runner.hyperparams import RangeError, validate_and_convert
+
+        with pytest.raises(RangeError):
+            validate_and_convert("random_forest", {name: value})
+
+
 class TestTrainModel:
     """Tests for train_model function with different model families."""
 

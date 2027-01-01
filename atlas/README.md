@@ -1,20 +1,14 @@
 # runforge-vscode: how it works
 
-Mapped at 2026-12-08 from commit 224d686 by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit c532195 by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly TypeScript (91 files), Python (47), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
 
-## What changed since 2026-12-06 (a1d1584)
+## What changed since 2026-12-08 (224d686)
 
-- CI's push trigger now also names `pyproject.toml` and `uv.lock`.
-- CI now also runs python/ml_runner/ and test/fuzz.test.ts.
-- CI now also checks src/.
-- And 3 more changes to doors.
-- README.md is now read by pyproject.toml.
-- python/ml_runner/ is now read by pyproject.toml.
-- 7 files added, 1 removed and 18 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 13 files changed content.
 
 ## What comes in
 
