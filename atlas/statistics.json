@@ -85,7 +85,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "python",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -200,8 +200,8 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 12,
-        "lines": 188,
+        "commits": 11,
+        "lines": 186,
         "path": ".github/workflows/publish.yml"
       },
       {
@@ -275,8 +275,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 17,
-        "lines": 475,
+        "commits": 18,
+        "lines": 487,
         "path": "atlas/README.md"
       },
       {
@@ -285,18 +285,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 17,
-        "lines": 1870,
+        "commits": 18,
+        "lines": 1935,
         "path": "atlas/page.json"
       },
       {
-        "commits": 17,
-        "lines": 4174,
+        "commits": 18,
+        "lines": 4353,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 17,
-        "lines": 19809,
+        "commits": 18,
+        "lines": 19839,
         "path": "atlas/structure.json"
       },
       {
@@ -341,8 +341,23 @@
       },
       {
         "commits": 1,
+        "lines": 4,
+        "path": "python/ml_runner/model_factory.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "python/ml_runner/runner.py"
+      },
+      {
+        "commits": 1,
         "lines": 41,
         "path": "python/ml_runner/test_fuzz_ml_runner.py"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "python/ml_runner/test_model_selection.py"
       },
       {
         "commits": 4,
@@ -555,9 +570,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T10:08:49.115Z",
+  "generatedAt": "2027-01-01T10:21:11.845Z",
   "generatedFrom": {
-    "commit": "c5321955ef023cdae55bb19c1c2f5e41ee411d6c"
+    "commit": "9b016782330a9258741907b83993a21c56392d4c"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -571,43 +586,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 11,
-      "shared": 11,
+      "either": 12,
+      "shared": 12,
       "strength": 1
     },
     {
@@ -628,8 +643,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-09T00:49:04-05:00",
-    "inScopeFiles": 260,
+    "headDate": "2027-01-01T05:13:06-05:00",
+    "inScopeFiles": 261,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 47,
@@ -637,7 +652,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-12T05:49:04.000Z",
+    "since": "2026-07-05T10:13:06.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

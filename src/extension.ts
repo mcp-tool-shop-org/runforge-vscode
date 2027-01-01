@@ -8,7 +8,7 @@
 
 import * as vscode from 'vscode';
 import * as path from 'node:path';
-import { executeRun, getOutputChannel, disposeOutputChannel, isRunning, setExtensionPath, killActiveRun } from './runner/run-manager.js';
+import { executeRun, getOutputChannel, disposeOutputChannel, isRunning, setExtensionPath, killActiveRun, requestRunCancellation } from './runner/run-manager.js';
 import { showRunsPicker } from './views/runs-picker.js';
 import { inspectDataset, formatInspectResult } from './observability/inspect-command.js';
 import { getLatestRunMetadataSafe, openMetadataInEditor } from './observability/metadata-command.js';
@@ -57,15 +57,8 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('runforge.viewInterpretabilityIndex', () => viewLatestInterpretabilityIndex()),
     // Export run summary as markdown
     vscode.commands.registerCommand('runforge.exportRunMarkdown', () => exportLatestRunAsMarkdown()),
-    // Phase 4 (FT-BACK-001): cancel active training. Surfaces the same
-    // underlying killActiveRun pathway as the withProgress X-button + the
-    // deactivate hook. Useful when the withProgress notification was
-    // dismissed (palette stays as a recoverable cancel surface). Also the
-    // smoke test's programmatic cancel surface — withProgress's token is
-    // not externally fireable.
-    vscode.commands.registerCommand('runforge.cancelActiveRun', () =>
-      killActiveRun('user cancelled via runforge.cancelActiveRun command')
-    ),
+    // Keep the palette available when the user dismisses the progress notification.
+    vscode.commands.registerCommand('runforge.cancelActiveRun', requestRunCancellation),
     // Phase 4 (FT-BACK-002): walk .ml/runs/, re-append unindexed runs to
     // .ml/outputs/index.json. Antidote to F-PY-B002 orphan-marker scenarios.
     vscode.commands.registerCommand('runforge.recoverIndex', () => recoverIndex())

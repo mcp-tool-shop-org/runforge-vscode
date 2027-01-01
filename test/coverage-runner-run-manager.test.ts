@@ -192,6 +192,7 @@ function torchCuda(freeGiB: number, totalGiB = 24): void {
 }
 
 interface Started {
+  completion: Promise<void>;
   proc: FakeProc;
   args: string[];
   opts: any;
@@ -213,19 +214,20 @@ async function startRun(
 ): Promise<Started> {
   if (!o.skipExtPath) rm.setExtensionPath(ext);
   const before = h.runners.length;
-  await rm.executeRun(ws, o.preset ?? 'std-train', o.name ?? 'demo run', o.seed, o.dataset, o.token, o.progress);
-  expect(h.runners.length).toBe(before + 1);
+  const completion = rm.executeRun(ws, o.preset ?? 'std-train', o.name ?? 'demo run', o.seed, o.dataset, o.token, o.progress);
+  await until(() => h.runners.length === before + 1, 'runner spawn');
   const proc = h.runners[before] as FakeProc;
   const call = h.spawn.mock.calls.filter((c) => (c[1] as string[]).includes('-m'))[before];
   const args = call[1] as string[];
   const runDir = args[args.indexOf('--out') + 1];
-  return { proc, args, opts: call[2], runDir, runId: path.basename(runDir) };
+  return { completion, proc, args, opts: call[2], runDir, runId: path.basename(runDir) };
 }
 
 async function finish(rm: RM, s: Started, code: number | null): Promise<void> {
   s.proc.exitCode = code;
   s.proc.emit('close', code);
-  await until(() => !rm.isRunning(), 'run to finish');
+  await s.completion;
+  expect(rm.isRunning()).toBe(false);
 }
 
 async function readJson(file: string): Promise<any> {

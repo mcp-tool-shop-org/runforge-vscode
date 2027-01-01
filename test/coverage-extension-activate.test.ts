@@ -39,6 +39,7 @@ vi.mock('../src/runner/run-manager.js', () => ({
   isRunning: vi.fn(),
   setExtensionPath: h.setExtensionPath,
   killActiveRun: h.killActiveRun,
+  requestRunCancellation: vi.fn(),
 }));
 vi.mock('../src/views/runs-picker.js', () => ({ showRunsPicker: vi.fn() }));
 vi.mock('../src/observability/inspect-command.js', () => ({
