@@ -1281,6 +1281,8 @@ def train_model(
             random_state=seed,
             n_estimators=hp.get("n_estimators", 100),
             max_depth=hp.get("max_depth", None),
+            min_samples_split=hp.get("min_samples_split", 2),
+            min_samples_leaf=hp.get("min_samples_leaf", 1),
         )
     elif model_family == "linear_svc":
         estimator = create_estimator(

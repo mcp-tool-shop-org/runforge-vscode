@@ -50,78 +50,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 0,
       "assigned": 0,
-      "changed": 18,
+      "changed": 13,
       "moved": 0,
-      "parts": 5,
-      "removed": 1,
+      "parts": 4,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `pyproject.toml` and `uv.lock`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs python/ml_runner/ and test/fuzz.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "python/ml_runner/",
-          "test/fuzz.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks src/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "src/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 3 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.md is now read by pyproject.toml.",
-        "subjects": [
-          "README.md",
-          "pyproject.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "python/ml_runner/ is now read by pyproject.toml.",
-        "subjects": [
-          "python/ml_runner/",
-          "pyproject.toml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files added, 1 removed and 18 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 13 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "a1d1584f52a89ee7b6c2a0d9c743cb062d1bb0c4",
-      "generatedAt": "2026-12-06T00:46:45.380Z"
+      "commit": "224d68699f4d34ef0555a9e120427f72db595981",
+      "generatedAt": "2026-12-08T18:50:53.448Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "224d68699f4d34ef0555a9e120427f72db595981",
+  "commit": "c5321955ef023cdae55bb19c1c2f5e41ee411d6c",
   "defaultBranch": "main",
   "derived": "10 parts, mostly TypeScript (91 files), Python (47), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
@@ -423,7 +378,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T18:50:53.448Z",
+  "generatedAt": "2027-01-01T10:08:49.115Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "21 writes and 28 reads go to a path their caller passes, not to this repository.",
