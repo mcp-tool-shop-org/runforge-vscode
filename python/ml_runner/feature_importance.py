@@ -214,7 +214,8 @@ def get_feature_names_from_csv_header(csv_path: Path, label_column: str = "label
         List of feature column names in original order
     """
     with open(csv_path, "r", encoding="utf-8") as f:
-        header_line = f.readline().strip()
+        # Match load_csv before splitting or comparing the label column.
+        header_line = f.readline().lstrip("\ufeff").strip()
 
     columns = [col.strip() for col in header_line.split(",")]
     feature_names = [col for col in columns if col != label_column]

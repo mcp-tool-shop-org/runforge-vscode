@@ -52,49 +52,33 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 5,
+      "changed": 2,
       "moved": 0,
-      "parts": 2,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs test/run-lifetime.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "test/run-lifetime.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Build and Release now also runs test/run-lifetime.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "test/run-lifetime.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 5 changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 2 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c5321955ef023cdae55bb19c1c2f5e41ee411d6c",
-      "generatedAt": "2027-01-01T10:08:49.115Z"
+      "commit": "9b016782330a9258741907b83993a21c56392d4c",
+      "generatedAt": "2027-01-01T10:21:11.845Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9b016782330a9258741907b83993a21c56392d4c",
+  "commit": "16ab44faffd0801455800ad583f62e33ce93f690",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly TypeScript (92 files), Python (47), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
+  "derived": "10 parts, mostly TypeScript (92 files), Python (48), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
     {
       "builds": [
@@ -115,7 +99,7 @@
         {
           "boundary": "python",
           "depth": 0,
-          "files": 47
+          "files": 48
         },
         {
           "boundary": "src",
@@ -396,7 +380,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-01T10:21:11.845Z",
+  "generatedAt": "2027-01-02T04:32:16.591Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "21 writes and 28 reads go to a path their caller passes, not to this repository.",
@@ -441,10 +425,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 86,
+  "testFiles": 87,
   "testedBy": {
     "eslint-rules": 0,
-    "python": 15,
+    "python": 16,
     "src": 53
   },
   "testedCodeParts": 3,
