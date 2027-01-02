@@ -7,9 +7,8 @@
  */
 
 import * as vscode from 'vscode';
-import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
+import { exists, getLatestRunDirAsync, getActionableMessage, readJsonFile } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 import { ARTIFACT_FILENAMES, type InterpretabilityIndex } from '../types.js';
 
@@ -120,7 +119,7 @@ export function formatInterpretabilityIndex(index: InterpretabilityIndex, runDir
 export async function openInterpretabilityIndexInEditor(artifactPath: string, runDir: string): Promise<void> {
   // Read and parse the index. A malformed index yields a friendly,
   // file-specific error instead of an unhandled SyntaxError.
-  const parsed = readJsonFileSync<InterpretabilityIndex>(artifactPath);
+  const parsed = await readJsonFile<InterpretabilityIndex>(artifactPath);
   if (!parsed.ok) {
     vscode.window.showErrorMessage(getActionableMessage(parsed.error));
     return;
@@ -155,9 +154,11 @@ export async function viewLatestInterpretabilityIndex(): Promise<void> {
 
   const workspaceRoot = workspaceFolders[0].uri.fsPath;
 
-  // FT-BRIDGE-004a: surface "saved but not indexed" banner. Informational —
-  // command continues regardless of orphan presence.
-  const orphanScan = await listOrphanedRuns(workspaceRoot);
+  // FT-BRIDGE-004a: scan orphans and locate latest run dir concurrently.
+  const [orphanScan, latestRunDir] = await Promise.all([
+    listOrphanedRuns(workspaceRoot),
+    getLatestRunDirAsync(workspaceRoot),
+  ]);
   if (orphanScan.orphans.length > 0) {
     const count = orphanScan.orphans.length;
     const message =
@@ -167,15 +168,13 @@ export async function viewLatestInterpretabilityIndex(): Promise<void> {
     vscode.window.showWarningMessage(message);
   }
 
-  const latestRunDir = getLatestRunDir(workspaceRoot);
-
   if (!latestRunDir) {
     vscode.window.showInformationMessage('No training runs found. Run training first.');
     return;
   }
 
   const artifactPath = path.join(latestRunDir, 'artifacts', ARTIFACT_FILENAMES.INTERPRETABILITY_INDEX_V1_JSON);
-  if (!fs.existsSync(artifactPath)) {
+  if (!(await exists(artifactPath))) {
     vscode.window.showWarningMessage(
       'interpretability.index.v1.json not found. This run may have been created before Phase 3.6.'
     );

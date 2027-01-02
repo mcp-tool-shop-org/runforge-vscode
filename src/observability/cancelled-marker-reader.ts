@@ -27,7 +27,7 @@ import {
   WORKSPACE_PATHS,
   type IndexCancelledMarker,
 } from '../types.js';
-import { exists, readJsonFile } from './fs-safe.js';
+import { exists, mapWithConcurrency, readJsonFile } from './fs-safe.js';
 
 /** Reason a discovered marker was rejected during validation. */
 export type CancelledSkipReason = 'CORRUPT_JSON' | 'INVALID_SHAPE' | 'READ_ERROR';
@@ -147,38 +147,55 @@ export async function listCancelledRuns(workspaceRoot: string): Promise<Cancelle
     return result;
   }
 
-  for (const entry of entries) {
-    if (!entry.isDirectory()) continue;
+  const dirEntries = entries.filter((entry) => entry.isDirectory());
 
+  type PerDirCancelled =
+    | { kind: 'none' }
+    | { kind: 'cancelled'; marker: IndexCancelledMarker }
+    | { kind: 'skip'; skip: CancelledSkip };
+
+  const scanned = await mapWithConcurrency(dirEntries, 16, async (entry): Promise<PerDirCancelled> => {
     const runDirAbs = path.join(runsDir, entry.name);
     const markerPath = path.join(runDirAbs, ARTIFACT_FILENAMES.CANCELLED_MARKER);
 
     if (!(await exists(markerPath))) {
-      continue;
+      return { kind: 'none' };
     }
 
     const parsed = await readJsonFile<unknown>(markerPath);
     if (!parsed.ok) {
-      result.skipped.push({
-        markerPath,
-        runDirName: entry.name,
-        reason: parsed.error.code === 'CORRUPT_JSON' ? 'CORRUPT_JSON' : 'READ_ERROR',
-        detail: parsed.error.message,
-      });
-      continue;
+      return {
+        kind: 'skip',
+        skip: {
+          markerPath,
+          runDirName: entry.name,
+          reason: parsed.error.code === 'CORRUPT_JSON' ? 'CORRUPT_JSON' : 'READ_ERROR',
+          detail: parsed.error.message,
+        },
+      };
     }
 
     if (!isValidCancelledMarker(parsed.value)) {
-      result.skipped.push({
-        markerPath,
-        runDirName: entry.name,
-        reason: 'INVALID_SHAPE',
-        detail: 'marker JSON did not match IndexCancelledMarker shape',
-      });
-      continue;
+      return {
+        kind: 'skip',
+        skip: {
+          markerPath,
+          runDirName: entry.name,
+          reason: 'INVALID_SHAPE',
+          detail: 'marker JSON did not match IndexCancelledMarker shape',
+        },
+      };
     }
 
-    result.cancelled.push(parsed.value);
+    return { kind: 'cancelled', marker: parsed.value };
+  });
+
+  for (const item of scanned) {
+    if (item.kind === 'cancelled') {
+      result.cancelled.push(item.marker);
+    } else if (item.kind === 'skip') {
+      result.skipped.push(item.skip);
+    }
   }
 
   return result;

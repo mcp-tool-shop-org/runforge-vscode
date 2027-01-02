@@ -359,6 +359,7 @@ describe('executeRun guards', () => {
   it('uses the configured runforge.pythonPath for every Python spawn', async () => {
     const rm = await loadRM();
     h.config.pythonPath = 'C:/tools/py/python.exe';
+    h.presetDevice.current = 'auto';
 
     const s = await startRun(rm);
 
@@ -479,6 +480,7 @@ describe('dataset path resolution', () => {
 describe('GPU gating inside executeRun', () => {
   it('enough free VRAM: runs on cuda and records why', async () => {
     const rm = await loadRM();
+    h.presetDevice.current = 'auto';
     torchCuda(16);
 
     const s = await startRun(rm);
@@ -487,7 +489,7 @@ describe('GPU gating inside executeRun', () => {
     expect(text()).toContain('  ✓ Using GPU (16.0 GB free VRAM)');
     expect(text()).toContain('  Device:  cuda (sufficient_vram)');
     const req = await readJson(path.join(s.runDir, 'request.json'));
-    expect(req).toMatchObject({ actual_device: 'cuda', gpu_reason: 'sufficient_vram', requested_device: 'cpu' });
+    expect(req).toMatchObject({ actual_device: 'cuda', gpu_reason: 'sufficient_vram', requested_device: 'auto' });
     await finish(rm, s, 0);
   });
 
@@ -522,15 +524,19 @@ describe('GPU gating inside executeRun', () => {
     await finish(rm, s, 0);
   });
 
-  it('preset that asks for cpu and a machine without CUDA: no warning, says it is as requested', async () => {
+  it('preset that asks for cpu skips torch and nvidia-smi probes completely', async () => {
     const rm = await loadRM();
     h.presetDevice.current = 'cpu';
+    torchCuda(16);
 
     const s = await startRun(rm);
 
     expect(h.warnMsg).not.toHaveBeenCalled();
     expect(text()).toContain('  ✓ Using CPU (as requested by preset)');
     expect(text()).toContain('  Device:  cpu (no_cuda)');
+    // Only --version and runner (-u) spawned — zero torch (-c) or nvidia-smi probes.
+    expect(h.spawn.mock.calls.map((c) => (c[1] as string[])[0])).toEqual(['--version', '-u']);
+    expect(h.spawn.mock.calls.some((c) => c[0] === 'nvidia-smi')).toBe(false);
     await finish(rm, s, 0);
   });
 
@@ -551,6 +557,7 @@ describe('GPU gating inside executeRun', () => {
 
   it('GPU probe throwing a non-Error value is stringified', async () => {
     const rm = await loadRM();
+    h.presetDevice.current = 'auto';
     beh.torch = { throws: 'plain string failure' };
 
     const s = await startRun(rm);
@@ -903,6 +910,7 @@ describe('run completion', () => {
 describe('GPU out-of-memory handling', () => {
   it('on cuda, an OOM stderr line terminates the process once and the result carries the OOM reason', async () => {
     const rm = await loadRM();
+    h.presetDevice.current = 'auto';
     torchCuda(16);
     const s = await startRun(rm);
 
@@ -1229,6 +1237,7 @@ describe('SIGKILL escalation for a process that ignores SIGTERM', () => {
 
   it('OOM: SIGKILL follows 2 s after the graceful kill if the process is still running', async () => {
     const rm = await loadRM();
+    h.presetDevice.current = 'auto';
     torchCuda(16);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const s = await startRun(rm);

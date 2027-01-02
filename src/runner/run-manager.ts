@@ -6,7 +6,6 @@
 import * as vscode from 'vscode';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import type { ChildProcess } from 'node:child_process';
 import type { PresetId, RunRequest, RunResult, DeviceType, ModelFamily, TrainingProfile } from '../types.js';
 import { ARTIFACT_FILENAMES } from '../types.js';
@@ -408,7 +407,13 @@ export async function executeRun(
   if (resolvedDatasetPath === undefined) {
     const configuredDatasetPath = config.get<string>('datasetPath', '');
     if (configuredDatasetPath && configuredDatasetPath.length > 0) {
-      if (!existsSync(configuredDatasetPath)) {
+      let datasetExists = true;
+      try {
+        await fs.access(configuredDatasetPath);
+      } catch {
+        datasetExists = false;
+      }
+      if (!datasetExists) {
         const message = buildDatasetNotFoundMessage(configuredDatasetPath);
         const safeError: SafeError = {
           code: 'NOT_FOUND',
@@ -484,47 +489,50 @@ export async function executeRun(
     return;
   }
 
-  // GPU Preflight Check (must happen before run starts)
-  channel.appendLine('');
-  channel.appendLine('Detecting GPU capabilities...');
-  let gpuInfo;
-  try {
-    gpuInfo = await detectGpu(pythonPath);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    channel.appendLine(`  GPU detection failed: ${message}`);
-    channel.appendLine('  GPU detection failed; falling back to CPU.');
-    gpuInfo = {
-      cuda_available: false,
-      total_vram: 0,
-      free_vram: 0,
-      detection_method: 'none' as const,
-      status: 'GPU detection failed',
-    };
-  }
-  channel.appendLine(`  ${gpuInfo.status}`);
-
-  // Select device based on GPU info and preset requirements
-  const deviceSelection = selectDevice(gpuInfo, presetId);
-  const actualDevice = deviceSelection.device;
-  const gpuReason = deviceSelection.reason;
-
-  // Get preset for requested device
+  // Read preset first so CPU-only presets skip torch / nvidia-smi probes entirely.
   const preset = getPreset(presetId);
   const requestedDevice = preset.defaults.device;
-
-  // Determine if user wanted GPU (auto prefers GPU, or explicit cuda)
   const wantedGpu = requestedDevice === 'cuda' || requestedDevice === 'auto';
 
-  // Show CPU fallback warning only when we wanted GPU but got CPU
-  if (actualDevice === 'cpu' && wantedGpu) {
-    const fallbackMsg = getCpuFallbackMessage(deviceSelection, presetId);
-    channel.appendLine(`  ⚠ ${fallbackMsg}`);
-    void vscode.window.showWarningMessage(fallbackMsg);
-  } else if (actualDevice === 'cuda') {
-    channel.appendLine(`  ✓ Using GPU (${formatBytes(gpuInfo.free_vram)} free VRAM)`);
-  } else if (actualDevice === 'cpu' && requestedDevice === 'cpu') {
-    channel.appendLine(`  ✓ Using CPU (as requested by preset)`);
+  let actualDevice: DeviceType = 'cpu';
+  let gpuReason: RunRequest['gpu_reason'] = 'no_cuda';
+
+  if (wantedGpu) {
+    // GPU Preflight Check (only when preset wants GPU)
+    channel.appendLine('');
+    channel.appendLine('Detecting GPU capabilities...');
+    let gpuInfo;
+    try {
+      gpuInfo = await detectGpu(pythonPath);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      channel.appendLine(`  GPU detection failed: ${message}`);
+      channel.appendLine('  GPU detection failed; falling back to CPU.');
+      gpuInfo = {
+        cuda_available: false,
+        total_vram: 0,
+        free_vram: 0,
+        detection_method: 'none' as const,
+        status: 'GPU detection failed',
+      };
+    }
+    channel.appendLine(`  ${gpuInfo.status}`);
+
+    // Select device based on GPU info and preset requirements
+    const deviceSelection = selectDevice(gpuInfo, presetId);
+    actualDevice = deviceSelection.device;
+    gpuReason = deviceSelection.reason;
+
+    if (actualDevice === 'cpu') {
+      const fallbackMsg = getCpuFallbackMessage(deviceSelection, presetId);
+      channel.appendLine(`  ⚠ ${fallbackMsg}`);
+      void vscode.window.showWarningMessage(fallbackMsg);
+    } else {
+      channel.appendLine(`  ✓ Using GPU (${formatBytes(gpuInfo.free_vram)} free VRAM)`);
+    }
+  } else {
+    channel.appendLine('');
+    channel.appendLine('  ✓ Using CPU (as requested by preset)');
   }
 
   if (cancellationToken?.isCancellationRequested || isRunning()) return;

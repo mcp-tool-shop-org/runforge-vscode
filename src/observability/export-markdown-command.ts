@@ -6,14 +6,14 @@
  */
 
 import * as vscode from 'vscode';
-import * as fs from 'node:fs';
+import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import {
   getLatestRunEntry,
   getLatestRunMetadataSafe,
   surfaceOrphanBannerIfAny,
 } from './metadata-command.js';
-import { getLatestRunDir, resolveContainedPath } from './fs-safe.js';
+import { exists, getLatestRunDirAsync, resolveContainedPath } from './fs-safe.js';
 import { escapeTableCell } from './render/escape.js';
 import {
   ARTIFACT_FILENAMES,
@@ -44,9 +44,9 @@ interface InterpIndex {
 /**
  * Safely read and parse a JSON file as type T, returning null on any error.
  */
-function readJsonSafe<T>(filePath: string): T | null {
+async function readJsonSafe<T>(filePath: string): Promise<T | null> {
   try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf-8')) as T;
+    return JSON.parse(await fs.readFile(filePath, 'utf-8')) as T;
   } catch {
     return null;
   }
@@ -85,13 +85,13 @@ function toWorkspaceRelativePosix(targetPath: string, workspaceRoot: string): st
  * passed through {@link escapeTableCell} so that an embedded `|` cannot break
  * markdown table column alignment.
  */
-function buildMarkdown(
+async function buildMarkdown(
   metadata: RunMetadata,
   metricsV1: MetricsV1 | null,
   interpIndex: InterpIndex | null,
   runDir: string,
   workspaceRoot: string
-): string {
+): Promise<string> {
   // Render the run directory relative to the workspace so artifact rows never
   // embed an absolute local/home path.
   const runDirRel = toWorkspaceRelativePosix(runDir, workspaceRoot);
@@ -225,26 +225,25 @@ function buildMarkdown(
     lines.push(`| Model | \`${escapeTableCell(toWorkspaceRelativePosix(metadata.artifacts.model_pkl, workspaceRoot))}\` |`);
   }
 
-  // List files in the run directory.
+  // List files in the run directory asynchronously.
   // If listing fails (permission, race, etc.), surface a note in the markdown
   // and log to the output channel rather than swallowing the error.
   try {
-    const files = fs.readdirSync(runDir);
-    for (const file of files) {
-      if (file === ARTIFACT_FILENAMES.RUN_JSON || file === 'run-summary.md') {
+    const entries = await fs.readdir(runDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.name === ARTIFACT_FILENAMES.RUN_JSON || entry.name === 'run-summary.md') {
         continue;
       }
-      const stat = fs.statSync(path.join(runDir, file));
-      if (stat.isFile()) {
+      if (entry.isFile()) {
         // Workspace-relative + posix: rendered output is OS-stable and carries
-        // no absolute local/home prefix. path.join above is for IO only.
-        lines.push(`| ${escapeTableCell(file)} | \`${escapeTableCell(path.posix.join(runDirRel, file))}\` |`);
+        // no absolute local/home prefix.
+        lines.push(`| ${escapeTableCell(entry.name)} | \`${escapeTableCell(path.posix.join(runDirRel, entry.name))}\` |`);
       }
     }
     // Check artifacts subdirectory
     const artifactsDir = path.join(runDir, 'artifacts');
-    if (fs.existsSync(artifactsDir)) {
-      const artifactFiles = fs.readdirSync(artifactsDir);
+    if (await exists(artifactsDir)) {
+      const artifactFiles = await fs.readdir(artifactsDir);
       for (const file of artifactFiles) {
         lines.push(`| artifacts/${escapeTableCell(file)} | \`${escapeTableCell(path.posix.join(runDirRel, 'artifacts', file))}\` |`);
       }
@@ -282,15 +281,13 @@ export async function exportLatestRunAsMarkdown(): Promise<void> {
 
   const workspaceRoot = workspaceFolders[0].uri.fsPath;
 
-  // FT-BRIDGE-004a: surface "saved but not indexed" banner first.
-  // Informational — command continues regardless.
-  await surfaceOrphanBannerIfAny(workspaceRoot);
-
-  // Get metadata via the safe path. We already surfaced the banner above, so
-  // tell the helper to skip its own surfacing (avoids double-fire).
-  const metaResult = await getLatestRunMetadataSafe(workspaceRoot, {
-    surfaceOrphanBanner: false,
-  });
+  // FT-BRIDGE-004a: scan orphans concurrently with metadata & latest-entry reads.
+  // Pass surfaceOrphanBanner: false to avoid double-firing the banner.
+  const [, metaResult, latestEntry] = await Promise.all([
+    surfaceOrphanBannerIfAny(workspaceRoot),
+    getLatestRunMetadataSafe(workspaceRoot, { surfaceOrphanBanner: false }),
+    getLatestRunEntry(workspaceRoot),
+  ]);
   if (!metaResult.ok) {
     vscode.window.showInformationMessage(metaResult.message);
     return;
@@ -304,33 +301,34 @@ export async function exportLatestRunAsMarkdown(): Promise<void> {
   // newest mtime.
   let runDir: string | null = null;
   const runsRoot = path.join(workspaceRoot, WORKSPACE_PATHS.RUNS_DIR);
-  const latestEntry = await getLatestRunEntry(workspaceRoot);
   if (latestEntry?.run_dir) {
     const candidate = resolveContainedPath(workspaceRoot, latestEntry.run_dir);
     if (
       candidate &&
       resolveContainedPath(runsRoot, candidate) !== null &&
-      fs.existsSync(candidate)
+      (await exists(candidate))
     ) {
       runDir = candidate;
     }
   }
   if (!runDir) {
-    runDir = getLatestRunDir(workspaceRoot);
+    runDir = await getLatestRunDirAsync(workspaceRoot);
   }
   if (!runDir) {
     vscode.window.showErrorMessage('Could not locate run directory.');
     return;
   }
 
-  // Load optional detailed files
-  const metricsV1 = readJsonSafe<MetricsV1>(path.join(runDir, ARTIFACT_FILENAMES.METRICS_V1_JSON));
-  const interpIndex = readJsonSafe<InterpIndex>(path.join(runDir, 'artifacts', ARTIFACT_FILENAMES.INTERPRETABILITY_INDEX_V1_JSON));
+  // Load optional detailed files concurrently
+  const [metricsV1, interpIndex] = await Promise.all([
+    readJsonSafe<MetricsV1>(path.join(runDir, ARTIFACT_FILENAMES.METRICS_V1_JSON)),
+    readJsonSafe<InterpIndex>(path.join(runDir, 'artifacts', ARTIFACT_FILENAMES.INTERPRETABILITY_INDEX_V1_JSON)),
+  ]);
 
-  // Build and write
-  const markdown = buildMarkdown(metadata, metricsV1, interpIndex, runDir, workspaceRoot);
+  // Build and write asynchronously
+  const markdown = await buildMarkdown(metadata, metricsV1, interpIndex, runDir, workspaceRoot);
   const summaryPath = path.join(runDir, 'run-summary.md');
-  fs.writeFileSync(summaryPath, markdown, 'utf-8');
+  await fs.writeFile(summaryPath, markdown, 'utf-8');
 
   // Open in editor
   const uri = vscode.Uri.file(summaryPath);

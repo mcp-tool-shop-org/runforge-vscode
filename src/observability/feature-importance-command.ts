@@ -5,9 +5,8 @@
  */
 
 import * as vscode from 'vscode';
-import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
+import { exists, getLatestRunDirAsync, getActionableMessage, readJsonFile } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 import { ARTIFACT_FILENAMES, type FeatureImportance } from '../types.js';
 
@@ -81,7 +80,7 @@ export function formatFeatureImportance(artifact: FeatureImportance): string {
 export async function openFeatureImportanceInEditor(artifactPath: string): Promise<void> {
   // Read and parse the artifact. A malformed artifact yields a friendly,
   // file-specific error instead of an unhandled SyntaxError.
-  const parsed = readJsonFileSync<FeatureImportance>(artifactPath);
+  const parsed = await readJsonFile<FeatureImportance>(artifactPath);
   if (!parsed.ok) {
     vscode.window.showErrorMessage(getActionableMessage(parsed.error));
     return;
@@ -116,9 +115,11 @@ export async function viewLatestFeatureImportance(): Promise<void> {
 
   const workspaceRoot = workspaceFolders[0].uri.fsPath;
 
-  // FT-BRIDGE-004a: surface "saved but not indexed" banner. Informational —
-  // command continues regardless of orphan presence.
-  const orphanScan = await listOrphanedRuns(workspaceRoot);
+  // FT-BRIDGE-004a: scan orphans and locate latest run dir concurrently.
+  const [orphanScan, latestRunDir] = await Promise.all([
+    listOrphanedRuns(workspaceRoot),
+    getLatestRunDirAsync(workspaceRoot),
+  ]);
   if (orphanScan.orphans.length > 0) {
     const count = orphanScan.orphans.length;
     const message =
@@ -128,19 +129,17 @@ export async function viewLatestFeatureImportance(): Promise<void> {
     vscode.window.showWarningMessage(message);
   }
 
-  const latestRunDir = getLatestRunDir(workspaceRoot);
-
   if (!latestRunDir) {
     vscode.window.showInformationMessage('No training runs found. Run training first.');
     return;
   }
 
   const artifactPath = path.join(latestRunDir, 'artifacts', ARTIFACT_FILENAMES.FEATURE_IMPORTANCE_V1_JSON);
-  if (!fs.existsSync(artifactPath)) {
+  if (!(await exists(artifactPath))) {
     // Check run.json to see if this run has feature importance
     const runJsonPath = path.join(latestRunDir, ARTIFACT_FILENAMES.RUN_JSON);
-    if (fs.existsSync(runJsonPath)) {
-      const runJsonResult = readJsonFileSync<{ feature_importance_schema_version?: string }>(runJsonPath);
+    if (await exists(runJsonPath)) {
+      const runJsonResult = await readJsonFile<{ feature_importance_schema_version?: string }>(runJsonPath);
       if (!runJsonResult.ok) {
         // Corrupt run.json: friendly error instead of an unhandled SyntaxError.
         vscode.window.showErrorMessage(getActionableMessage(runJsonResult.error));

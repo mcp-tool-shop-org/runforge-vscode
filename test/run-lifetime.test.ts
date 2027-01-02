@@ -30,6 +30,9 @@ vi.mock('../src/runner/gpu-probe.js', () => ({
   selectDevice: () => ({ device: mocks.device, reason: 'mock' }),
   getCpuFallbackMessage: () => 'mock', formatBytes: () => '0',
 }));
+vi.mock('../src/presets/registry.js', () => ({
+  getPreset: (id: string) => ({ id, name: id, defaults: { device: mocks.device } }),
+}));
 vi.mock('../src/workspace/run-folder.js', () => ({
   generateRunId: () => 'r', createRunFolder: async () => '/fake/r',
   writeRequest: mocks.request, appendLog: vi.fn(), readMetrics: async () => ({}), writeResult: mocks.write,

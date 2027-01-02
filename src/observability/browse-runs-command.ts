@@ -270,7 +270,8 @@ async function inspectArtifact(
       context.pythonPath,
       context.runnerPath,
       artifactPath,
-      workspaceRoot
+      workspaceRoot,
+      { surfaceOrphanBanner: false }
     );
 
     context.channel.appendLine(formatArtifactInspectResult(result));

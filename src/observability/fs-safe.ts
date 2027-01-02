@@ -36,12 +36,42 @@ export interface SafeError {
 }
 
 /**
+ * Map an array with bounded async concurrency, preserving input order.
+ */
+export async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  limit: number,
+  worker: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  if (items.length === 0) {
+    return [];
+  }
+  const results = new Array<R>(items.length);
+  const concurrency = Math.max(1, Math.min(limit, items.length));
+  let nextIndex = 0;
+
+  async function runWorker(): Promise<void> {
+    while (true) {
+      const idx = nextIndex++;
+      if (idx >= items.length) {
+        return;
+      }
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, () => runWorker()));
+  return results;
+}
+
+/**
  * Get the latest run directory under `<workspaceRoot>/.ml/runs` by mtime.
  *
  * Returns the absolute path to the most recently modified run directory,
  * or `null` if `.ml/runs` does not exist or is empty.
  *
- * Synchronous: callers in observability commands consume this directly without await.
+ * Synchronous: retained for synchronous callers/tests. Async observability
+ * commands should prefer {@link getLatestRunDirAsync}.
  */
 export function getLatestRunDir(workspaceRoot: string): string | null {
   const runsDir = path.join(workspaceRoot, WORKSPACE_PATHS.RUNS_DIR);
@@ -60,6 +90,45 @@ export function getLatestRunDir(workspaceRoot: string): string | null {
     .sort((a, b) => b.mtime.getTime() - a.mtime.getTime());
 
   return runDirs.length > 0 ? runDirs[0].path : null;
+}
+
+/**
+ * Async version of {@link getLatestRunDir} that avoids blocking the VS Code
+ * extension host while scanning `.ml/runs` and stats directories concurrently.
+ */
+export async function getLatestRunDirAsync(workspaceRoot: string): Promise<string | null> {
+  const runsDir = path.join(workspaceRoot, WORKSPACE_PATHS.RUNS_DIR);
+  let entries: fsSync.Dirent[];
+  try {
+    entries = await fs.readdir(runsDir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+
+  const dirEntries = entries.filter(e => e.isDirectory());
+  if (dirEntries.length === 0) {
+    return null;
+  }
+
+  const statted = await mapWithConcurrency(dirEntries, 16, async (e) => {
+    const fullPath = path.join(runsDir, e.name);
+    try {
+      const stat = await fs.stat(fullPath);
+      return { path: fullPath, mtimeMs: stat.mtimeMs };
+    } catch {
+      return null;
+    }
+  });
+
+  let latestPath: string | null = null;
+  let latestMtime = -Infinity;
+  for (const item of statted) {
+    if (item && item.mtimeMs > latestMtime) {
+      latestMtime = item.mtimeMs;
+      latestPath = item.path;
+    }
+  }
+  return latestPath;
 }
 
 /**

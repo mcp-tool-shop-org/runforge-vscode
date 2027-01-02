@@ -53,6 +53,17 @@ vi.mock('node:fs', async (importOriginal) => {
   return { ...actual, readdirSync, default: { ...actual, readdirSync } };
 });
 
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs/promises')>();
+  const readdir = (async (p: string, ...rest: unknown[]) => {
+    if (h.failListingOf !== null && path.resolve(String(p)) === path.resolve(h.failListingOf)) {
+      throw new Error('EACCES: permission denied, scandir');
+    }
+    return (actual.readdir as (...a: unknown[]) => Promise<unknown>)(p, ...rest);
+  }) as typeof actual.readdir;
+  return { ...actual, readdir, default: { ...actual, readdir } };
+});
+
 import { exportLatestRunAsMarkdown } from '../src/observability/export-markdown-command.js';
 import {
   formatMetadata,
