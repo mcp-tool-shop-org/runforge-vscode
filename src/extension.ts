@@ -231,8 +231,13 @@ async function runInspectDataset(): Promise<void> {
   channel.appendLine('');
   channel.appendLine('Inspecting dataset...');
 
+  const configuredRunnerModule = config.get<string>('mlRunnerModule', 'ml_runner').trim();
+
   try {
-    const result = await inspectDataset(pythonPath, runnerPath, datasetPath);
+    const result =
+      configuredRunnerModule && configuredRunnerModule !== 'ml_runner'
+        ? await inspectDataset(pythonPath, runnerPath, datasetPath, 'label', configuredRunnerModule)
+        : await inspectDataset(pythonPath, runnerPath, datasetPath);
 
     channel.appendLine(formatInspectResult(result));
 

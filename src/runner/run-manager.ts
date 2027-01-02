@@ -11,6 +11,7 @@ import type { ChildProcess } from 'node:child_process';
 import type { PresetId, RunRequest, RunResult, DeviceType, ModelFamily, TrainingProfile } from '../types.js';
 import { ARTIFACT_FILENAMES } from '../types.js';
 import { checkPython, spawnRunner, type RunnerCallbacks } from './python-runner.js';
+import { resolveRunnerModule } from './runner-module.js';
 import { detectGpu, selectDevice, getCpuFallbackMessage, formatBytes } from './gpu-probe.js';
 import {
   generateRunId,
@@ -728,9 +729,13 @@ export async function executeRun(
 
   let subscription: vscode.Disposable | undefined;
   let result: RunResult;
-  // Spawn the runner with explicit device using bundled module
+  // Spawn the runner with explicit device using configured runner module (defaulting to bundled ml_runner)
   try {
-    const proc = spawnRunner(pythonPath, BUNDLED_RUNNER_MODULE, {
+    const runnerModule = resolveRunnerModule(
+      config.get<string>('mlRunnerModule', BUNDLED_RUNNER_MODULE),
+      BUNDLED_RUNNER_MODULE
+    );
+    const proc = spawnRunner(pythonPath, runnerModule, {
       preset_id: presetId,
       run_dir: runDir,
       name,

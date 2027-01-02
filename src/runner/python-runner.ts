@@ -15,6 +15,8 @@ export interface PythonCheck {
   error?: string;
 }
 
+export { resolveRunnerModule } from './runner-module.js';
+
 /**
  * Build environment for any Python subprocess spawned by the extension.
  *
