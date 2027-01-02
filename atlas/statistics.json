@@ -151,7 +151,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 8,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     },
     {
@@ -167,7 +167,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 10,
+      "qualifyingSourceCommits": 11,
       "rebaseline": null
     }
   ],
@@ -275,8 +275,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 22,
-        "lines": 531,
+        "commits": 23,
+        "lines": 551,
         "path": "atlas/README.md"
       },
       {
@@ -285,18 +285,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 22,
-        "lines": 2071,
+        "commits": 23,
+        "lines": 2133,
         "path": "atlas/page.json"
       },
       {
-        "commits": 22,
-        "lines": 4605,
+        "commits": 23,
+        "lines": 4728,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 22,
-        "lines": 20218,
+        "commits": 23,
+        "lines": 20674,
         "path": "atlas/structure.json"
       },
       {
@@ -425,8 +425,8 @@
         "path": "site/src/styles/starlight-custom.css"
       },
       {
-        "commits": 3,
-        "lines": 37,
+        "commits": 4,
+        "lines": 44,
         "path": "src/extension.ts"
       },
       {
@@ -453,6 +453,11 @@
         "commits": 2,
         "lines": 146,
         "path": "src/observability/fs-safe.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "src/observability/inspect-command.ts"
       },
       {
         "commits": 1,
@@ -490,9 +495,19 @@
         "path": "src/runner/gpu-probe.ts"
       },
       {
-        "commits": 4,
-        "lines": 372,
+        "commits": 1,
+        "lines": 2,
+        "path": "src/runner/python-runner.ts"
+      },
+      {
+        "commits": 5,
+        "lines": 381,
         "path": "src/runner/run-manager.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "src/runner/runner-module.ts"
       },
       {
         "commits": 1,
@@ -621,6 +636,11 @@
       },
       {
         "commits": 1,
+        "lines": 68,
+        "path": "test/wave-g20-runner-module.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 3,
         "path": "tsconfig.json"
       },
@@ -640,9 +660,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T12:22:35.486Z",
+  "generatedAt": "2027-01-02T14:12:54.674Z",
   "generatedFrom": {
-    "commit": "082d5f1ff5989f8675b391136e4fc6cae88d78a4"
+    "commit": "adeddda0a154c9f04ad73a092d93787a7d8a968f"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -656,43 +676,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
@@ -713,16 +733,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T04:31:17-05:00",
+    "headDate": "2027-01-02T07:29:22-05:00",
     "inScopeFiles": 266,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 52,
+    "qualifyingCommits": 53,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T09:31:17.000Z",
+    "since": "2026-07-06T12:29:22.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

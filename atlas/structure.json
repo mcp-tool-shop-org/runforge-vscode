@@ -37,7 +37,7 @@
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "8b5c1d62fc555260212e07e66a000708b5afda3f9288d39c383b31804f4b98b0",
+          "hash": "29405150013929502388df0764eecd7b9a5f57f1afa1df61ad5489b6a4768c14",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -7549,6 +7549,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -7636,7 +7656,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -7647,6 +7667,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -8574,7 +8604,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "082d5f1ff5989f8675b391136e4fc6cae88d78a4",
+    "commit": "adeddda0a154c9f04ad73a092d93787a7d8a968f",
     "tracked": 261
   },
   "landings": [
