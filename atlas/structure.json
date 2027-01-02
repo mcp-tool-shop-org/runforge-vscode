@@ -890,7 +890,7 @@
             "get_param_provenance",
             "resolve_config"
           ],
-          "hash": "89aa823df5b8ed1f24c5422ef6f9248f58fe1d55afa986a95ddd2e14206a0353",
+          "hash": "73f5840b1ec522103f54b109c2bd663910c0a47bd9ecaf6129696a957a4e8101",
           "importsFiles": [
             "python/ml_runner/profiles.py"
           ],
@@ -1072,7 +1072,7 @@
               "line": 1250
             }
           ],
-          "hash": "71a1b039b92acea8fd7852805ac7fe3da0ed8e1c227b48de783d9fed4a95fffb",
+          "hash": "d8fe5f3a2c3f75fa32068c25bc9a0a91f701230500c545a3d8db4656bb78f3a5",
           "importOrder": [
             "python/ml_runner/presets.py",
             "python/ml_runner/inspect.py",
@@ -1286,6 +1286,17 @@
           "path": "python/ml_runner/test_observability.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_cli_null_preserves_other_profile_values_and_profile_identity",
+            "test_cli_override_records_training_types_and_preserves_raw_debug_values",
+            "test_no_parameters_still_omits_metadata_field",
+            "test_runner_records_the_values_passed_to_training"
+          ],
+          "hash": "2e30dc59a3e64343a5fc971a0519ab6cc3e43b91b8ef28c801ebb2098fec2a20",
+          "path": "python/ml_runner/test_param_provenance.py",
+          "pytestStyle": true
         },
         {
           "hash": "914d0fe2f1298365d134174de7293a7fab77d3bfb2447cd885c3a4d638543013",
@@ -6809,7 +6820,7 @@
         {
           "boundary": "python",
           "depth": 0,
-          "files": 48
+          "files": 49
         },
         {
           "boundary": "src",
@@ -7261,7 +7272,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 48,
+          "files": 49,
           "job": "quality-gates",
           "runner": "pytest",
           "step": "Run Python runner tests"
@@ -8398,8 +8409,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "16ab44faffd0801455800ad583f62e33ce93f690",
-    "tracked": 257
+    "commit": "754cdc1a177f753e1b54002c317903a7e6feb33e",
+    "tracked": 258
   },
   "landings": [
     {
@@ -8916,6 +8927,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 87,
+  "testFiles": 88,
   "unassigned": []
 }

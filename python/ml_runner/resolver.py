@@ -124,7 +124,9 @@ def resolve_config(
     )
 
 
-def get_param_provenance(config: ResolvedConfig) -> List[Dict[str, Any]]:
+def get_param_provenance(
+    config: ResolvedConfig, *, typed_values: Optional[Dict[str, Any]] = None
+) -> List[Dict[str, Any]]:
     """
     Get provenance info for all resolved parameters.
 
@@ -132,11 +134,17 @@ def get_param_provenance(config: ResolvedConfig) -> List[Dict[str, Any]]:
 
     Args:
         config: ResolvedConfig from resolve_config
+        typed_values: Complete validated training values for run metadata.
+            Omit to inspect raw resolver values for debugging.
 
     Returns:
         List of dicts with name, value, source for each param
     """
     return [
-        {"name": ps.name, "value": ps.value, "source": ps.source}
+        {
+            "name": ps.name,
+            "value": ps.value if typed_values is None else typed_values[ps.name],
+            "source": ps.source,
+        }
         for ps in sorted(config.param_sources.values(), key=lambda x: x.name)
     ]
