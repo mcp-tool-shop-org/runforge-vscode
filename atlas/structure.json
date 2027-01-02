@@ -33,7 +33,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "f3649192d2156c43cc56c187b074dc102e672eb72c3c8f0ede7a969a1dc67ade",
+          "hash": "9f822098c4414a6da276f13909dd4f2a0b414d5a91f41e55efe265a31a8ad758",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -387,7 +387,7 @@
               "line": 233
             }
           ],
-          "hash": "9628a0511f69bfecafe536bf3465a7aee2f6ab9d6fd2aeafa54eb6b2776ab978",
+          "hash": "3d4f31638e16fe7dab41d684f77ce6f1d16134b29060d8ef054f33ecec8b4761",
           "importOrder": [
             "python/ml_runner/runner.py",
             "python/ml_runner/inspect.py",
@@ -727,10 +727,10 @@
             {
               "in": "run_metadata_command",
               "kind": "except",
-              "line": 328
+              "line": 363
             }
           ],
-          "hash": "a7b31e9b4df93a570d2170938fd722f882117df5fe0013bc209ba3117c2835c9",
+          "hash": "b7f85cf22cefaab2a5c7edbaa1b5036cb452a414b4b6da63d644ef1613a33f25",
           "importsFiles": [
             "python/ml_runner/provenance.py"
           ],
@@ -1194,6 +1194,15 @@
           "path": "python/ml_runner/test_fuzz_ml_runner.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_metadata_cli_reads_canonical_ml_outputs_by_default",
+            "test_metadata_cli_reads_explicit_canonical_and_legacy_dirs"
+          ],
+          "hash": "dc2275078880fc2bdb056c6cf94c4b6ddd6c2503b0ce295aece450e83c1f9ae6",
+          "path": "python/ml_runner/test_gg11_metadata_cli.py",
+          "pytestStyle": true
         },
         {
           "hash": "b88200db0b9052dfec862567414f29595d0d9f022c189b18ebb28aa6ccf5fbe8",
@@ -1909,7 +1918,7 @@
               "line": 327
             }
           ],
-          "hash": "ac1c8be156bdf70482befa73b90207f9edbe1a2605a449ab1a71dc620efa86c6",
+          "hash": "79536aef5876e26afbf1ed8bfcbec26e723a36708030945f77c3f1e06b46300a",
           "importNames": [
             {
               "form": "import",
@@ -6820,7 +6829,7 @@
         {
           "boundary": "python",
           "depth": 0,
-          "files": 49
+          "files": 50
         },
         {
           "boundary": "src",
@@ -7272,7 +7281,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 49,
+          "files": 50,
           "job": "quality-gates",
           "runner": "pytest",
           "step": "Run Python runner tests"
@@ -8409,8 +8418,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "754cdc1a177f753e1b54002c317903a7e6feb33e",
-    "tracked": 258
+    "commit": "61690ccab697844e9a10f091e2f753db8d20894e",
+    "tracked": 259
   },
   "landings": [
     {
@@ -8927,6 +8936,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 88,
+  "testFiles": 89,
   "unassigned": []
 }

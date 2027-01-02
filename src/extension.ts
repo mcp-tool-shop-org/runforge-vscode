@@ -187,8 +187,12 @@ async function runInspectDataset(): Promise<void> {
     return;
   }
 
-  // Get dataset path from environment or prompt
-  let datasetPath = process.env.RUNFORGE_DATASET;
+  // Get Python path and optional dataset path from config
+  const config = vscode.workspace.getConfiguration('runforge');
+  const pythonPath = config.get<string>('pythonPath', 'python');
+
+  // Get dataset path from `runforge.datasetPath` setting, env var, or file picker
+  let datasetPath = config.get<string>('datasetPath', '').trim() || process.env.RUNFORGE_DATASET;
 
   if (!datasetPath) {
     const fileUri = await vscode.window.showOpenDialog({
@@ -208,10 +212,6 @@ async function runInspectDataset(): Promise<void> {
 
     datasetPath = fileUri[0].fsPath;
   }
-
-  // Get Python path from config
-  const config = vscode.workspace.getConfiguration('runforge');
-  const pythonPath = config.get<string>('pythonPath', 'python');
 
   // Get runner path
   if (!extensionPath) {

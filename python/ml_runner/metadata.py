@@ -266,6 +266,41 @@ def format_metadata_for_display(metadata: Dict[str, Any]) -> str:
     return json.dumps(metadata, indent=2, sort_keys=True, ensure_ascii=False)
 
 
+def _resolve_run_metadata_dir(runforge_dir: Path, run_dir_value: str) -> Optional[Path]:
+    """Resolve an index entry's `run_dir` to the directory containing `run.json`.
+
+    Supports both canonical workspace-relative paths (`.ml/outputs/runs/<id>`)
+    and legacy index-relative paths (`runs/<id>` or `runs/<id>/run.json`).
+    """
+    raw = Path(run_dir_value)
+    candidates: List[Path] = []
+    if raw.is_absolute():
+        candidates.append(raw)
+    else:
+        candidates.append(runforge_dir / raw)
+        if runforge_dir.name == "outputs" and runforge_dir.parent.name == ".ml":
+            candidates.append(runforge_dir.parent.parent / raw)
+        candidates.append(runforge_dir.parent / raw)
+
+    for cand in candidates:
+        if cand.is_file() and cand.name == "run.json":
+            return cand.parent
+        if cand.is_dir() and (cand / "run.json").is_file():
+            return cand
+    return None
+
+
+def _default_outputs_dir(explicit: Optional[str]) -> Path:
+    """Resolve default index directory: canonical `.ml/outputs`, falling back to legacy `.runforge`."""
+    if explicit is not None:
+        return Path(explicit)
+    canonical = Path(".ml") / "outputs"
+    legacy = Path(".runforge")
+    if (canonical / "index.json").is_file() or not (legacy / "index.json").is_file():
+        return canonical
+    return legacy
+
+
 def run_metadata_command(args: List[str]) -> int:
     """
     CLI entrypoint for metadata subcommand.
@@ -295,12 +330,12 @@ def run_metadata_command(args: List[str]) -> int:
     )
     parser.add_argument(
         "--runforge-dir",
-        default=".runforge",
-        help="Path to .runforge directory"
+        default=None,
+        help="Path to outputs/index directory (default: .ml/outputs, falls back to .runforge)"
     )
 
     parsed = parser.parse_args(args)
-    runforge_dir = Path(parsed.runforge_dir)
+    runforge_dir = _default_outputs_dir(parsed.runforge_dir)
 
     try:
         if parsed.latest:
@@ -315,9 +350,9 @@ def run_metadata_command(args: List[str]) -> int:
                 return 1
 
         # Load full metadata from run.json
-        run_dir = runforge_dir / run_entry["run_dir"]
-        if run_dir.exists():
-            metadata = read_run_metadata(run_dir.parent)
+        meta_dir = _resolve_run_metadata_dir(runforge_dir, str(run_entry.get("run_dir", "")))
+        if meta_dir is not None:
+            metadata = read_run_metadata(meta_dir)
             print(format_metadata_for_display(metadata))
         else:
             # Fall back to index entry if run.json missing
