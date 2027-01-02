@@ -151,7 +151,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 9,
+      "qualifyingSourceCommits": 10,
       "rebaseline": null
     },
     {
@@ -167,7 +167,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 11,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     }
   ],
@@ -275,8 +275,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 24,
-        "lines": 564,
+        "commits": 25,
+        "lines": 587,
         "path": "atlas/README.md"
       },
       {
@@ -285,18 +285,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 24,
-        "lines": 2165,
+        "commits": 25,
+        "lines": 2218,
         "path": "atlas/page.json"
       },
       {
-        "commits": 24,
-        "lines": 4810,
+        "commits": 25,
+        "lines": 4866,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 24,
-        "lines": 20710,
+        "commits": 25,
+        "lines": 21017,
         "path": "atlas/structure.json"
       },
       {
@@ -435,23 +435,28 @@
         "path": "src/observability/artifact-inspect-command.ts"
       },
       {
-        "commits": 1,
-        "lines": 35,
+        "commits": 2,
+        "lines": 38,
         "path": "src/observability/browse-runs-command.ts"
       },
       {
-        "commits": 5,
-        "lines": 125,
+        "commits": 1,
+        "lines": 55,
+        "path": "src/observability/cancelled-marker-reader.ts"
+      },
+      {
+        "commits": 6,
+        "lines": 191,
         "path": "src/observability/export-markdown-command.ts"
       },
       {
-        "commits": 2,
-        "lines": 28,
+        "commits": 3,
+        "lines": 49,
         "path": "src/observability/feature-importance-command.ts"
       },
       {
-        "commits": 2,
-        "lines": 146,
+        "commits": 3,
+        "lines": 217,
         "path": "src/observability/fs-safe.ts"
       },
       {
@@ -460,23 +465,33 @@
         "path": "src/observability/inspect-command.ts"
       },
       {
-        "commits": 1,
-        "lines": 13,
+        "commits": 2,
+        "lines": 30,
         "path": "src/observability/interpretability-index-command.ts"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 3,
+        "lines": 51,
         "path": "src/observability/linear-coefficients-command.ts"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 1,
+        "lines": 16,
+        "path": "src/observability/metadata-command.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 36,
         "path": "src/observability/metrics-v1-command.ts"
       },
       {
-        "commits": 4,
-        "lines": 142,
+        "commits": 1,
+        "lines": 71,
+        "path": "src/observability/orphan-markers.ts"
+      },
+      {
+        "commits": 5,
+        "lines": 409,
         "path": "src/observability/recover-index-command.ts"
       },
       {
@@ -500,8 +515,8 @@
         "path": "src/runner/python-runner.ts"
       },
       {
-        "commits": 5,
-        "lines": 381,
+        "commits": 6,
+        "lines": 467,
         "path": "src/runner/run-manager.ts"
       },
       {
@@ -565,8 +580,8 @@
         "path": "test/coverage-observability-event-stream.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1613,
+        "commits": 5,
+        "lines": 1624,
         "path": "test/coverage-observability-export-metadata.test.ts"
       },
       {
@@ -605,8 +620,8 @@
         "path": "test/coverage-runner-run-folder.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 3797,
+        "commits": 6,
+        "lines": 3810,
         "path": "test/coverage-runner-run-manager.test.ts"
       },
       {
@@ -631,13 +646,23 @@
       },
       {
         "commits": 1,
-        "lines": 202,
+        "lines": 3,
+        "path": "test/observability-orphan-banner.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 205,
         "path": "test/run-lifetime.test.ts"
       },
       {
         "commits": 1,
         "lines": 68,
         "path": "test/wave-g20-runner-module.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 166,
+        "path": "test/wave-g38-perf.test.ts"
       },
       {
         "commits": 1,
@@ -660,9 +685,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T16:17:47.422Z",
+  "generatedAt": "2027-01-02T18:39:20.974Z",
   "generatedFrom": {
-    "commit": "760fb11ede658db64e4d28aa848e2d765d23e98d"
+    "commit": "75c5f019c85570d125bdbbd420559898fb035c22"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -676,43 +701,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 18,
-      "shared": 18,
+      "either": 19,
+      "shared": 19,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 18,
-      "shared": 18,
+      "either": 19,
+      "shared": 19,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 18,
-      "shared": 18,
+      "either": 19,
+      "shared": 19,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 18,
-      "shared": 18,
+      "either": 19,
+      "shared": 19,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 18,
-      "shared": 18,
+      "either": 19,
+      "shared": 19,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 18,
-      "shared": 18,
+      "either": 19,
+      "shared": 19,
       "strength": 1
     },
     {
@@ -733,16 +758,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T09:19:09-05:00",
-    "inScopeFiles": 267,
+    "headDate": "2027-01-02T11:21:09-05:00",
+    "inScopeFiles": 271,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 54,
+    "qualifyingCommits": 55,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T14:19:09.000Z",
+    "since": "2026-07-06T16:21:09.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

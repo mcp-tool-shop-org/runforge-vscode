@@ -54,8 +54,8 @@ async function readJsonSafe<T>(filePath: string): Promise<T | null> {
 
 /**
  * Render a path relative to the workspace root, using forward slashes, so the
- * exported Markdown never leaks a machine-specific absolute path (drive letter,
- * `/home/...`, `/Users/...`).
+ * exported Markdown never leaks a machine-specific absolute path (drive letters
+ * or OS user-home directory prefixes).
  *
  * - A path inside the workspace becomes a workspace-relative posix path
  *   (e.g. `.ml/runs/<id>/artifacts/model.pkl`).

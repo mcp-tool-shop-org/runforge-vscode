@@ -4,6 +4,18 @@ All notable changes to the RunForge VS Code extension will be documented in this
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-02
+
+### Added
+- **Workspace CSV Dataset Discovery & Picker (`runforge.selectDataset` / `src/workspace/dataset-picker.ts`):** discovers `.csv` datasets inside the open workspace (skipping `.ml`, `node_modules`, `.venv`, `site`, `dist`, `out`), previews byte size, header columns, and `"label"` column presence using bounded 4 KB header reads, and updates `runforge.datasetPath` (`scope: "machine-overridable"`).
+- **Side-by-Side Run Comparison (`runforge.compareRuns` / `src/observability/compare-runs-command.ts`):** compares any two indexed runs against canonical `RunMetadata` and `MetricsV1` contracts (`RunComparisonDiff` in `src/types.ts`), verifying dataset SHA-256 provenance match, computing deltas across `accuracy`, `precision_macro`, `recall_macro`, `f1_macro`, `roc_auc`, and `log_loss` (lower-is-better), diffing hyperparameters, and opening a path-redacted POSIX Markdown report.
+- **Quick Actions Command Hub (`runforge.quickActions`, `Ctrl+Alt+M` / `Cmd+Alt+M`):** context-aware QuickPick displaying active model family, profile, configured dataset, and latest run accuracy when idle, or top-slot graceful cancellation (`Ctrl+Alt+X`) while training runs.
+- **Explorer Context Menus (`explorer/context`):** right-click any `.csv` file in VS Code Explorer to invoke **Inspect Dataset**, **Train (Standard)**, or **Train (High Quality)** directly on that file; right-click any `.pkl` file to invoke **Inspect Model Artifact** without an extra file dialog.
+- **Explicit VS Code Untrusted Workspace Capabilities & Status-Bar Accessibility:** declared `capabilities.untrustedWorkspaces` (`"limited"`, restricting `runforge.pythonPath`, `runforge.datasetPath`, and `runforge.mlRunnerModule`) in `package.json` and added `accessibilityInformation` (`role: "status"`) announcements to `RunForgeStatusBar`.
+
+### Changed
+- Refreshed `README.md` and `site/src/content/docs/handbook/reference.md` to document all 17 commands, Explorer `.csv`/`.pkl` context actions, `runforge.datasetPath`, and side-by-side run comparisons, retiring the historical March 2026 v1.0.1 banner to release notes.
+
 ## [1.2.4] - 2026-12-08
 
 ### Security & Supply Chain

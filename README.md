@@ -18,47 +18,32 @@
   <a href="https://mcp-tool-shop-org.github.io/runforge-vscode/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing page"></a>
 </p>
 
-> **Notice for v1.0.1 Marketplace users (2026-03-25 release):** v1.0.1 shipped with five
-> production-CRITICAL bugs that break the `Train` commands, run browsing, and observability
-> views (root cause: a subprocess invocation regression and a path/shape mismatch between
-> writer and readers). All five are fixed in **v1.1.0**, which also delivers the Phase 4
-> feature surface (cancel-in-progress, recovery, workspace trust). If you installed v1.0.1,
-> please upgrade to v1.1.0. See the [v1.0.1 release note](docs/MARKETPLACE_NOTE_v1.0.1.md)
-> and [`CHANGELOG.md`](CHANGELOG.md#110---2026-04-25) for details.
-
 Deterministic, contract-driven ML training inside VS Code. Same dataset, same seed, same version — identical model, every time.
 
 > **Phase 3 (Capabilities & Interpretability) frozen at v0.3.6.0.
-> Phase 4 (Lifecycle & Recovery) shipped in v1.1.0** — see the [Phase 4 contract](CONTRACT-PHASE-4.md).
+> Phase 4 (Lifecycle & Recovery) delivered in v1.1.0** — see the [Phase 4 contract](CONTRACT-PHASE-4.md) and [`docs/CONTRACTS.md`](docs/CONTRACTS.md).
 
-## What's New in v1.1.0
+## What's New in v1.3.0
 
-1. **Cancel in-progress training** (`RunForge: Cancel Active Training`) — cancel a running
+1. **Workspace CSV Dataset Discovery (`RunForge: Select Workspace Dataset`)** — scans your open workspace for `.csv` files, previews file size, column count, and `"label"` column presence without loading full datasets into memory, and configures `runforge.datasetPath` in one pick.
+2. **One-Click Explorer Context Actions** — right-click any `.csv` file in the VS Code Explorer to run **Inspect Dataset**, **Train (Standard)**, or **Train (High Quality)** directly on that file; right-click any `.pkl` artifact to run **Inspect Model Artifact**.
+3. **Side-by-Side Run Comparison (`RunForge: Compare Runs`)** — generates a deterministic Markdown diff across any two indexed runs, checking dataset SHA-256 provenance equality and comparing accuracy, macro precision/recall/F1, ROC-AUC, log loss, sample/feature counts, and hyperparameters.
+4. **Quick Actions Hub (`RunForge: Quick Actions`, `Ctrl+Alt+M` / `Cmd+Alt+M`)** — context-aware command palette showing active model family, profile, dataset, and latest run accuracy when idle, or instant graceful cancellation (`Ctrl+Alt+X`) when a run executes.
+5. **Explicit Workspace Trust Capabilities & Screen-Reader Progress** — declares `capabilities.untrustedWorkspaces` (`"limited"`, restricting `pythonPath`, `datasetPath`, and `mlRunnerModule` in untrusted workspaces) and adds `role="status"` screen-reader announcements to the live epoch status bar.
+
+### Also in v1.1.0 – v1.2.4
+
+1. **Cancel in-progress training** (`RunForge: Cancel Active Training`, `Ctrl+Alt+X`) — cancel a running
    train via the Command Palette or VS Code's progress-notification cancel button. 5s
-   graceful SIGTERM window, then SIGKILL. Cancelled runs land a `.cancelled` marker so
-   recovery and the run picker can classify them correctly.
+   graceful SIGTERM window, then SIGKILL. Cancelled runs land an atomic `.cancelled` marker so
+   recovery and the run picker classify them accurately.
 2. **Recover Index** (`RunForge: Recover Index`) — walks `.ml/runs/` and re-appends any run
-   missing from `.ml/outputs/index.json`. Idempotent. Useful after a crashed write or a
-   workspace move.
-3. **Workspace trust guard** — Python subprocess spawn now requires
-   `vscode.workspace.isTrusted`. Untrusted workspaces get an actionable SafeError
+   missing from `.ml/outputs/index.json`. Idempotent.
+3. **Workspace trust guard** — Python subprocess spawn requires
+   `vscode.workspace.isTrusted`. Untrusted workspaces receive an actionable SafeError
    pointing at the Manage Workspace Trust UI.
-4. **Per-epoch progress notifications** — training shows live progress and exposes a cancel
-   button via `vscode.window.withProgress`.
-5. **Hardened CSV error messages** — non-comma delimiters, non-UTF-8 encodings, all-NaN
-   labels, single-column CSVs, and header-only CSVs each surface specific, actionable
-   diagnostics instead of opaque pandas tracebacks.
-6. **Custom ESLint rules** enforce the architectural doctrines codified in
-   [`docs/CONTRACTS.md`](docs/CONTRACTS.md) (no canonical-value literal duplication, no
-   shadow types in consumer modules).
-7. **Doctrine documentation** — [`docs/CONTRACTS.md`](docs/CONTRACTS.md) now codifies the
-   six architectural rules + seven operational patterns from five waves of structured
-   audit. The patterns are non-negotiable for any cross-domain (TS / Python / observability)
-   work.
-
-Plus a v1.1.0 closes all five v1.0.1 CRITICAL regressions (`F-COORD-003`, `F-COORD-004`,
-`F-COORD-008`, `F-COORD-010`, `F-COORD-011`). See [`CHANGELOG.md`](CHANGELOG.md) for the
-full breakdown.
+4. **Live status-bar & notification epoch progress** — per-epoch progress updates throttled cleanly against bursty output, plus hardened CSV diagnostics and OpenSSF Scorecard / Best Practices supply-chain provenance.
+5. **Doctrine enforcement** — custom ESLint rules enforce [`docs/CONTRACTS.md`](docs/CONTRACTS.md) (no canonical-value literal duplication, no shadow types in consumer modules). *(Upgrading from Marketplace v1.0.1? See the [historical v1.0.1 upgrade note](docs/MARKETPLACE_NOTE_v1.0.1.md) and [`CHANGELOG.md`](CHANGELOG.md).)*
 
 ---
 
@@ -121,26 +106,31 @@ npm run compile
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `RunForge: Train (Standard)` | Run training with std-train preset |
-| `RunForge: Train (High Quality)` | Run training with hq-train preset |
-| `RunForge: Open Runs` | View completed training runs |
-| `RunForge: Inspect Dataset` | Validate dataset before training (v0.2.2.1+) |
-| `RunForge: Open Latest Run Metadata` | View metadata for most recent run (v0.2.2.1+) |
-| `RunForge: Inspect Model Artifact` | View pipeline structure of model.pkl (v0.2.2.2+) |
-| `RunForge: Browse Runs` | Browse all runs with actions (summary, diagnostics, artifact) (v0.2.3+) |
-| `RunForge: View Latest Metrics` | View detailed metrics from metrics.v1.json (v0.3.3+) |
-| `RunForge: View Latest Feature Importance` | View feature importance for RandomForest models (v0.3.4+) |
-| `RunForge: View Latest Linear Coefficients` | View coefficients for linear models (v0.3.5+) |
-| `RunForge: View Latest Interpretability Index` | View unified index of all interpretability artifacts (v0.3.6+) |
-| `RunForge: Export Latest Run as Markdown` | Save a formatted markdown summary of the latest run (v0.4.3+) |
+| Command | Shortcut / Context | Description |
+|---------|--------------------|-------------|
+| `RunForge: Quick Actions` | `Ctrl+Alt+M` (`Cmd+Alt+M`) | Context-aware hub for training, dataset selection, run comparison, metrics, and cancellation |
+| `RunForge: Train (Standard)` | `Ctrl+Alt+R` / `.csv` Explorer Menu | Run training with the `std-train` preset |
+| `RunForge: Train (High Quality)` | `.csv` Explorer Menu | Run training with the `hq-train` preset |
+| `RunForge: Select Workspace Dataset` | Command Palette / Quick Actions | Discover workspace `.csv` files (with header & `"label"` column preview) and set `runforge.datasetPath` |
+| `RunForge: Inspect Dataset` | `.csv` Explorer Menu | Validate row count, feature columns, SHA-256 fingerprint, and label column before training |
+| `RunForge: Cancel Active Training` | `Ctrl+Alt+X` (`Cmd+Alt+X`) | Gracefully stop an in-progress run (5s SIGTERM window, then SIGKILL) |
+| `RunForge: Browse Runs` | Command Palette / Quick Actions | Browse all runs with actions (summary, diagnostics, artifact inspection, SHA-256 copy) |
+| `RunForge: Compare Runs` | Command Palette / Quick Actions | Generate a side-by-side Markdown diff (provenance, metrics, and hyperparameters) across two runs |
+| `RunForge: Open Runs` | Command Palette | Reveal a completed training run folder in Explorer |
+| `RunForge: Open Latest Run Metadata` | Command Palette | Open `run.json` metadata for the most recent run |
+| `RunForge: Inspect Model Artifact` | `.pkl` Explorer Menu | Inspect serialized `sklearn.Pipeline` steps inside a `model.pkl` artifact |
+| `RunForge: View Latest Metrics` | Command Palette / Quick Actions | View formatted `metrics.v1.json` report and confusion matrix |
+| `RunForge: View Latest Feature Importance` | Command Palette | View Gini feature importance rankings for Random Forest models |
+| `RunForge: View Latest Linear Coefficients` | Command Palette | View standardized feature-space coefficients for linear classifiers |
+| `RunForge: View Latest Interpretability Index` | Command Palette / Quick Actions | View unified index linking all interpretability outputs for the latest run |
+| `RunForge: Export Latest Run as Markdown` | Command Palette / Quick Actions | Save a shareable, path-redacted `run-summary.md` inside the latest run directory |
+| `RunForge: Recover Index` | Command Palette / Quick Actions | Scan `.ml/runs/` and idempotently re-append unindexed runs to `.ml/outputs/index.json` |
 
 ## Usage
 
-1. Set `RUNFORGE_DATASET` environment variable to your CSV path
-2. CSV must have a column named `label`
-3. Run training via Command Palette
+1. Open a trusted workspace containing a CSV dataset with a `label` column.
+2. Right-click the `.csv` file in Explorer and select **`RunForge: Train (Standard)`** (or run **`RunForge: Select Workspace Dataset`** / press `Ctrl+Alt+M` to open **Quick Actions**; `runforge.datasetPath` and `RUNFORGE_DATASET` are also supported).
+3. Browse, compare, and export deterministic run artifacts via **`RunForge: Browse Runs`** or **`RunForge: Compare Runs`**.
 
 ---
 

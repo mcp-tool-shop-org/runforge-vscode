@@ -1,8 +1,8 @@
 {
   "name": "runforge",
   "displayName": "RunForge — ML Training, Reproducible",
-  "description": "Deterministic, contract-driven ML training inside VS Code. Same dataset, same seed, same version — identical model, every time. Run, browse, inspect — all in-editor.",
-  "version": "1.2.4",
+  "description": "Deterministic, contract-driven ML training inside VS Code. Same dataset, same seed, same version — identical model, every time. Run, compare, browse, inspect — all in-editor.",
+  "version": "1.3.0",
   "publisher": "mcp-tool-shop",
   "author": {
     "name": "mcp-tool-shop",
@@ -40,6 +40,17 @@
   "activationEvents": [],
   "main": "./dist/extension.js",
   "license": "MIT",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Browsing existing run summaries, metrics, interpretability artifacts, and run comparisons works in untrusted workspaces. Spawning Python for training or dataset/artifact inspection requires trusting the workspace.",
+      "restrictedConfigurations": [
+        "runforge.pythonPath",
+        "runforge.datasetPath",
+        "runforge.mlRunnerModule"
+      ]
+    }
+  },
   "contributes": {
     "commands": [
       {
@@ -125,6 +136,24 @@
         "title": "Recover Index",
         "category": "RunForge",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "runforge.selectDataset",
+        "title": "Select Workspace Dataset",
+        "category": "RunForge",
+        "icon": "$(database)"
+      },
+      {
+        "command": "runforge.compareRuns",
+        "title": "Compare Runs",
+        "category": "RunForge",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "runforge.quickActions",
+        "title": "Quick Actions",
+        "category": "RunForge",
+        "icon": "$(flame)"
       }
     ],
     "configuration": [
@@ -194,9 +223,9 @@
           "runforge.datasetPath": {
             "type": "string",
             "default": "",
-            "scope": "machine",
+            "scope": "machine-overridable",
             "order": 1,
-            "markdownDescription": "Absolute path to the dataset CSV used for training. Leave empty (default) to be prompted with a file picker on every run. When set, the training command validates that the file exists and aborts with an actionable error if it does not — no auto-detect, no fuzzy-match."
+            "markdownDescription": "Absolute path to the dataset CSV used for training (or use **RunForge: Select Workspace Dataset** to pick from discovered workspace CSVs). Leave empty (default) to prompt with a file picker. Restricted in untrusted workspaces."
           }
         }
       },
@@ -228,6 +257,28 @@
           "command": "runforge.trainHighQuality",
           "when": "!runforge:hasActiveRun"
         }
+      ],
+      "explorer/context": [
+        {
+          "command": "runforge.inspectDataset",
+          "when": "resourceExtname == .csv",
+          "group": "runforge@1"
+        },
+        {
+          "command": "runforge.trainStandard",
+          "when": "resourceExtname == .csv && !runforge:hasActiveRun",
+          "group": "runforge@2"
+        },
+        {
+          "command": "runforge.trainHighQuality",
+          "when": "resourceExtname == .csv && !runforge:hasActiveRun",
+          "group": "runforge@3"
+        },
+        {
+          "command": "runforge.inspectArtifact",
+          "when": "resourceExtname == .pkl",
+          "group": "runforge@4"
+        }
       ]
     },
     "keybindings": [
@@ -242,6 +293,11 @@
         "key": "ctrl+alt+x",
         "mac": "cmd+alt+x",
         "when": "runforge:hasActiveRun"
+      },
+      {
+        "command": "runforge.quickActions",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
       }
     ]
   },
