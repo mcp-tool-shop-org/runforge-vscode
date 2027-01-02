@@ -1448,7 +1448,7 @@
           "path": ".vscodeignore"
         },
         {
-          "hash": "78550f9506294072d91a275abd07d411fa2fa94132648e2abb3389f30e476e45",
+          "hash": "84763b337c8f1e1ffc63cf06cfc10014cd73c9358ddfa91405c656f6ac3dc6a0",
           "path": "CHANGELOG.md"
         },
         {
@@ -1496,7 +1496,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "23a3783d3230a6d2afa548e954d6507023db914a6d70b685844690f84e460a50",
+          "hash": "302b5bd7a40b8d38c31e43a461db943c57928db72be03c4c827244c1adeb9f1a",
           "path": "README.md"
         },
         {
@@ -1571,7 +1571,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "5abc194c3ea8867b449de32724305e767650f900b9f9b40a8ead31bccea0c4b7",
+          "hash": "c114467462c99e440641dd3b84e488291a91e4c098a65fdfe64d970375fcbea9",
           "path": "package.json"
         },
         {
@@ -1748,7 +1748,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "d045e5dddeb43d8f7e676d07bdf4e016abba7315ef80407375913d95a9801a36",
+          "hash": "dca9908222e2eb5265ed357cb8870eda564ec2a34a0df25b31f14d0c45966171",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -1925,15 +1925,15 @@
             {
               "in": "runInspectDataset",
               "kind": "catch",
-              "line": 253
+              "line": 272
             },
             {
               "in": "runInspectArtifact",
               "kind": "catch",
-              "line": 344
+              "line": 370
             }
           ],
-          "hash": "9782ec11403d7575f5569cfb9da620a89e9bf8708218c98583b6e34ff0d22dcb",
+          "hash": "b4a7e330f1d0f424807014b62760d6422fad7e43d2b5184370535e661b8a4fb9",
           "importNames": [
             {
               "form": "import",
@@ -1951,6 +1951,7 @@
           "importsFiles": [
             "src/observability/artifact-inspect-command.ts",
             "src/observability/browse-runs-command.ts",
+            "src/observability/compare-runs-command.ts",
             "src/observability/export-markdown-command.ts",
             "src/observability/feature-importance-command.ts",
             "src/observability/inspect-command.ts",
@@ -1961,6 +1962,7 @@
             "src/observability/recover-index-command.ts",
             "src/runner/run-manager.ts",
             "src/types.ts",
+            "src/views/quick-actions.ts",
             "src/views/runs-picker.ts"
           ],
           "packages": [
@@ -1974,14 +1976,14 @@
             {
               "calls": [
                 {
-                  "line": 36,
+                  "line": 41,
                   "name": "setExtensionPath",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 61,
+                  "line": 66,
                   "name": "requestRunCancellation",
                   "passed": true,
                   "target": {
@@ -1997,14 +1999,14 @@
             {
               "calls": [
                 {
-                  "line": 75,
+                  "line": 84,
                   "name": "killActiveRun",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 76,
+                  "line": 85,
                   "name": "disposeOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
@@ -2019,14 +2021,14 @@
             {
               "calls": [
                 {
-                  "line": 91,
+                  "line": 100,
                   "name": "isRunning",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 143,
+                  "line": 157,
                   "name": "executeRun",
                   "target": {
                     "file": "src/runner/run-manager.ts"
@@ -2041,7 +2043,7 @@
             {
               "calls": [
                 {
-                  "line": 166,
+                  "line": 180,
                   "name": "showRunsPicker",
                   "target": {
                     "file": "src/views/runs-picker.ts"
@@ -2056,21 +2058,21 @@
             {
               "calls": [
                 {
-                  "line": 229,
+                  "line": 248,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 239,
+                  "line": 258,
                   "name": "inspectDataset",
                   "target": {
                     "file": "src/observability/inspect-command.ts"
                   }
                 },
                 {
-                  "line": 242,
+                  "line": 261,
                   "name": "formatInspectResult",
                   "target": {
                     "file": "src/observability/inspect-command.ts"
@@ -2085,14 +2087,14 @@
             {
               "calls": [
                 {
-                  "line": 272,
+                  "line": 291,
                   "name": "getLatestRunMetadataSafe",
                   "target": {
                     "file": "src/observability/metadata-command.ts"
                   }
                 },
                 {
-                  "line": 279,
+                  "line": 298,
                   "name": "openMetadataInEditor",
                   "target": {
                     "file": "src/observability/metadata-command.ts"
@@ -2107,28 +2109,28 @@
             {
               "calls": [
                 {
-                  "line": 328,
+                  "line": 354,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 334,
+                  "line": 360,
                   "name": "inspectArtifact",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 336,
+                  "line": 362,
                   "name": "formatArtifactInspectResult",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 339,
+                  "line": 365,
                   "name": "openInspectionInEditor",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2143,14 +2145,14 @@
             {
               "calls": [
                 {
-                  "line": 372,
+                  "line": 398,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 374,
+                  "line": 400,
                   "name": "browseRuns",
                   "target": {
                     "file": "src/observability/browse-runs-command.ts"
@@ -2161,6 +2163,43 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "runBrowseRuns"
+            },
+            {
+              "calls": [
+                {
+                  "line": 412,
+                  "name": "selectWorkspaceDatasetInteractive",
+                  "target": {
+                    "file": "src/views/quick-actions.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "runSelectDataset"
+            },
+            {
+              "calls": [
+                {
+                  "line": 424,
+                  "name": "isRunning",
+                  "target": {
+                    "file": "src/runner/run-manager.ts"
+                  }
+                },
+                {
+                  "line": 424,
+                  "name": "showQuickActionsMenu",
+                  "target": {
+                    "file": "src/views/quick-actions.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "runQuickActions"
             }
           ]
         },
@@ -2825,6 +2864,53 @@
         },
         {
           "exports": [
+            "compareRunsInteractive",
+            "compareTwoRuns",
+            "renderRunComparisonMarkdown",
+            "sanitizeDatasetDisplayPath"
+          ],
+          "failurePaths": [
+            {
+              "in": "compareRunsInteractive",
+              "kind": "catch",
+              "line": 349
+            }
+          ],
+          "hash": "6bb01173d1d14ea462fe0d9558a1f7b7d53efd0c401a9b553e168f9363231702",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/types.ts",
+            "src/workspace/index-manager.ts",
+            "src/observability/fs-safe.ts"
+          ],
+          "importsFiles": [
+            "src/observability/fs-safe.ts",
+            "src/types.ts",
+            "src/workspace/index-manager.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "src/observability/compare-runs-command.ts"
+        },
+        {
+          "exports": [
             "parseEventLine"
           ],
           "failurePaths": [
@@ -2858,7 +2944,7 @@
               "line": 251
             }
           ],
-          "hash": "48d1ddcf74d1e70a7e5911cf547293e2c35171d96858302acb29cf4a9c9047ff",
+          "hash": "002cdc72fdc020a12a1e489224672bd1636c5fee4f97190a53a5637c9b97f8e8",
           "importNames": [
             {
               "form": "import",
@@ -3951,7 +4037,7 @@
           "path": "src/runner/runner-module.ts"
         },
         {
-          "hash": "40af2699524a039c98ab410b562cd62d93bb694b807fa7e87cb9afc10784ea41",
+          "hash": "40092d85ed9754797239b4be104dff3d19d05597ed1d63318f96ba5c24548b64",
           "importNames": [
             {
               "form": "import",
@@ -3978,7 +4064,7 @@
           "path": "src/status-bar.ts"
         },
         {
-          "hash": "cb62f2e0920681420f657403f17e5ef5d849eb6d3df93749f15d46149008dd6e",
+          "hash": "999d38057d08721c9dd67a97dfc7a9ffa4e28eb631c8133371a0312b63a2e908",
           "path": "src/types.ts"
         },
         {
@@ -3987,6 +4073,93 @@
           ],
           "hash": "049789122a46483550fb00db79f0278841f52404afcdbf0f0205c0c3f31a7f69",
           "path": "src/utils/format.ts"
+        },
+        {
+          "entry": "selectWorkspaceDatasetInteractive",
+          "entryRule": 4,
+          "exports": [
+            "buildQuickActionDescriptors",
+            "selectWorkspaceDatasetInteractive",
+            "showQuickActionsMenu"
+          ],
+          "failurePaths": [
+            {
+              "in": "selectWorkspaceDatasetInteractive",
+              "kind": "catch",
+              "line": 229
+            },
+            {
+              "in": "showQuickActionsMenu",
+              "kind": "catch",
+              "line": 265
+            }
+          ],
+          "hash": "2066532cc331cd7aea9d8588f1e616342d96869895343ab3a855b3a2c8ccee9a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/types.ts",
+            "src/workspace/dataset-picker.ts",
+            "src/workspace/index-manager.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "src/views/quick-actions.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 155,
+                  "name": "discoverWorkspaceCsvFiles",
+                  "target": {
+                    "file": "src/workspace/dataset-picker.ts"
+                  }
+                },
+                {
+                  "line": 162,
+                  "name": "formatDatasetQuickPickDetail",
+                  "target": {
+                    "file": "src/workspace/dataset-picker.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "selectWorkspaceDatasetInteractive"
+            },
+            {
+              "calls": [
+                {
+                  "line": 256,
+                  "name": "getRecentRuns",
+                  "target": {
+                    "file": "src/workspace/index-manager.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "showQuickActionsMenu"
+            }
+          ]
         },
         {
           "entry": "showRunsPicker",
@@ -4064,6 +4237,37 @@
         },
         {
           "exports": [
+            "discoverWorkspaceCsvFiles",
+            "formatDatasetQuickPickDetail",
+            "formatDatasetSize",
+            "inspectCsvHeaderPreview",
+            "parseCsvHeaderLine"
+          ],
+          "failurePaths": [
+            {
+              "in": "inspectCsvHeaderPreview",
+              "kind": "catch",
+              "line": 90
+            },
+            {
+              "in": "walk",
+              "kind": "catch",
+              "line": 139
+            },
+            {
+              "in": "walk",
+              "kind": "catch",
+              "line": 171
+            }
+          ],
+          "hash": "24c04459e2b3c9feb792631f96ed6bb5b907c2d1f43c588958bbe0ac1219129c",
+          "importsFiles": [
+            "src/types.ts"
+          ],
+          "path": "src/workspace/dataset-picker.ts"
+        },
+        {
+          "exports": [
             "createTimestamp",
             "findRunById",
             "getRecentRuns",
@@ -4130,20 +4334,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 16,
+          "reads": 18,
           "where": [
             "caller"
           ],
           "writes": 9
         }
       ],
-      "outsideReads": 16,
+      "outsideReads": 18,
       "outsideWrites": 9,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 55,
+      "testedBy": 56,
       "unresolvedSites": 0
     },
     {
@@ -6597,6 +6801,60 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "13d260eedc646ca851b6c76698c8582ff5370095941c1510904c7ad342a8ba65",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/workspace/dataset-picker.ts",
+            "src/observability/compare-runs-command.ts",
+            "src/views/quick-actions.ts",
+            "src/types.ts",
+            "src/extension.ts"
+          ],
+          "importsFiles": [
+            "src/extension.ts",
+            "src/observability/compare-runs-command.ts",
+            "src/types.ts",
+            "src/views/quick-actions.ts",
+            "src/workspace/dataset-picker.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/v130-marketplace-upgrade.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "51e57ed7245d682f824bcb578d67d414665a2794266d8d0469e0b674bbbee705",
           "importNames": [
             {
@@ -7045,12 +7303,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 35
+          "files": 38
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 59
+          "files": 60
         }
       ],
       "readers": [],
@@ -7464,6 +7722,13 @@
         {
           "job": "quality-gates",
           "matched": true,
+          "path": "test/v130-marketplace-upgrade.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "quality-gates",
+          "matched": true,
           "path": "test/version.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -7490,7 +7755,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 61,
+      "runsCount": 62,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -7513,7 +7778,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 57,
+          "files": 58,
           "job": "quality-gates",
           "runner": "vitest",
           "step": "Run tests",
@@ -7524,7 +7789,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 57,
+          "files": 58,
           "job": "quality-gates",
           "junit": true,
           "runner": "vitest",
@@ -8051,12 +8316,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 35
+          "files": 38
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 57
+          "files": 58
         },
         {
           "boundary": "python",
@@ -8457,6 +8722,13 @@
         {
           "job": "build",
           "matched": true,
+          "path": "test/v130-marketplace-upgrade.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build",
+          "matched": true,
           "path": "test/version.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
@@ -8483,7 +8755,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 59,
+      "runsCount": 60,
       "secrets": [
         "GITHUB_TOKEN",
         "VSCE_PAT"
@@ -8502,7 +8774,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 57,
+          "files": 58,
           "job": "build",
           "runner": "vitest",
           "step": "Run tests",
@@ -8630,7 +8902,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 33
+          "files": 36
         },
         {
           "boundary": "python",
@@ -8687,8 +8959,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "760fb11ede658db64e4d28aa848e2d765d23e98d",
-    "tracked": 262
+    "commit": "1707bb0fd681e86fa8526e6290714e472d8bd653",
+    "tracked": 266
   },
   "landings": [
     {
@@ -8733,6 +9005,12 @@
         },
         {
           "by": "test/coverage-extension-activate.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/v130-marketplace-upgrade.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
@@ -8977,7 +9255,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.2.4"
+      "version": "1.3.0"
     },
     {
       "name": "site",
@@ -9205,6 +9483,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 91,
+  "testFiles": 92,
   "unassigned": []
 }

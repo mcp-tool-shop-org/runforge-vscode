@@ -20,6 +20,11 @@ import { viewLatestLinearCoefficients } from './observability/linear-coefficient
 import { viewLatestInterpretabilityIndex } from './observability/interpretability-index-command.js';
 import { exportLatestRunAsMarkdown } from './observability/export-markdown-command.js';
 import { recoverIndex } from './observability/recover-index-command.js';
+import { compareRunsInteractive } from './observability/compare-runs-command.js';
+import {
+  selectWorkspaceDatasetInteractive,
+  showQuickActionsMenu,
+} from './views/quick-actions.js';
 import { WORKSPACE_PATHS, type PresetId } from './types.js';
 
 /** Extension path for bundled runner */
@@ -37,14 +42,14 @@ export function activate(context: vscode.ExtensionContext): void {
 
   // Register commands
   context.subscriptions.push(
-    vscode.commands.registerCommand('runforge.trainStandard', () => startTraining('std-train')),
-    vscode.commands.registerCommand('runforge.trainHighQuality', () => startTraining('hq-train')),
+    vscode.commands.registerCommand('runforge.trainStandard', (uri?: vscode.Uri) => startTraining('std-train', uri)),
+    vscode.commands.registerCommand('runforge.trainHighQuality', (uri?: vscode.Uri) => startTraining('hq-train', uri)),
     vscode.commands.registerCommand('runforge.openRuns', () => openRuns()),
     // Phase 2.2.1: Observability commands
-    vscode.commands.registerCommand('runforge.inspectDataset', () => runInspectDataset()),
+    vscode.commands.registerCommand('runforge.inspectDataset', (uri?: vscode.Uri) => runInspectDataset(uri)),
     vscode.commands.registerCommand('runforge.openLatestMetadata', () => runOpenLatestMetadata()),
     // Phase 2.2.2: Artifact inspection
-    vscode.commands.registerCommand('runforge.inspectArtifact', () => runInspectArtifact()),
+    vscode.commands.registerCommand('runforge.inspectArtifact', (uri?: vscode.Uri) => runInspectArtifact(uri)),
     // Phase 2.3: Browse runs
     vscode.commands.registerCommand('runforge.browseRuns', () => runBrowseRuns()),
     // Phase 3.3: View metrics v1
@@ -61,7 +66,11 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('runforge.cancelActiveRun', requestRunCancellation),
     // Phase 4 (FT-BACK-002): walk .ml/runs/, re-append unindexed runs to
     // .ml/outputs/index.json. Antidote to F-PY-B002 orphan-marker scenarios.
-    vscode.commands.registerCommand('runforge.recoverIndex', () => recoverIndex())
+    vscode.commands.registerCommand('runforge.recoverIndex', () => recoverIndex()),
+    // v1.3.0: Workspace CSV dataset selector, side-by-side run comparison, and Quick Actions hub
+    vscode.commands.registerCommand('runforge.selectDataset', () => runSelectDataset()),
+    vscode.commands.registerCommand('runforge.compareRuns', () => compareRunsInteractive()),
+    vscode.commands.registerCommand('runforge.quickActions', () => runQuickActions())
   );
 }
 
@@ -79,7 +88,7 @@ export function deactivate(): void {
 /**
  * Start a training run with the given preset
  */
-async function startTraining(presetId: PresetId): Promise<void> {
+async function startTraining(presetId: PresetId, resourceUri?: vscode.Uri): Promise<void> {
   // Check for workspace
   const workspaceRoot = getWorkspaceRoot();
   if (!workspaceRoot) {
@@ -133,6 +142,11 @@ async function startTraining(presetId: PresetId): Promise<void> {
   // CancellationToken). The token + progress reporter both flow into
   // executeRun; the reporter receives the "Cancelling… Ns" countdown that
   // Python's `cancelling` events drive (per Q6).
+  const explicitDatasetPath =
+    resourceUri && typeof resourceUri.fsPath === 'string' && resourceUri.fsPath.length > 0
+      ? resourceUri.fsPath
+      : undefined;
+
   await vscode.window.withProgress(
     {
       location: vscode.ProgressLocation.Notification,
@@ -145,7 +159,7 @@ async function startTraining(presetId: PresetId): Promise<void> {
         presetId,
         name.trim(),
         seed,
-        undefined, // datasetPath (handled via env var elsewhere)
+        explicitDatasetPath,
         token,
         progress
       );
@@ -180,7 +194,7 @@ function getWorkspaceRoot(): string | undefined {
 /**
  * Phase 2.2.1: Inspect dataset command
  */
-async function runInspectDataset(): Promise<void> {
+async function runInspectDataset(resourceUri?: vscode.Uri): Promise<void> {
   const workspaceRoot = getWorkspaceRoot();
   if (!workspaceRoot) {
     vscode.window.showErrorMessage('Please open a workspace folder first.');
@@ -197,8 +211,13 @@ async function runInspectDataset(): Promise<void> {
   const config = vscode.workspace.getConfiguration('runforge');
   const pythonPath = config.get<string>('pythonPath', 'python');
 
-  // Get dataset path from `runforge.datasetPath` setting, env var, or file picker
-  let datasetPath = config.get<string>('datasetPath', '').trim() || process.env.RUNFORGE_DATASET;
+  // Precedence: Explorer context Uri -> `runforge.datasetPath` setting -> RUNFORGE_DATASET env var -> file picker
+  let datasetPath =
+    (resourceUri && typeof resourceUri.fsPath === 'string' && resourceUri.fsPath.length > 0
+      ? resourceUri.fsPath
+      : '') ||
+    config.get<string>('datasetPath', '').trim() ||
+    process.env.RUNFORGE_DATASET;
 
   if (!datasetPath) {
     const fileUri = await vscode.window.showOpenDialog({
@@ -282,7 +301,7 @@ async function runOpenLatestMetadata(): Promise<void> {
 /**
  * Phase 2.2.2: Inspect model artifact command
  */
-async function runInspectArtifact(): Promise<void> {
+async function runInspectArtifact(resourceUri?: vscode.Uri): Promise<void> {
   const workspaceRoot = getWorkspaceRoot();
   if (!workspaceRoot) {
     vscode.window.showErrorMessage('Please open a workspace folder first.');
@@ -295,24 +314,31 @@ async function runInspectArtifact(): Promise<void> {
     return;
   }
 
-  // Prompt user to select model.pkl file
-  const fileUri = await vscode.window.showOpenDialog({
-    canSelectFiles: true,
-    canSelectFolders: false,
-    canSelectMany: false,
-    filters: {
-      'Model Files': ['pkl'],
-      'All Files': ['*'],
-    },
-    title: 'Select Model Artifact to Inspect',
-    defaultUri: vscode.Uri.file(path.join(workspaceRoot, WORKSPACE_PATHS.ML_ROOT)),
-  });
+  let artifactPath =
+    resourceUri && typeof resourceUri.fsPath === 'string' && resourceUri.fsPath.length > 0
+      ? resourceUri.fsPath
+      : undefined;
 
-  if (!fileUri || fileUri.length === 0) {
-    return; // User cancelled
+  if (!artifactPath) {
+    // Prompt user to select model.pkl file
+    const fileUri = await vscode.window.showOpenDialog({
+      canSelectFiles: true,
+      canSelectFolders: false,
+      canSelectMany: false,
+      filters: {
+        'Model Files': ['pkl'],
+        'All Files': ['*'],
+      },
+      title: 'Select Model Artifact to Inspect',
+      defaultUri: vscode.Uri.file(path.join(workspaceRoot, WORKSPACE_PATHS.ML_ROOT)),
+    });
+
+    if (!fileUri || fileUri.length === 0) {
+      return; // User cancelled
+    }
+
+    artifactPath = fileUri[0].fsPath;
   }
-
-  const artifactPath = fileUri[0].fsPath;
 
   // Get Python path from config
   const config = vscode.workspace.getConfiguration('runforge');
@@ -372,4 +398,28 @@ async function runBrowseRuns(): Promise<void> {
   const channel = getOutputChannel();
 
   await browseRuns(workspaceRoot, pythonPath, runnerPath, channel);
+}
+
+/**
+ * v1.3.0: Select workspace CSV dataset command
+ */
+async function runSelectDataset(): Promise<void> {
+  const workspaceRoot = getWorkspaceRoot();
+  if (!workspaceRoot) {
+    vscode.window.showErrorMessage('Please open a workspace folder first.');
+    return;
+  }
+  await selectWorkspaceDatasetInteractive(workspaceRoot);
+}
+
+/**
+ * v1.3.0: Quick Actions command hub
+ */
+async function runQuickActions(): Promise<void> {
+  const workspaceRoot = getWorkspaceRoot();
+  if (!workspaceRoot) {
+    vscode.window.showErrorMessage('Please open a workspace folder first.');
+    return;
+  }
+  await showQuickActionsMenu(workspaceRoot, isRunning());
 }

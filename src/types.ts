@@ -585,3 +585,82 @@ export interface RecoveryReportSkip {
   /** Human-readable detail (file path, parse error, etc.). */
   message: string;
 }
+
+/**
+ * Discovered workspace CSV dataset candidate (v1.3.0 — `src/workspace/dataset-picker.ts`).
+ *
+ * `relative_path` ALWAYS uses forward slashes (`path.posix`) per Pattern #17 so
+ * rendered QuickPick labels and snapshot tests stay deterministic across OSes.
+ */
+export interface DiscoveredDataset {
+  /** Absolute filesystem path used for I/O (`fs.stat`, `executeRun`, `inspectDataset`). */
+  absolute_path: string;
+  /** POSIX-normalized workspace-relative path rendered in UI (`e.g. "data/iris.csv"`). */
+  relative_path: string;
+  /** File size in bytes. */
+  size_bytes: number;
+  /** Parsed header column names from line 1 (empty if file is unreadable or blank). */
+  columns: string[];
+  /** True iff `columns` contains an exact `"label"` column. */
+  has_label_column: boolean;
+}
+
+/**
+ * Single numeric metric delta between baseline (A) and candidate (B) runs (`B - A`).
+ */
+export interface RunMetricDelta {
+  metric: string;
+  baseline?: number;
+  candidate?: number;
+  /** `candidate - baseline` when both sides carry finite numbers. */
+  delta?: number;
+  /** True when higher values indicate improvement (`false` for `log_loss`). */
+  higher_is_better: boolean;
+}
+
+/**
+ * Canonical structured comparison between two RunForge runs (v1.3.0 — Pattern #11).
+ *
+ * Consumed by both `compareTwoRuns()` (computer) and `renderRunComparisonMarkdown()`
+ * (renderer) in `src/observability/compare-runs-command.ts` — zero shadow types.
+ */
+export interface RunComparisonDiff {
+  baseline: {
+    run_id: string;
+    run_dir: string;
+    created_at: string;
+    model_family: ModelFamily;
+    profile_name?: string;
+    dataset_path: string;
+    dataset_fingerprint_sha256: string;
+    label_column: string;
+    num_samples: number;
+    num_features: number;
+    dropped_rows_missing_values: number;
+    metrics_profile: string;
+  };
+  candidate: {
+    run_id: string;
+    run_dir: string;
+    created_at: string;
+    model_family: ModelFamily;
+    profile_name?: string;
+    dataset_path: string;
+    dataset_fingerprint_sha256: string;
+    label_column: string;
+    num_samples: number;
+    num_features: number;
+    dropped_rows_missing_values: number;
+    metrics_profile: string;
+  };
+  /** True iff both runs share identical `dataset.fingerprint_sha256` and `label_column`. */
+  same_dataset_provenance: boolean;
+  /** Metric deltas in deterministic display order. */
+  metric_deltas: RunMetricDelta[];
+  /** Hyperparameter differences (`name`, baseline value, candidate value). */
+  hyperparameter_diffs: Array<{
+    name: string;
+    baseline_value: unknown;
+    candidate_value: unknown;
+  }>;
+}

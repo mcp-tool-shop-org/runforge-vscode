@@ -1,28 +1,26 @@
 # runforge-vscode: how it works
 
-Mapped at 2027-01-02 from commit 760fb11 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1707bb0 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly TypeScript (95 files), Python (50), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
+10 parts, mostly TypeScript (99 files), Python (50), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
 
-## What changed since 2027-01-02 (adeddda)
+## What changed since 2027-01-02 (75c5f01)
 
-- CI now also runs test/wave-g38-perf.test.ts.
-- Build and Release now also runs test/wave-g38-perf.test.ts.
-- 1 file added and 16 changed content, across 2 parts.
+Nothing structural changed since 2027-01-02; 1 file changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 15 paths; or by hand. Runs python/ml_runner/, test/browse-runs.test.ts, test/cancel-state-machine.test.ts and 55 more; builds test/extension-host/; checks src/extension.ts and src/.
-2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 54 more; checks src/extension.ts and src/.
+1. **CI.** On a pull request to main; on a push to main touching 15 paths; or by hand. Runs python/ml_runner/, test/browse-runs.test.ts, test/cancel-state-machine.test.ts and 56 more; builds test/extension-host/; checks src/extension.ts and src/.
+2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 55 more; checks src/extension.ts and src/.
 3. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 13 * * 3`), Wednesday at 13:13 UTC; or by hand. Runs no file this map can see.
 5. **runforge** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
 
 ## What happens through CI
 
-1. The workflow runs python/ml_runner/ in python and 57 files in test; it builds test/extension-host/ in test; it checks src/extension.ts and src/ in src.
+1. The workflow runs python/ml_runner/ in python and 58 files in test; it builds test/extension-host/ in test; it checks src/extension.ts and src/ in src.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -31,7 +29,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Build and Release** runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 54 more, checks src/extension.ts and src/, reaches python, creates a GitHub release on a tag push, and publishes to the VS Code Marketplace when run by hand.
+**Build and Release** runs test/browse-runs.test.ts, test/cancel-state-machine.test.ts, test/cancelled-marker-reader.test.ts and 55 more, checks src/extension.ts and src/, reaches python, creates a GitHub release on a tag push, and publishes to the VS Code Marketplace when run by hand.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
@@ -83,7 +81,7 @@ Beside the path, src/observability/browse-runs-command.ts also calls src/observa
 ## What this map cannot see
 
 - 1 write uses a path built at run time and is not named here.
-- 21 writes and 27 reads go to a path their caller passes, not to this repository.
+- 21 writes and 29 reads go to a path their caller passes, not to this repository.
 - 4 commands are built at run time and not followed, 2 of them in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

@@ -101,6 +101,10 @@ export class RunForgeStatusBar implements vscode.Disposable {
     this.detach();
     this.item.text = `$(check) RunForge: ${runId}`;
     this.item.tooltip = `Training run complete: ${runId}`;
+    this.item.accessibilityInformation = {
+      label: `RunForge training run complete: ${runId}`,
+      role: 'status',
+    };
     this.item.command = 'runforge.browseRuns';
     this.item.show();
 
@@ -162,6 +166,10 @@ export class RunForgeStatusBar implements vscode.Disposable {
 
     this.item.text = `$(loading~spin) RunForge: Epoch ${epoch}/${total}`;
     this.item.tooltip = 'Click to cancel training';
+    this.item.accessibilityInformation = {
+      label: `RunForge training epoch ${epoch} of ${total}. Activate to cancel training.`,
+      role: 'status',
+    };
     this.item.command = 'runforge.cancelActiveRun';
     this.item.show();
   }

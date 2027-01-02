@@ -5,24 +5,27 @@ description: Commands, settings, models, training profiles, artifacts, interpret
 
 ## Commands
 
-All commands are available via the VS Code Command Palette (`Ctrl+Shift+P`).
+All commands are available via the VS Code Command Palette (`Ctrl+Shift+P`), and dataset/artifact commands also appear in the Explorer right-click context menu on `.csv` and `.pkl` files.
 
-| Command | Description |
-|---------|-------------|
-| `RunForge: Train (Standard)` | Run training with the std-train preset |
-| `RunForge: Train (High Quality)` | Run training with the hq-train preset |
-| `RunForge: Open Runs` | View completed training runs |
-| `RunForge: Inspect Dataset` | Validate a dataset before training |
-| `RunForge: Open Latest Run Metadata` | View metadata for the most recent run |
-| `RunForge: Inspect Model Artifact` | View pipeline structure of a trained model.pkl |
-| `RunForge: Browse Runs` | Browse all runs with quick actions (summary, diagnostics, artifact inspection) |
-| `RunForge: View Latest Metrics` | View detailed metrics from metrics.v1.json |
-| `RunForge: View Latest Feature Importance` | View feature importance for RandomForest models |
-| `RunForge: View Latest Linear Coefficients` | View coefficients for linear models |
-| `RunForge: View Latest Interpretability Index` | View unified index of all interpretability artifacts |
-| `RunForge: Export Latest Run as Markdown` | Save a formatted markdown summary of the latest run |
-| `RunForge: Cancel Active Training` | Cancel the currently in-progress training run (5s SIGTERM grace, then SIGKILL) |
-| `RunForge: Recover Index` | Walk `.ml/runs/` and re-append missing entries to `index.json`; returns a structured `RecoveryReport` |
+| Command | Shortcut / Context | Description |
+|---------|--------------------|-------------|
+| `RunForge: Quick Actions` | `Ctrl+Alt+M` (`Cmd+Alt+M`) | Open the context-aware RunForge action hub |
+| `RunForge: Train (Standard)` | `Ctrl+Alt+R` / `.csv` Explorer | Run training with the `std-train` preset |
+| `RunForge: Train (High Quality)` | `.csv` Explorer | Run training with the `hq-train` preset |
+| `RunForge: Select Workspace Dataset` | Command Palette | Discover workspace `.csv` files (with header preview) and set `runforge.datasetPath` |
+| `RunForge: Inspect Dataset` | `.csv` Explorer | Validate a dataset before training |
+| `RunForge: Open Runs` | Command Palette | View completed training runs |
+| `RunForge: Open Latest Run Metadata` | Command Palette | View metadata for the most recent run |
+| `RunForge: Inspect Model Artifact` | `.pkl` Explorer | View pipeline structure of a trained `model.pkl` |
+| `RunForge: Browse Runs` | Command Palette | Browse all runs with quick actions (summary, diagnostics, artifact inspection) |
+| `RunForge: Compare Runs` | Command Palette | Side-by-side Markdown comparison of provenance, metrics, and hyperparameters across two runs |
+| `RunForge: View Latest Metrics` | Command Palette | View detailed metrics from `metrics.v1.json` |
+| `RunForge: View Latest Feature Importance` | Command Palette | View feature importance for RandomForest models |
+| `RunForge: View Latest Linear Coefficients` | Command Palette | View coefficients for linear models |
+| `RunForge: View Latest Interpretability Index` | Command Palette | View unified index of all interpretability artifacts |
+| `RunForge: Export Latest Run as Markdown` | Command Palette | Save a formatted markdown summary of the latest run |
+| `RunForge: Cancel Active Training` | `Ctrl+Alt+X` (`Cmd+Alt+X`) | Cancel the currently in-progress training run (5s SIGTERM grace, then SIGKILL) |
+| `RunForge: Recover Index` | Command Palette | Walk `.ml/runs/` and re-append missing entries to `index.json`; returns a structured `RecoveryReport` |
 
 For the full lifecycle behaviour — state machine, source-of-truth detector, partial artifacts, and the recovery report shape — see [Cancel and Recovery](../cancel-and-recovery/).
 
@@ -32,8 +35,9 @@ Configure RunForge through VS Code settings (`Ctrl+,`).
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `runforge.pythonPath` | `python` | Path to the Python executable |
-| `runforge.mlRunnerModule` | `ml_runner` | Python module to run for training |
+| `runforge.pythonPath` | `python` | Path to the Python executable (restricted in untrusted workspaces) |
+| `runforge.datasetPath` | (empty) | Path to the CSV dataset used for training (or set via `RunForge: Select Workspace Dataset`; restricted in untrusted workspaces) |
+| `runforge.mlRunnerModule` | `ml_runner` | Python module to run for training (restricted in untrusted workspaces) |
 | `runforge.modelFamily` | `logistic_regression` | Model family: `logistic_regression`, `random_forest`, or `linear_svc` |
 | `runforge.profile` | (empty) | Training profile: `default`, `fast`, or `thorough` |
 
