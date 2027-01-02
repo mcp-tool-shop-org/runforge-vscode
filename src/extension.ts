@@ -186,6 +186,12 @@ async function runInspectDataset(): Promise<void> {
     vscode.window.showErrorMessage('Please open a workspace folder first.');
     return;
   }
+  if (vscode.workspace.isTrusted === false) {
+    vscode.window.showErrorMessage(
+      'RunForge: Trust this workspace before inspecting datasets with Python.'
+    );
+    return;
+  }
 
   // Get Python path and optional dataset path from config
   const config = vscode.workspace.getConfiguration('runforge');
@@ -275,6 +281,12 @@ async function runInspectArtifact(): Promise<void> {
   const workspaceRoot = getWorkspaceRoot();
   if (!workspaceRoot) {
     vscode.window.showErrorMessage('Please open a workspace folder first.');
+    return;
+  }
+  if (vscode.workspace.isTrusted === false) {
+    vscode.window.showErrorMessage(
+      'RunForge: Trust this workspace before inspecting model artifacts.'
+    );
     return;
   }
 

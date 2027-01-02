@@ -240,6 +240,64 @@ export async function safeReadIndex(workspaceRoot: string): Promise<SafeResult<R
 }
 
 /**
+ * Resolve `candidatePath` relative to `workspaceRoot` and verify it stays
+ * strictly inside `workspaceRoot` (no `..` escape, no cross-volume absolute
+ * jump, no NUL byte). Returns the resolved absolute path or `null` if outside.
+ */
+export function resolveContainedPath(
+  workspaceRoot: string,
+  candidatePath: string
+): string | null {
+  if (candidatePath.includes('\0')) {
+    return null;
+  }
+  const rootAbs = path.resolve(workspaceRoot);
+  const targetAbs =
+    candidatePath === ''
+      ? rootAbs
+      : path.isAbsolute(candidatePath)
+        ? path.resolve(candidatePath)
+        : path.resolve(rootAbs, candidatePath);
+  const rel = path.relative(rootAbs, targetAbs);
+  if (
+    rel === '..' ||
+    rel.startsWith(`..${path.sep}`) ||
+    rel.startsWith('../') ||
+    path.isAbsolute(rel)
+  ) {
+    return null;
+  }
+  return targetAbs;
+}
+
+/**
+ * Resolve an indexed `model_pkl` path within `workspaceRoot` without
+ * double-prefixing `.ml/` when the entry already stores a workspace-relative
+ * `.ml/runs/...` path (canonical Python/recovery format), while still
+ * supporting legacy `.ml`-relative paths like `runs/.../model.pkl`.
+ *
+ * Returns `null` if the resolved path escapes `workspaceRoot`.
+ */
+export function resolveRunArtifactPath(
+  workspaceRoot: string,
+  modelPkl: string
+): string | null {
+  if (!modelPkl || modelPkl.includes('\0')) {
+    return null;
+  }
+  if (path.isAbsolute(modelPkl)) {
+    return resolveContainedPath(workspaceRoot, modelPkl);
+  }
+  const normalized = modelPkl.replace(/\\/g, '/').replace(/^\.\//, '');
+  const mlPrefix = `${WORKSPACE_PATHS.ML_ROOT}/`;
+  const candidate =
+    normalized.startsWith(mlPrefix) || normalized === WORKSPACE_PATHS.ML_ROOT
+      ? normalized
+      : path.join(WORKSPACE_PATHS.ML_ROOT, normalized);
+  return resolveContainedPath(workspaceRoot, candidate);
+}
+
+/**
  * Read run.json for a specific run
  */
 export async function safeReadRunJson(
@@ -247,8 +305,21 @@ export async function safeReadRunJson(
   runDir: string
 ): Promise<SafeResult<RunMetadata>> {
   // runDir is workspace-relative and points to the run directory.
-  // e.g., ".ml/runs/20240201-123456-abc12345" — append run.json to read metadata.
-  const runJsonPath = path.join(workspaceRoot, runDir, ARTIFACT_FILENAMES.RUN_JSON);
+  // e.g., ".ml/runs/20240201-123456-abc12345" — verify containment before read.
+  const containedDir = resolveContainedPath(workspaceRoot, runDir);
+  if (!containedDir) {
+    return {
+      ok: false,
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Run path escapes workspace boundary',
+        path: path.join(runDir, ARTIFACT_FILENAMES.RUN_JSON),
+        recoveryHint: 'Run "RunForge: Recover Index" to rebuild a clean index inside the workspace.',
+        retryable: false,
+      },
+    };
+  }
+  const runJsonPath = path.join(containedDir, ARTIFACT_FILENAMES.RUN_JSON);
 
   const result = await readJsonFile<RunMetadata>(runJsonPath);
 

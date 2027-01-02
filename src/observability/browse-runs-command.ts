@@ -9,15 +9,20 @@
  */
 
 import * as vscode from 'vscode';
-import * as path from 'node:path';
-import { safeReadIndex, safeReadRunJson, getActionableMessage } from './fs-safe.js';
+import {
+  safeReadIndex,
+  safeReadRunJson,
+  getActionableMessage,
+  resolveContainedPath,
+  resolveRunArtifactPath,
+} from './fs-safe.js';
 import { openMarkdownSummary } from './open-summary.js';
 import {
   humanizeOrphanRecovery,
   listOrphanedRuns,
   type OrphanSkip,
 } from './orphan-markers.js';
-import { WORKSPACE_PATHS, type IndexEntry, type IndexOrphanMarker } from '../types.js';
+import { type IndexEntry, type IndexOrphanMarker } from '../types.js';
 
 /**
  * QuickPick item for a run.
@@ -237,8 +242,20 @@ async function inspectArtifact(
   workspaceRoot: string,
   context: { pythonPath: string; runnerPath: string; channel: vscode.OutputChannel }
 ): Promise<void> {
-  // model_pkl is relative to the .ml workspace root
-  const artifactPath = path.join(workspaceRoot, WORKSPACE_PATHS.ML_ROOT, entry.model_pkl);
+  if (vscode.workspace.isTrusted === false) {
+    vscode.window.showErrorMessage(
+      'RunForge: Trust this workspace before inspecting model artifacts.'
+    );
+    return;
+  }
+
+  const artifactPath = resolveRunArtifactPath(workspaceRoot, entry.model_pkl);
+  if (!artifactPath) {
+    vscode.window.showErrorMessage(
+      'Refusing to inspect model artifact outside the workspace boundary.'
+    );
+    return;
+  }
 
   // Import the artifact inspection function
   const { inspectArtifact: doInspect, formatArtifactInspectResult, openInspectionInEditor } =
@@ -338,7 +355,13 @@ async function handleOrphanPick(
 
   switch (selected.action) {
     case 'open-folder': {
-      const runDirAbs = path.join(workspaceRoot, marker.run_dir);
+      const runDirAbs = resolveContainedPath(workspaceRoot, marker.run_dir);
+      if (!runDirAbs) {
+        vscode.window.showErrorMessage(
+          'Refusing to open run folder outside the workspace boundary.'
+        );
+        break;
+      }
       const uri = vscode.Uri.file(runDirAbs);
       await vscode.commands.executeCommand('revealInExplorer', uri);
       break;

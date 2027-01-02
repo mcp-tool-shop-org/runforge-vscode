@@ -478,3 +478,59 @@ class TestCLIInspectArtifact:
         captured = capsys.readouterr()
         parsed = json.loads(captured.out)
         assert parsed["artifact_path"] == "runs/run1/artifacts/model.pkl"
+
+
+class TestRestrictedPickleUnpickling:
+    """Security regression tests for RestrictedPipelineUnpickler."""
+
+    def test_blocks_rce_os_system_pickle_without_executing(self, tmp_path: Path):
+        """Untrusted pickle calling os.system must fail before executing."""
+        import os
+
+        canary = tmp_path / "pwned.txt"
+
+        class Exploit:
+            def __reduce__(self):
+                return (os.system, (f"echo pwned > {canary}",))
+
+        malicious = tmp_path / "malicious.pkl"
+        with open(malicious, "wb") as f:
+            pickle.dump(Exploit(), f)
+
+        with pytest.raises(ArtifactLoadError, match="Disallowed pickle global"):
+            load_artifact(malicious)
+        assert not canary.exists()
+
+    def test_blocks_builtins_eval_pickle(self, tmp_path: Path):
+        """Untrusted pickle calling builtins.eval must be rejected."""
+        class EvalExploit:
+            def __reduce__(self):
+                return (eval, ("1 + 1",))
+
+        malicious = tmp_path / "eval_exploit.pkl"
+        with open(malicious, "wb") as f:
+            pickle.dump(EvalExploit(), f)
+
+        with pytest.raises(ArtifactLoadError, match="Disallowed pickle global: builtins.eval"):
+            load_artifact(malicious)
+
+    def test_allows_all_supported_sklearn_model_families(self, tmp_path: Path):
+        """Legitimate LogisticRegression, RandomForestClassifier, and LinearSVC pipelines still inspect cleanly."""
+        from sklearn.ensemble import RandomForestClassifier
+        from sklearn.svm import LinearSVC
+
+        X = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0], [7.0, 8.0]])
+        y = np.array([0, 1, 0, 1])
+
+        for name, est in [
+            ("rf", RandomForestClassifier(n_estimators=5, random_state=42)),
+            ("svc", LinearSVC(random_state=42, max_iter=200)),
+        ]:
+            pipe = Pipeline([("scaler", StandardScaler()), ("clf", est)])
+            pipe.fit(X, y)
+            pkl = tmp_path / f"{name}.pkl"
+            with open(pkl, "wb") as f:
+                pickle.dump(pipe, f)
+            result = inspect_artifact(pkl)
+            assert result["step_count"] == 2
+            assert result["has_preprocessing"] is True

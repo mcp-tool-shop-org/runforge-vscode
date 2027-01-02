@@ -102,7 +102,9 @@ export async function recoverIndexForWorkspace(
     return report;
   }
 
-  const runDirEntries = entries.filter((e) => e.isDirectory());
+  const runDirEntries = entries
+    .filter((e) => e.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name));
   report.scanned_run_dirs = runDirEntries.length;
 
   // Mutable working copy of the index runs list — we mutate then atomically

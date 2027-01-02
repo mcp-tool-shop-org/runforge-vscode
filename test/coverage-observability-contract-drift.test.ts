@@ -29,7 +29,11 @@ const h = vi.hoisted(() => ({
   showWarningMessage: vi.fn(() => Promise.resolve(undefined)),
   showTextDocument: vi.fn(() => Promise.resolve(undefined)),
   openTextDocument: vi.fn((opts: unknown) => Promise.resolve({ opts })),
-  workspace: { workspaceFolders: undefined as unknown, openTextDocument: undefined as unknown },
+  workspace: {
+    workspaceFolders: undefined as unknown,
+    openTextDocument: undefined as unknown,
+    isTrusted: true as boolean | undefined,
+  },
 }));
 h.workspace.openTextDocument = h.openTextDocument;
 
@@ -46,8 +50,17 @@ vi.mock('vscode', () => ({
   ViewColumn: { Beside: -2, Active: -1 },
 }));
 
-import { openInspectionInEditor, type ArtifactInspectResult } from '../src/observability/artifact-inspect-command.js';
+import {
+  inspectArtifact,
+  openInspectionInEditor,
+  type ArtifactInspectResult,
+} from '../src/observability/artifact-inspect-command.js';
 import { exportLatestRunAsMarkdown } from '../src/observability/export-markdown-command.js';
+import {
+  resolveContainedPath,
+  resolveRunArtifactPath,
+  safeReadRunJson,
+} from '../src/observability/fs-safe.js';
 import { recoverIndex } from '../src/observability/recover-index-command.js';
 
 beforeEach(() => {
@@ -207,5 +220,102 @@ describe('Recover Index: the structured report is opened as markdown', () => {
     expect(opened.content).toContain('# Recovery Report');
     expect(opened.content).toContain('run-1');
     expect(h.showTextDocument).toHaveBeenCalledWith(expect.anything(), { preview: true });
+  });
+});
+
+describe('Security & index contract hardening (GG22)', () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await fs.mkdtemp(path.join(os.tmpdir(), 'runforge-gg22-'));
+    h.workspace.workspaceFolders = [{ uri: { fsPath: root } }];
+    h.workspace.isTrusted = true;
+  });
+
+  afterEach(async () => {
+    h.workspace.isTrusted = true;
+    await fs.rm(root, { recursive: true, force: true });
+  });
+
+  it('resolveRunArtifactPath avoids .ml/.ml double-prefixing and rejects traversal', () => {
+    const canonical = resolveRunArtifactPath(root, '.ml/runs/r1/artifacts/model.pkl');
+    expect(canonical).toBe(path.resolve(root, '.ml', 'runs', 'r1', 'artifacts', 'model.pkl'));
+
+    const legacy = resolveRunArtifactPath(root, 'runs/r1/artifacts/model.pkl');
+    expect(legacy).toBe(path.resolve(root, '.ml', 'runs', 'r1', 'artifacts', 'model.pkl'));
+
+    expect(resolveRunArtifactPath(root, '../../etc/passwd')).toBeNull();
+    expect(resolveContainedPath(root, '../../outside')).toBeNull();
+  });
+
+  it('safeReadRunJson refuses run_dir escaping the workspace boundary', async () => {
+    const res = await safeReadRunJson(root, '../../etc');
+    expect(res.ok).toBe(false);
+    if (!res.ok) {
+      expect(res.error.code).toBe('NOT_FOUND');
+      expect(res.error.message).toContain('workspace boundary');
+    }
+  });
+
+  it('inspectArtifact refuses to spawn Python in an untrusted workspace', async () => {
+    h.workspace.isTrusted = false;
+    await expect(
+      inspectArtifact('python', '/fake/ml_runner', path.join(root, '.ml', 'runs', 'r1', 'model.pkl'), root, {
+        surfaceOrphanBanner: false,
+      })
+    ).rejects.toThrow(/WORKSPACE_NOT_TRUSTED/);
+  });
+
+  it('exportLatestRunAsMarkdown targets the indexed run directory even when another run has a newer mtime', async () => {
+    const indexedDir = path.join(root, '.ml', 'runs', 'run-indexed');
+    const newerMtimeDir = path.join(root, '.ml', 'runs', 'run-other-newer');
+    await fs.mkdir(indexedDir, { recursive: true });
+    await fs.mkdir(newerMtimeDir, { recursive: true });
+    await fs.mkdir(path.join(root, '.ml', 'outputs'), { recursive: true });
+
+    await fs.writeFile(
+      path.join(root, '.ml', 'outputs', 'index.json'),
+      JSON.stringify({
+        schema_version: '0.2.2.1',
+        runs: [
+          {
+            run_id: 'run-indexed',
+            created_at: '2026-10-01T08:00:00Z',
+            name: 'indexed',
+            preset_id: 'std-train',
+            status: 'succeeded',
+            summary: { duration_ms: 1, final_metrics: {}, device: 'cpu' },
+            run_dir: '.ml/runs/run-indexed',
+            dataset_fingerprint_sha256: 'a'.repeat(64),
+            label_column: 'species',
+            model_pkl: '.ml/runs/run-indexed/artifacts/model.pkl',
+          },
+        ],
+      })
+    );
+    await fs.writeFile(
+      path.join(indexedDir, 'run.json'),
+      JSON.stringify({
+        run_id: 'run-indexed',
+        runforge_version: '1.0.1',
+        schema_version: 'run.v0.3.6',
+        created_at: '2026-10-01T08:00:00Z',
+        dataset: { path: 'data/sample.csv', fingerprint_sha256: 'a'.repeat(64) },
+        label_column: 'species',
+        num_samples: 10,
+        num_features: 2,
+        dropped_rows_missing_values: 0,
+        artifacts: { model_pkl: 'artifacts/model.pkl' },
+      })
+    );
+    // Touch newerMtimeDir with a future mtime so mtime ordering disagrees with index.json
+    const future = new Date(Date.now() + 60_000);
+    await fs.utimes(newerMtimeDir, future, future);
+
+    await exportLatestRunAsMarkdown();
+
+    const indexedSummary = await fs.readFile(path.join(indexedDir, 'run-summary.md'), 'utf-8');
+    expect(indexedSummary).toContain('# Run Summary: run-indexed');
+    await expect(fs.access(path.join(newerMtimeDir, 'run-summary.md'))).rejects.toThrow();
   });
 });
