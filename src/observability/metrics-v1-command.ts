@@ -5,10 +5,9 @@
  */
 
 import * as vscode from 'vscode';
-import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { ARTIFACT_FILENAMES, type MetricsV1 } from '../types.js';
-import { getLatestRunDir, getActionableMessage, readJsonFileSync } from './fs-safe.js';
+import { exists, getLatestRunDirAsync, getActionableMessage, readJsonFile } from './fs-safe.js';
 import { listOrphanedRuns } from './orphan-markers.js';
 
 /**
@@ -103,7 +102,7 @@ function formatPercent(value: number): string {
 export async function openMetricsV1InEditor(metricsPath: string): Promise<void> {
   // Read and parse the metrics file. A malformed file yields a friendly,
   // file-specific error instead of an unhandled SyntaxError.
-  const parsed = readJsonFileSync<MetricsV1>(metricsPath);
+  const parsed = await readJsonFile<MetricsV1>(metricsPath);
   if (!parsed.ok) {
     vscode.window.showErrorMessage(getActionableMessage(parsed.error));
     return;
@@ -138,9 +137,12 @@ export async function viewLatestMetricsV1(): Promise<void> {
 
   const workspaceRoot = workspaceFolders[0].uri.fsPath;
 
-  // FT-BRIDGE-004a: surface "saved but not indexed" banner. Informational —
-  // command continues regardless of orphan presence.
-  const orphanScan = await listOrphanedRuns(workspaceRoot);
+  // FT-BRIDGE-004a: scan orphans and locate latest run dir concurrently so
+  // large `.ml/runs/` trees do not stall sequentially.
+  const [orphanScan, latestRunDir] = await Promise.all([
+    listOrphanedRuns(workspaceRoot),
+    getLatestRunDirAsync(workspaceRoot),
+  ]);
   if (orphanScan.orphans.length > 0) {
     const count = orphanScan.orphans.length;
     const message =
@@ -150,15 +152,13 @@ export async function viewLatestMetricsV1(): Promise<void> {
     vscode.window.showWarningMessage(message);
   }
 
-  const latestRunDir = getLatestRunDir(workspaceRoot);
-
   if (!latestRunDir) {
     vscode.window.showInformationMessage('No training runs found. Run training first.');
     return;
   }
 
   const metricsPath = path.join(latestRunDir, ARTIFACT_FILENAMES.METRICS_V1_JSON);
-  if (!fs.existsSync(metricsPath)) {
+  if (!(await exists(metricsPath))) {
     vscode.window.showWarningMessage('metrics.v1.json not found in latest run. This run may be from an older version.');
     return;
   }

@@ -25,7 +25,7 @@ import {
   WORKSPACE_PATHS,
   type IndexOrphanMarker,
 } from '../types.js';
-import { exists, readJsonFile } from './fs-safe.js';
+import { exists, mapWithConcurrency, readJsonFile } from './fs-safe.js';
 
 /** Reason a discovered marker was rejected during validation. */
 export type OrphanSkipReason =
@@ -110,52 +110,71 @@ export async function listOrphanedRuns(workspaceRoot: string): Promise<OrphanSca
     return result;
   }
 
-  for (const entry of entries) {
-    if (!entry.isDirectory()) continue;
+  const dirEntries = entries.filter((entry) => entry.isDirectory());
 
+  type PerDirScan =
+    | { kind: 'none' }
+    | { kind: 'orphan'; marker: IndexOrphanMarker }
+    | { kind: 'skip'; skip: OrphanSkip };
+
+  const scanned = await mapWithConcurrency(dirEntries, 16, async (entry): Promise<PerDirScan> => {
     const runDirAbs = path.join(runsDir, entry.name);
     const markerPath = path.join(runDirAbs, ARTIFACT_FILENAMES.INDEX_ORPHAN_MARKER);
 
     if (!(await exists(markerPath))) {
       // Normal indexed run — no marker, nothing to do.
-      continue;
+      return { kind: 'none' };
     }
 
     // Defensive: a marker without a sibling run.json is an inconsistent state
     // (Python writes run.json BEFORE attempting the index update). Skip + log.
     const runJsonPath = path.join(runDirAbs, ARTIFACT_FILENAMES.RUN_JSON);
     if (!(await exists(runJsonPath))) {
-      result.skipped.push({
-        markerPath,
-        runDirName: entry.name,
-        reason: 'MISSING_RUN_JSON',
-        detail: `marker found but run.json missing under ${entry.name}`,
-      });
-      continue;
+      return {
+        kind: 'skip',
+        skip: {
+          markerPath,
+          runDirName: entry.name,
+          reason: 'MISSING_RUN_JSON',
+          detail: `marker found but run.json missing under ${entry.name}`,
+        },
+      };
     }
 
     const parsed = await readJsonFile<unknown>(markerPath);
     if (!parsed.ok) {
-      result.skipped.push({
-        markerPath,
-        runDirName: entry.name,
-        reason: parsed.error.code === 'CORRUPT_JSON' ? 'CORRUPT_JSON' : 'READ_ERROR',
-        detail: parsed.error.message,
-      });
-      continue;
+      return {
+        kind: 'skip',
+        skip: {
+          markerPath,
+          runDirName: entry.name,
+          reason: parsed.error.code === 'CORRUPT_JSON' ? 'CORRUPT_JSON' : 'READ_ERROR',
+          detail: parsed.error.message,
+        },
+      };
     }
 
     if (!isValidOrphanMarker(parsed.value)) {
-      result.skipped.push({
-        markerPath,
-        runDirName: entry.name,
-        reason: 'INVALID_SHAPE',
-        detail: 'marker JSON did not match IndexOrphanMarker shape',
-      });
-      continue;
+      return {
+        kind: 'skip',
+        skip: {
+          markerPath,
+          runDirName: entry.name,
+          reason: 'INVALID_SHAPE',
+          detail: 'marker JSON did not match IndexOrphanMarker shape',
+        },
+      };
     }
 
-    result.orphans.push(parsed.value);
+    return { kind: 'orphan', marker: parsed.value };
+  });
+
+  for (const item of scanned) {
+    if (item.kind === 'orphan') {
+      result.orphans.push(item.marker);
+    } else if (item.kind === 'skip') {
+      result.skipped.push(item.skip);
+    }
   }
 
   return result;

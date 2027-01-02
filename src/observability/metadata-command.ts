@@ -132,12 +132,16 @@ export async function getLatestRunMetadataSafe(
   workspaceRoot: string,
   options?: { surfaceOrphanBanner?: boolean }
 ): Promise<{ ok: true; value: RunMetadata } | { ok: false; message: string }> {
-  // Default: surface the banner. Wrappers that already did so opt out.
-  if (options?.surfaceOrphanBanner !== false) {
-    await surfaceOrphanBannerIfAny(workspaceRoot);
-  }
-
-  const indexResult = await safeReadIndex(workspaceRoot);
+  // Run orphan banner scan and index read concurrently when banner is enabled.
+  const indexResult =
+    options?.surfaceOrphanBanner !== false
+      ? (
+          await Promise.all([
+            surfaceOrphanBannerIfAny(workspaceRoot),
+            safeReadIndex(workspaceRoot),
+          ])
+        )[1]
+      : await safeReadIndex(workspaceRoot);
 
   if (!indexResult.ok) {
     return { ok: false, message: getActionableMessage(indexResult.error) };

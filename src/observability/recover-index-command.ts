@@ -43,7 +43,7 @@ import {
   type RunIndex,
   type RunMetadata,
 } from '../types.js';
-import { exists, readJsonFile, safeReadIndex } from './fs-safe.js';
+import { exists, mapWithConcurrency, readJsonFile, safeReadIndex } from './fs-safe.js';
 import { renderRecoveryReport } from './render/recovery-report-summary.js';
 
 /**
@@ -85,6 +85,12 @@ export async function recoverIndexForWorkspace(
     : { schema_version: INDEX_SCHEMA_VERSION, runs: [] };
 
   const existingRunIds = new Set<string>(baseIndex.runs.map((r) => r.run_id));
+  const existingRunDirs = new Set<string>();
+  for (const r of baseIndex.runs) {
+    if (typeof r.run_dir === 'string' && r.run_dir.length > 0) {
+      existingRunDirs.add(r.run_dir.replace(/\\/g, '/'));
+    }
+  }
 
   // No .ml/runs at all → nothing to scan; report reflects the (possibly
   // empty) existing index.
@@ -107,126 +113,171 @@ export async function recoverIndexForWorkspace(
     .sort((a, b) => a.name.localeCompare(b.name));
   report.scanned_run_dirs = runDirEntries.length;
 
+  // Classify run directories with bounded async concurrency while preserving
+  // deterministic sorted order in the aggregated report and updated index.
+  type ClassifiedRun =
+    | { kind: 'already_indexed' }
+    | { kind: 'skipped'; skip: RecoveryReportSkip }
+    | { kind: 'cancelled'; entry: { run_id: string; run_dir: string; reason: 'cancelled' } }
+    | {
+        kind: 'recovered';
+        indexEntry: IndexEntry;
+        reportEntry: RecoveryReportEntry;
+        orphanMarkerPath: string | null;
+      };
+
+  const classifications = await mapWithConcurrency(
+    runDirEntries,
+    16,
+    async (entry): Promise<ClassifiedRun> => {
+      const runDirAbs = path.join(runsDir, entry.name);
+      const runJsonPath = path.join(runDirAbs, ARTIFACT_FILENAMES.RUN_JSON);
+      const orphanMarkerPath = path.join(
+        runDirAbs,
+        ARTIFACT_FILENAMES.INDEX_ORPHAN_MARKER
+      );
+      const cancelledMarkerPath = path.join(
+        runDirAbs,
+        ARTIFACT_FILENAMES.CANCELLED_MARKER
+      );
+      const workspaceRelRunDir = toForwardSlashRelative(workspaceRoot, runDirAbs);
+
+      // Fast path: if this directory path is already recorded in index.json and
+      // has a run.json, skip reading and JSON-parsing run.json.
+      if (existingRunDirs.has(workspaceRelRunDir) && (await exists(runJsonPath))) {
+        return { kind: 'already_indexed' };
+      }
+
+      const [hasRunJson, hasOrphanMarker, hasCancelledMarker] = await Promise.all([
+        exists(runJsonPath),
+        exists(orphanMarkerPath),
+        exists(cancelledMarkerPath),
+      ]);
+
+      // Already-indexed branch: requires run.json so we can read its run_id;
+      // for a run dir that's already in the index, the run_id appears in
+      // existingRunIds.
+      let runMetadata: RunMetadata | null = null;
+      if (hasRunJson) {
+        const parsed = await readJsonFile<RunMetadata>(runJsonPath);
+        if (parsed.ok) {
+          runMetadata = parsed.value;
+        } else {
+          return {
+            kind: 'skipped',
+            skip: skipForReadResult(workspaceRelRunDir, parsed.error),
+          };
+        }
+
+        if (
+          typeof runMetadata.run_id !== 'string' ||
+          runMetadata.run_id.length === 0
+        ) {
+          return {
+            kind: 'skipped',
+            skip: {
+              run_dir: workspaceRelRunDir,
+              error: 'CORRUPT_RUN_JSON',
+              message: 'run.json missing required string run_id field',
+            },
+          };
+        }
+
+        if (existingRunIds.has(runMetadata.run_id)) {
+          return { kind: 'already_indexed' };
+        }
+      }
+
+      // Cancelled-excluded branch: `.cancelled` marker + no run.json.
+      if (!hasRunJson && hasCancelledMarker) {
+        return {
+          kind: 'cancelled',
+          entry: {
+            run_id: deriveRunIdFromDirName(entry.name),
+            run_dir: workspaceRelRunDir,
+            reason: 'cancelled',
+          },
+        };
+      }
+
+      // No run.json and no cancelled marker → MISSING_RUN_JSON skip.
+      if (!hasRunJson) {
+        return {
+          kind: 'skipped',
+          skip: {
+            run_dir: workspaceRelRunDir,
+            error: 'MISSING_RUN_JSON',
+            message: `run.json not found under ${entry.name}`,
+          },
+        };
+      }
+
+      if (runMetadata === null) {
+        return {
+          kind: 'skipped',
+          skip: {
+            run_dir: workspaceRelRunDir,
+            error: 'CORRUPT_RUN_JSON',
+            message: 'unexpected null run metadata after read',
+          },
+        };
+      }
+
+      const indexEntry = buildIndexEntryFromRunJson(
+        runMetadata,
+        workspaceRelRunDir
+      );
+      if (indexEntry === null) {
+        return {
+          kind: 'skipped',
+          skip: {
+            run_dir: workspaceRelRunDir,
+            error: 'CORRUPT_RUN_JSON',
+            message:
+              'run.json missing one or more fields required to construct an index entry (created_at / dataset.fingerprint_sha256 / label_column / artifacts.model_pkl)',
+          },
+        };
+      }
+
+      const reason: RecoveryReportEntry['reason'] = hasOrphanMarker
+        ? 'index_orphan_marker'
+        : 'pre_existing_orphan';
+
+      return {
+        kind: 'recovered',
+        indexEntry,
+        reportEntry: {
+          run_id: indexEntry.run_id,
+          run_dir: workspaceRelRunDir,
+          reason,
+        },
+        orphanMarkerPath: hasOrphanMarker ? orphanMarkerPath : null,
+      };
+    }
+  );
+
   // Mutable working copy of the index runs list — we mutate then atomically
   // write back exactly once at the end.
   const updatedRuns: IndexEntry[] = [...baseIndex.runs];
   const newlyAddedMarkerPaths: string[] = [];
 
-  for (const entry of runDirEntries) {
-    const runDirAbs = path.join(runsDir, entry.name);
-    const runJsonPath = path.join(runDirAbs, ARTIFACT_FILENAMES.RUN_JSON);
-    const orphanMarkerPath = path.join(
-      runDirAbs,
-      ARTIFACT_FILENAMES.INDEX_ORPHAN_MARKER
-    );
-    const cancelledMarkerPath = path.join(
-      runDirAbs,
-      ARTIFACT_FILENAMES.CANCELLED_MARKER
-    );
-    const workspaceRelRunDir = toForwardSlashRelative(workspaceRoot, runDirAbs);
-
-    const hasRunJson = await exists(runJsonPath);
-    const hasOrphanMarker = await exists(orphanMarkerPath);
-    const hasCancelledMarker = await exists(cancelledMarkerPath);
-
-    // Already-indexed branch: requires run.json so we can read its run_id;
-    // for a run dir that's already in the index, the run_id appears in
-    // existingRunIds.
-    let runMetadata: RunMetadata | null = null;
-    if (hasRunJson) {
-      const parsed = await readJsonFile<RunMetadata>(runJsonPath);
-      if (parsed.ok) {
-        runMetadata = parsed.value;
-      } else {
-        report.skipped.push(skipForReadResult(workspaceRelRunDir, parsed.error));
-        continue;
+  for (const item of classifications) {
+    if (item.kind === 'already_indexed') {
+      report.already_indexed += 1;
+    } else if (item.kind === 'skipped') {
+      report.skipped.push(item.skip);
+    } else if (item.kind === 'cancelled') {
+      report.cancelled_excluded.push(item.entry);
+    } else if (existingRunIds.has(item.indexEntry.run_id)) {
+      // Deduplicate if two run directories share the same run_id.
+      report.already_indexed += 1;
+    } else {
+      updatedRuns.push(item.indexEntry);
+      existingRunIds.add(item.indexEntry.run_id);
+      report.recovered.push(item.reportEntry);
+      if (item.orphanMarkerPath) {
+        newlyAddedMarkerPaths.push(item.orphanMarkerPath);
       }
-
-      if (
-        typeof runMetadata.run_id !== 'string' ||
-        runMetadata.run_id.length === 0
-      ) {
-        report.skipped.push({
-          run_dir: workspaceRelRunDir,
-          error: 'CORRUPT_RUN_JSON',
-          message: 'run.json missing required string run_id field',
-        });
-        continue;
-      }
-
-      if (existingRunIds.has(runMetadata.run_id)) {
-        report.already_indexed += 1;
-        continue;
-      }
-    }
-
-    // Cancelled-excluded branch: `.cancelled` marker + no run.json. Cancelled
-    // runs (per §3.1.2) are NOT added to the index — they remain visible in
-    // the orphan picker but can't appear in the canonical index because they
-    // have no run.json to source canonical IndexEntry fields from.
-    if (!hasRunJson && hasCancelledMarker) {
-      report.cancelled_excluded.push({
-        run_id: deriveRunIdFromDirName(entry.name),
-        run_dir: workspaceRelRunDir,
-        reason: 'cancelled',
-      });
-      continue;
-    }
-
-    // No run.json and no cancelled marker → MISSING_RUN_JSON skip. We can't
-    // recover a run that has no canonical metadata file.
-    if (!hasRunJson) {
-      report.skipped.push({
-        run_dir: workspaceRelRunDir,
-        error: 'MISSING_RUN_JSON',
-        message: `run.json not found under ${entry.name}`,
-      });
-      continue;
-    }
-
-    // At this point: hasRunJson === true, runMetadata is parsed + has run_id,
-    // and run_id is NOT already in the index. Build the IndexEntry from the
-    // run.json contents and append.
-    if (runMetadata === null) {
-      // Defensive — should be impossible given the early-continue branches
-      // above, but keeps the type narrowing honest.
-      report.skipped.push({
-        run_dir: workspaceRelRunDir,
-        error: 'CORRUPT_RUN_JSON',
-        message: 'unexpected null run metadata after read',
-      });
-      continue;
-    }
-
-    const indexEntry = buildIndexEntryFromRunJson(
-      runMetadata,
-      workspaceRelRunDir
-    );
-    if (indexEntry === null) {
-      report.skipped.push({
-        run_dir: workspaceRelRunDir,
-        error: 'CORRUPT_RUN_JSON',
-        message:
-          'run.json missing one or more fields required to construct an index entry (created_at / dataset.fingerprint_sha256 / label_column / artifacts.model_pkl)',
-      });
-      continue;
-    }
-
-    updatedRuns.push(indexEntry);
-    existingRunIds.add(indexEntry.run_id);
-
-    const reason: RecoveryReportEntry['reason'] = hasOrphanMarker
-      ? 'index_orphan_marker'
-      : 'pre_existing_orphan';
-
-    report.recovered.push({
-      run_id: indexEntry.run_id,
-      run_dir: workspaceRelRunDir,
-      reason,
-    });
-
-    if (hasOrphanMarker) {
-      newlyAddedMarkerPaths.push(orphanMarkerPath);
     }
   }
 

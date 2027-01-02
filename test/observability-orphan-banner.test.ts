@@ -76,6 +76,9 @@ vi.mock('../src/observability/open-summary.js', () => ({
 // AFTER the orphan check (which is what we're asserting anyway).
 vi.mock('../src/observability/fs-safe.js', () => ({
   getLatestRunDir: () => null,
+  getLatestRunDirAsync: () => Promise.resolve(null),
+  exists: () => Promise.resolve(false),
+  readJsonFile: () => Promise.resolve({ ok: false, error: { code: 'NOT_FOUND', message: 'not found', path: '' } }),
   safeReadIndex: () => Promise.resolve({ ok: false, error: { code: 'INDEX_NOT_FOUND', message: 'no index' } }),
   safeReadRunJson: () => Promise.resolve({ ok: false, error: { code: 'RUN_JSON_NOT_FOUND', message: 'no run.json' } }),
   getActionableMessage: (_e: unknown) => 'no index',

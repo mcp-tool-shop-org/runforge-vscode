@@ -50,31 +50,40 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 1,
+      "changed": 16,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "sentence": "CI now also runs test/wave-g38-perf.test.ts.",
         "subjects": [
-          ".github/workflows/pages.yml"
+          ".github/workflows/ci.yml",
+          "test/wave-g38-perf.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Build and Release now also runs test/wave-g38-perf.test.ts.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "test/wave-g38-perf.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file changed content, across 1 part.",
+        "sentence": "1 file added and 16 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "082d5f1ff5989f8675b391136e4fc6cae88d78a4",
-      "generatedAt": "2027-01-02T12:22:35.486Z"
+      "commit": "adeddda0a154c9f04ad73a092d93787a7d8a968f",
+      "generatedAt": "2027-01-02T14:12:54.674Z"
     },
     "unchanged": false
   },
@@ -83,9 +92,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "adeddda0a154c9f04ad73a092d93787a7d8a968f",
+  "commit": "760fb11ede658db64e4d28aa848e2d765d23e98d",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly TypeScript (94 files), Python (50), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
+  "derived": "10 parts, mostly TypeScript (95 files), Python (50), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
     {
       "builds": [
@@ -116,7 +125,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 58
+          "files": 59
         }
       ],
       "runs": [
@@ -176,10 +185,11 @@
         "test/subprocess-boundary.integration.test.ts",
         "test/version.test.ts",
         "test/wave-g20-runner-module.test.ts",
+        "test/wave-g38-perf.test.ts",
         "test/workspace-trust-guard.test.ts"
       ],
-      "runsCount": 57,
-      "runsMore": 54,
+      "runsCount": 58,
+      "runsMore": 55,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -211,7 +221,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 56
+          "files": 57
         },
         {
           "boundary": "python",
@@ -275,10 +285,11 @@
         "test/subprocess-boundary.integration.test.ts",
         "test/version.test.ts",
         "test/wave-g20-runner-module.test.ts",
+        "test/wave-g38-perf.test.ts",
         "test/workspace-trust-guard.test.ts"
       ],
-      "runsCount": 56,
-      "runsMore": 53,
+      "runsCount": 57,
+      "runsMore": 54,
       "sends": [
         "creates a GitHub release on a tag push",
         "publishes to the VS Code Marketplace when run by hand"
@@ -390,10 +401,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T14:12:54.674Z",
+  "generatedAt": "2027-01-02T16:17:47.422Z",
   "limits": [
-    "1 write and 8 reads use paths built at run time and are not named here.",
-    "21 writes and 28 reads go to a path their caller passes, not to this repository.",
+    "1 write uses a path built at run time and is not named here.",
+    "21 writes and 27 reads go to a path their caller passes, not to this repository.",
     "4 commands are built at run time and not followed, 2 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -435,11 +446,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 90,
+  "testFiles": 91,
   "testedBy": {
     "eslint-rules": 0,
     "python": 16,
-    "src": 54
+    "src": 55
   },
   "testedCodeParts": 3,
   "unnamedWrites": 1,
