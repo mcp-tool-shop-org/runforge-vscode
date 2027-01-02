@@ -286,17 +286,17 @@
       },
       {
         "commits": 21,
-        "lines": 2045,
+        "lines": 2049,
         "path": "atlas/page.json"
       },
       {
         "commits": 21,
-        "lines": 4575,
+        "lines": 4587,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 21,
-        "lines": 20188,
+        "lines": 20189,
         "path": "atlas/structure.json"
       },
       {
@@ -381,7 +381,7 @@
       },
       {
         "commits": 1,
-        "lines": 71,
+        "lines": 122,
         "path": "python/ml_runner/test_param_provenance.py"
       },
       {
@@ -605,9 +605,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T04:58:01.357Z",
+  "generatedAt": "2027-01-02T07:19:29.495Z",
   "generatedFrom": {
-    "commit": "754cdc1a177f753e1b54002c317903a7e6feb33e"
+    "commit": "61690ccab697844e9a10f091e2f753db8d20894e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -678,8 +678,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T23:50:04-05:00",
-    "inScopeFiles": 263,
+    "headDate": "2027-01-02T00:00:44-05:00",
+    "inScopeFiles": 264,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 50,
@@ -687,7 +687,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T04:50:04.000Z",
+    "since": "2026-07-06T05:00:44.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

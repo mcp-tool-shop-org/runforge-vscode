@@ -147,8 +147,8 @@ def main() -> int:
     )
     metadata_parser.add_argument(
         "--runforge-dir",
-        default=".runforge",
-        help="Path to .runforge directory (default: .runforge)"
+        default=None,
+        help="Path to outputs/index directory (default: .ml/outputs, falls back to .runforge)"
     )
 
     args = parser.parse_args()
@@ -184,10 +184,10 @@ def main() -> int:
         return run_inspect_artifact_command(args.artifact, args.base_path)
 
     elif args.command == "metadata":
-        if args.latest:
-            return run_metadata_command(["--latest", "--runforge-dir", args.runforge_dir])
-        else:
-            return run_metadata_command(["--run-id", args.run_id, "--runforge-dir", args.runforge_dir])
+        meta_args = ["--latest"] if args.latest else ["--run-id", args.run_id]
+        if args.runforge_dir is not None:
+            meta_args.extend(["--runforge-dir", args.runforge_dir])
+        return run_metadata_command(meta_args)
 
     return 0
 
