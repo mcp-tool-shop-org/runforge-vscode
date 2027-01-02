@@ -69,3 +69,54 @@ def test_cli_null_preserves_other_profile_values_and_profile_identity(tmp_path):
 def test_no_parameters_still_omits_metadata_field(tmp_path):
     saved = _round_trip(tmp_path, resolve_config("logistic_regression"), {})
     assert "hyperparameters" not in saved
+
+
+def test_runner_records_the_values_passed_to_training(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from ml_runner import runner
+
+    csv_path = tmp_path / "synthetic.csv"
+    csv_path.write_text("feature,label\n1,0\n2,1\n3,0\n4,1\n", encoding="utf-8")
+    out_dir = tmp_path / "output"
+    monkeypatch.setenv("RUNFORGE_DATASET", str(csv_path))
+    monkeypatch.setattr(runner, "_find_workspace_outputs_dir", lambda path: None)
+    monkeypatch.setattr(runner, "_register_sigterm_handler", lambda ctx: None)
+    monkeypatch.setattr(runner, "_unregister_sigterm_handler", lambda ctx: None)
+
+    captured = {}
+
+    def capture_training_inputs(*, X, y, hyperparams, **kwargs):
+        captured.update(hyperparams)
+        return runner.TrainResult(pipeline=None, accuracy=0.5, X_val=X, y_val=y)
+
+    def inert_metrics(**kwargs):
+        return {"schema_version": "metrics.v1", "metrics_profile": "classification.base.v1"}
+
+    def no_artifact(**kwargs):
+        return SimpleNamespace(success=False, diagnostic=None)
+
+    monkeypatch.setattr(runner, "train_model", capture_training_inputs)
+    monkeypatch.setattr(runner, "compute_metrics_v1", inert_metrics)
+    monkeypatch.setattr(runner, "extract_feature_importance", no_artifact)
+    monkeypatch.setattr(runner, "extract_linear_coefficients", no_artifact)
+
+    runner.run_training(
+        preset_id="std-train",
+        out_dir=str(out_dir),
+        seed=42,
+        device="cpu",
+        model_family="logistic_regression",
+        profile_name="fast",
+        cli_params={"max_iter": "75", "warm_start": "false", "C": "0.25"},
+    )
+
+    assert captured == {"C": 0.25, "max_iter": 75, "warm_start": False}
+    saved = read_run_metadata(out_dir)["hyperparameters"]
+    assert saved == [
+        {"name": name, "value": captured[name], "source": "cli"}
+        for name in sorted(captured)
+    ]
+    assert isinstance(saved[0]["value"], float)
+    assert type(saved[1]["value"]) is int
+    assert saved[2]["value"] is False

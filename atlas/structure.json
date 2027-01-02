@@ -1291,9 +1291,10 @@
           "exports": [
             "test_cli_null_preserves_other_profile_values_and_profile_identity",
             "test_cli_override_records_training_types_and_preserves_raw_debug_values",
-            "test_no_parameters_still_omits_metadata_field"
+            "test_no_parameters_still_omits_metadata_field",
+            "test_runner_records_the_values_passed_to_training"
           ],
-          "hash": "17b71e0549b87f2f8adc43dace46457e2a2c315995d4d3c2326fa2376a7ac572",
+          "hash": "2e30dc59a3e64343a5fc971a0519ab6cc3e43b91b8ef28c801ebb2098fec2a20",
           "path": "python/ml_runner/test_param_provenance.py",
           "pytestStyle": true
         },
@@ -8408,7 +8409,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "4ed40401f8614a67656da4e63de808a57215e3db",
+    "commit": "754cdc1a177f753e1b54002c317903a7e6feb33e",
     "tracked": 258
   },
   "landings": [
