@@ -41,11 +41,19 @@ export function sanitizeDatasetDisplayPath(workspaceRoot: string, rawDatasetPath
   if (!rawDatasetPath) {
     return '(unknown)';
   }
-  const contained = resolveContainedPath(workspaceRoot, rawDatasetPath);
-  if (contained) {
-    const rel = path.relative(path.resolve(workspaceRoot), contained);
-    if (rel && !rel.startsWith('..')) {
-      return rel.split(path.sep).join(path.posix.sep);
+  const hasWinDriveOrUnc = /^[A-Za-z]:[\\/]/.test(rawDatasetPath) || rawDatasetPath.startsWith('\\\\');
+  const wsHasWinDrive = /^[A-Za-z]:[\\/]/.test(workspaceRoot) || workspaceRoot.startsWith('\\\\');
+  const isCrossOsAbsolute =
+    (hasWinDriveOrUnc && !wsHasWinDrive) ||
+    (rawDatasetPath.startsWith('/') && wsHasWinDrive);
+
+  if (!isCrossOsAbsolute) {
+    const contained = resolveContainedPath(workspaceRoot, rawDatasetPath);
+    if (contained) {
+      const rel = path.relative(path.resolve(workspaceRoot), contained);
+      if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) {
+        return rel.split(path.sep).join(path.posix.sep);
+      }
     }
   }
   const normalized = rawDatasetPath.replace(/\\/g, '/');

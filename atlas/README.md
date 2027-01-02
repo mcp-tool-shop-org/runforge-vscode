@@ -1,17 +1,14 @@
 # runforge-vscode: how it works
 
-Mapped at 2027-01-02 from commit 75c5f01 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1707bb0 by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly TypeScript (99 files), Python (50), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
 
-## What changed since 2027-01-02 (760fb11)
+## What changed since 2027-01-02 (75c5f01)
 
-- CI now also runs test/v130-marketplace-upgrade.test.ts.
-- Build and Release now also runs test/v130-marketplace-upgrade.test.ts.
-- package.json is now also read by test/v130-marketplace-upgrade.test.ts.
-- 4 files added and 8 changed content, across 4 parts.
+Nothing structural changed since 2027-01-02; 1 file changed content.
 
 ## What comes in
 

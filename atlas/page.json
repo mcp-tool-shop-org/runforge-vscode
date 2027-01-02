@@ -50,57 +50,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 8,
+      "changed": 1,
       "moved": 0,
-      "parts": 4,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs test/v130-marketplace-upgrade.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "test/v130-marketplace-upgrade.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Build and Release now also runs test/v130-marketplace-upgrade.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "test/v130-marketplace-upgrade.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "package.json is now also read by test/v130-marketplace-upgrade.test.ts.",
-        "subjects": [
-          "package.json",
-          "test/v130-marketplace-upgrade.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 8 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "760fb11ede658db64e4d28aa848e2d765d23e98d",
-      "generatedAt": "2027-01-02T16:17:47.422Z"
+      "commit": "75c5f019c85570d125bdbbd420559898fb035c22",
+      "generatedAt": "2027-01-02T18:39:20.974Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "75c5f019c85570d125bdbbd420559898fb035c22",
+  "commit": "1707bb0fd681e86fa8526e6290714e472d8bd653",
   "defaultBranch": "main",
   "derived": "10 parts, mostly TypeScript (99 files), Python (50), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.",
   "doors": [
@@ -411,7 +387,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T18:39:20.974Z",
+  "generatedAt": "2027-01-02T18:42:21.575Z",
   "limits": [
     "1 write uses a path built at run time and is not named here.",
     "21 writes and 29 reads go to a path their caller passes, not to this repository.",
