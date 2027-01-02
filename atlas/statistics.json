@@ -151,7 +151,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -167,7 +167,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 8,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     }
   ],
@@ -275,8 +275,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 18,
-        "lines": 487,
+        "commits": 19,
+        "lines": 505,
         "path": "atlas/README.md"
       },
       {
@@ -285,18 +285,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 18,
-        "lines": 1935,
+        "commits": 19,
+        "lines": 1989,
         "path": "atlas/page.json"
       },
       {
-        "commits": 18,
-        "lines": 4353,
+        "commits": 19,
+        "lines": 4424,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 18,
-        "lines": 19839,
+        "commits": 19,
+        "lines": 20132,
         "path": "atlas/structure.json"
       },
       {
@@ -370,6 +370,11 @@
         "path": "site/package.json"
       },
       {
+        "commits": 1,
+        "lines": 13,
+        "path": "src/extension.ts"
+      },
+      {
         "commits": 3,
         "lines": 27,
         "path": "src/observability/artifact-inspect-command.ts"
@@ -425,8 +430,8 @@
         "path": "src/runner/gpu-probe.ts"
       },
       {
-        "commits": 3,
-        "lines": 87,
+        "commits": 4,
+        "lines": 372,
         "path": "src/runner/run-manager.ts"
       },
       {
@@ -440,13 +445,13 @@
         "path": "src/workspace/run-folder.ts"
       },
       {
-        "commits": 3,
-        "lines": 483,
+        "commits": 4,
+        "lines": 484,
         "path": "test/coverage-extension-activate.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 1893,
+        "commits": 4,
+        "lines": 1903,
         "path": "test/coverage-extension-commands.test.ts"
       },
       {
@@ -525,8 +530,8 @@
         "path": "test/coverage-runner-run-folder.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 3787,
+        "commits": 5,
+        "lines": 3797,
         "path": "test/coverage-runner-run-manager.test.ts"
       },
       {
@@ -551,6 +556,11 @@
       },
       {
         "commits": 1,
+        "lines": 202,
+        "path": "test/run-lifetime.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 3,
         "path": "tsconfig.json"
       },
@@ -570,9 +580,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T10:21:11.845Z",
+  "generatedAt": "2027-01-02T04:32:16.591Z",
   "generatedFrom": {
-    "commit": "9b016782330a9258741907b83993a21c56392d4c"
+    "commit": "16ab44faffd0801455800ad583f62e33ce93f690"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -586,43 +596,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
@@ -643,16 +653,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T05:13:06-05:00",
-    "inScopeFiles": 261,
+    "headDate": "2027-01-01T05:24:15-05:00",
+    "inScopeFiles": 262,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 47,
+    "qualifyingCommits": 48,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T10:13:06.000Z",
+    "since": "2026-07-05T10:24:15.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -495,7 +495,7 @@
             "supports_feature_importance",
             "write_feature_importance"
           ],
-          "hash": "a8c115444d6b4836dfa90615c9e48ab4dd83c317573d6b551bd7224a8c6ca540",
+          "hash": "beaa388576846153a1cea800d2126db8b64856c8aed533801378cddd38c8a362",
           "path": "python/ml_runner/feature_importance.py"
         },
         {
@@ -658,7 +658,7 @@
               "line": 171
             }
           ],
-          "hash": "cc5edd208d38b58b69c7f78213b900d807dd553695df3bbe17c660c85fdc3b11",
+          "hash": "02608c5cd22a7a24295e033c4c5ea3cbfe52c85e4ab167c0b7556cf4b35cae87",
           "path": "python/ml_runner/inspect.py"
         },
         {
@@ -1139,6 +1139,22 @@
           "testFramework": "pytest"
         },
         {
+          "exports": [
+            "prefix",
+            "test_inspection_uses_clean_names_and_raw_fingerprint",
+            "test_interpretability_omits_label_and_preserves_feature_order",
+            "tiny_csv"
+          ],
+          "hash": "aaa80e822b30fd8c8634d47082ae6a9cfc3160c95a9227fa7d3d230f3b463304",
+          "importsFiles": [
+            "python/ml_runner/feature_importance.py",
+            "python/ml_runner/inspect.py"
+          ],
+          "path": "python/ml_runner/test_csv_headers.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "229045d3dec422fefb99021219c056309e687860fd6db92739235341770aeb23",
           "path": "python/ml_runner/test_determinism_phase32.py",
           "pytestStyle": true,
@@ -1330,7 +1346,7 @@
         "pytest",
         "vitest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -6793,7 +6809,7 @@
         {
           "boundary": "python",
           "depth": 0,
-          "files": 47
+          "files": 48
         },
         {
           "boundary": "src",
@@ -7245,7 +7261,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 47,
+          "files": 48,
           "job": "quality-gates",
           "runner": "pytest",
           "step": "Run Python runner tests"
@@ -8382,8 +8398,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9b016782330a9258741907b83993a21c56392d4c",
-    "tracked": 256
+    "commit": "16ab44faffd0801455800ad583f62e33ce93f690",
+    "tracked": 257
   },
   "landings": [
     {
@@ -8900,6 +8916,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 86,
+  "testFiles": 87,
   "unassigned": []
 }

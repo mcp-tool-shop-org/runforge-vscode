@@ -51,8 +51,8 @@ def parse_csv_header(path: Path) -> Tuple[List[str], int]:
     if len(lines) < 1:
         raise ValueError("CSV file is empty")
 
-    # Parse header
-    header = [h.strip() for h in lines[0].strip().split(",")]
+    # Match load_csv at the file boundary without changing the raw fingerprint.
+    header = [h.strip() for h in lines[0].lstrip("\ufeff").strip().split(",")]
 
     # Count data rows (non-empty lines after header)
     num_rows = 0
