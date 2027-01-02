@@ -33,11 +33,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "9f822098c4414a6da276f13909dd4f2a0b414d5a91f41e55efe265a31a8ad758",
+          "hash": "741040d665961edca19e0ebf6e71fa9ed51f355b51b1b5c4ca106c224354c14e",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "05ced05091ec3fa59c7de6f6fb8683813a9221ceaab5ced5558aa2e27344e70e",
+          "hash": "8b5c1d62fc555260212e07e66a000708b5afda3f9288d39c383b31804f4b98b0",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -317,37 +317,52 @@
           ],
           "failurePaths": [
             {
+              "in": "find_class",
+              "kind": "raise",
+              "line": 177
+            },
+            {
+              "in": "find_class",
+              "kind": "raise",
+              "line": 182
+            },
+            {
+              "in": "find_class",
+              "kind": "raise",
+              "line": 215
+            },
+            {
               "in": "load_artifact",
               "kind": "raise",
-              "line": 82
+              "line": 233
             },
             {
               "in": "load_artifact",
               "kind": "except",
-              "line": 87
+              "line": 238
             },
             {
               "in": "load_artifact",
               "kind": "raise",
-              "line": 88
+              "line": 239
             },
             {
               "in": "validate_is_pipeline",
               "kind": "raise",
-              "line": 106
+              "line": 257
             },
             {
               "in": "validate_is_pipeline",
               "kind": "raise",
-              "line": 112
+              "line": 263
             },
             {
               "in": "inspect_artifact",
               "kind": "except",
-              "line": 191
+              "line": 342
             }
           ],
-          "hash": "cc1ab8483fad806d26f1e340b900654b3828f8448900b1125c56356d55ae34f1",
+          "hash": "6d78d05e39c3a59cf6df1080c65967d0802e5e3f610b3e5d7a78f35368a33c76",
           "path": "python/ml_runner/artifact_inspect.py"
         },
         {
@@ -1108,7 +1123,7 @@
             "model_pkl",
             "simple_pipeline"
           ],
-          "hash": "0e7831fb55f8148dd5b6689c677f397c97c333d6c4ea7cceabb03a048e02cfe6",
+          "hash": "38b5611ae05583c38ae2a4e2ac6b37469dc4e2041e2502721f48fda9c9b6c57c",
           "importsFiles": [
             "python/ml_runner/artifact_inspect.py",
             "python/ml_runner/cli.py"
@@ -1871,7 +1886,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2a311a0a90b692f20eb2577cd9d486b807b87c41b6ee478dd3341f94f43028da",
+          "hash": "901a897e6bb1a9a10d6fece13203f8b10e89f9ec11f060784b1fd64e749c2109",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -1890,7 +1905,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 7,
+      "dynamicReads": 8,
       "dynamicSpawns": 2,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -1910,15 +1925,15 @@
             {
               "in": "runInspectDataset",
               "kind": "catch",
-              "line": 242
+              "line": 253
             },
             {
               "in": "runInspectArtifact",
               "kind": "catch",
-              "line": 327
+              "line": 344
             }
           ],
-          "hash": "79536aef5876e26afbf1ed8bfcbec26e723a36708030945f77c3f1e06b46300a",
+          "hash": "9782ec11403d7575f5569cfb9da620a89e9bf8708218c98583b6e34ff0d22dcb",
           "importNames": [
             {
               "form": "import",
@@ -2041,21 +2056,21 @@
             {
               "calls": [
                 {
-                  "line": 223,
+                  "line": 229,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 229,
+                  "line": 239,
                   "name": "inspectDataset",
                   "target": {
                     "file": "src/observability/inspect-command.ts"
                   }
                 },
                 {
-                  "line": 231,
+                  "line": 242,
                   "name": "formatInspectResult",
                   "target": {
                     "file": "src/observability/inspect-command.ts"
@@ -2070,14 +2085,14 @@
             {
               "calls": [
                 {
-                  "line": 261,
+                  "line": 272,
                   "name": "getLatestRunMetadataSafe",
                   "target": {
                     "file": "src/observability/metadata-command.ts"
                   }
                 },
                 {
-                  "line": 268,
+                  "line": 279,
                   "name": "openMetadataInEditor",
                   "target": {
                     "file": "src/observability/metadata-command.ts"
@@ -2092,28 +2107,28 @@
             {
               "calls": [
                 {
-                  "line": 311,
+                  "line": 328,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 317,
+                  "line": 334,
                   "name": "inspectArtifact",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 319,
+                  "line": 336,
                   "name": "formatArtifactInspectResult",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 322,
+                  "line": 339,
                   "name": "openInspectionInEditor",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2128,14 +2143,14 @@
             {
               "calls": [
                 {
-                  "line": 355,
+                  "line": 372,
                   "name": "getOutputChannel",
                   "target": {
                     "file": "src/runner/run-manager.ts"
                   }
                 },
                 {
-                  "line": 357,
+                  "line": 374,
                   "name": "browseRuns",
                   "target": {
                     "file": "src/observability/browse-runs-command.ts"
@@ -2190,11 +2205,16 @@
           "failurePaths": [
             {
               "in": "inspectArtifact",
+              "kind": "throw",
+              "line": 82
+            },
+            {
+              "in": "inspectArtifact",
               "kind": "catch",
-              "line": 120
+              "line": 126
             }
           ],
-          "hash": "d87abe7743ea6cc0b109e0e580ddb4ee0286f75eead0eb417fe819863b0c0b23",
+          "hash": "8bc0b0df94cec68c1682924a49c93e8eb64b5f5e6e4558605d5c56df1579ddf6",
           "importNames": [
             {
               "form": "import",
@@ -2247,7 +2267,7 @@
                   "via": "surfaceArtifactInspectOrphanBanner"
                 },
                 {
-                  "line": 101,
+                  "line": 107,
                   "name": "pythonSpawnEnv",
                   "target": {
                     "file": "src/runner/python-runner.ts"
@@ -2271,20 +2291,20 @@
             {
               "in": "formatRunItem",
               "kind": "catch",
-              "line": 77
+              "line": 82
             },
             {
               "in": "formatOrphanItem",
               "kind": "catch",
-              "line": 106
+              "line": 111
             },
             {
               "in": "inspectArtifact",
               "kind": "catch",
-              "line": 265
+              "line": 282
             }
           ],
-          "hash": "c7def231cd84e20459b3e3fd575f39a66cd45d83931771404872356d6f3a4787",
+          "hash": "4a3f6572f6b67f1e4b444ac9d247eec41a18e96ba1d23c734fa45a94bab115d6",
           "importNames": [
             {
               "form": "import",
@@ -2319,7 +2339,7 @@
             {
               "calls": [
                 {
-                  "line": 186,
+                  "line": 191,
                   "name": "safeReadRunJson",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2328,7 +2348,7 @@
                 },
                 {
                   "branch": "!result.ok",
-                  "line": 189,
+                  "line": 194,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2336,7 +2356,7 @@
                   "via": "openRunSummary"
                 },
                 {
-                  "line": 197,
+                  "line": 202,
                   "name": "renderRunSummary",
                   "target": {
                     "file": "src/observability/render/run-summary.ts"
@@ -2344,7 +2364,7 @@
                   "via": "openRunSummary"
                 },
                 {
-                  "line": 199,
+                  "line": 204,
                   "name": "openMarkdownSummary",
                   "target": {
                     "file": "src/observability/open-summary.ts"
@@ -2352,7 +2372,7 @@
                   "via": "openRunSummary"
                 },
                 {
-                  "line": 210,
+                  "line": 215,
                   "name": "safeReadRunJson",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2361,7 +2381,7 @@
                 },
                 {
                   "branch": "!result.ok",
-                  "line": 213,
+                  "line": 218,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2369,7 +2389,7 @@
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 221,
+                  "line": 226,
                   "name": "renderDiagnosticsSummary",
                   "target": {
                     "file": "src/observability/render/diagnostics-summary.ts"
@@ -2377,19 +2397,19 @@
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 224,
+                  "line": 229,
                   "name": "show",
                   "target": null,
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 225,
+                  "line": 230,
                   "name": "appendLine",
                   "target": null,
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 229,
+                  "line": 234,
                   "name": "openMarkdownSummary",
                   "target": {
                     "file": "src/observability/open-summary.ts"
@@ -2398,6 +2418,14 @@
                 },
                 {
                   "line": 252,
+                  "name": "resolveRunArtifactPath",
+                  "target": {
+                    "file": "src/observability/fs-safe.ts"
+                  },
+                  "via": "inspectArtifact"
+                },
+                {
+                  "line": 269,
                   "name": "inspectArtifact",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2405,7 +2433,7 @@
                   "via": "inspectArtifact"
                 },
                 {
-                  "line": 259,
+                  "line": 276,
                   "name": "formatArtifactInspectResult",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2413,7 +2441,7 @@
                   "via": "inspectArtifact"
                 },
                 {
-                  "line": 260,
+                  "line": 277,
                   "name": "openInspectionInEditor",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2429,7 +2457,7 @@
             {
               "calls": [
                 {
-                  "line": 186,
+                  "line": 191,
                   "name": "safeReadRunJson",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2437,21 +2465,21 @@
                 },
                 {
                   "branch": "!result.ok",
-                  "line": 189,
+                  "line": 194,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
                   }
                 },
                 {
-                  "line": 197,
+                  "line": 202,
                   "name": "renderRunSummary",
                   "target": {
                     "file": "src/observability/render/run-summary.ts"
                   }
                 },
                 {
-                  "line": 199,
+                  "line": 204,
                   "name": "openMarkdownSummary",
                   "target": {
                     "file": "src/observability/open-summary.ts"
@@ -2466,7 +2494,7 @@
             {
               "calls": [
                 {
-                  "line": 210,
+                  "line": 215,
                   "name": "safeReadRunJson",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2474,31 +2502,31 @@
                 },
                 {
                   "branch": "!result.ok",
-                  "line": 213,
+                  "line": 218,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
                   }
                 },
                 {
-                  "line": 221,
+                  "line": 226,
                   "name": "renderDiagnosticsSummary",
                   "target": {
                     "file": "src/observability/render/diagnostics-summary.ts"
                   }
                 },
                 {
-                  "line": 224,
+                  "line": 229,
                   "name": "show",
                   "target": null
                 },
                 {
-                  "line": 225,
+                  "line": 230,
                   "name": "appendLine",
                   "target": null
                 },
                 {
-                  "line": 229,
+                  "line": 234,
                   "name": "openMarkdownSummary",
                   "target": {
                     "file": "src/observability/open-summary.ts"
@@ -2514,20 +2542,27 @@
               "calls": [
                 {
                   "line": 252,
+                  "name": "resolveRunArtifactPath",
+                  "target": {
+                    "file": "src/observability/fs-safe.ts"
+                  }
+                },
+                {
+                  "line": 269,
                   "name": "inspectArtifact",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 259,
+                  "line": 276,
                   "name": "formatArtifactInspectResult",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
                   }
                 },
                 {
-                  "line": 260,
+                  "line": 277,
                   "name": "openInspectionInEditor",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2542,7 +2577,7 @@
             {
               "calls": [
                 {
-                  "line": 285,
+                  "line": 302,
                   "name": "appendLine",
                   "target": null
                 }
@@ -2555,19 +2590,26 @@
             {
               "calls": [
                 {
-                  "line": 310,
+                  "line": 327,
                   "name": "humanizeOrphanRecovery",
                   "target": {
                     "file": "src/observability/orphan-markers.ts"
                   }
                 },
                 {
-                  "line": 352,
+                  "line": 358,
+                  "name": "resolveContainedPath",
+                  "target": {
+                    "file": "src/observability/fs-safe.ts"
+                  }
+                },
+                {
+                  "line": 375,
                   "name": "show",
                   "target": null
                 },
                 {
-                  "line": 353,
+                  "line": 376,
                   "name": "appendLine",
                   "target": null
                 }
@@ -2580,28 +2622,28 @@
             {
               "calls": [
                 {
-                  "line": 387,
+                  "line": 410,
                   "name": "safeReadIndex",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
                   }
                 },
                 {
-                  "line": 388,
+                  "line": 411,
                   "name": "listOrphanedRuns",
                   "target": {
                     "file": "src/observability/orphan-markers.ts"
                   }
                 },
                 {
-                  "line": 285,
+                  "line": 302,
                   "name": "appendLine",
                   "target": null,
                   "via": "logOrphanSkips"
                 },
                 {
                   "branch": "items.length === 0",
-                  "line": 409,
+                  "line": 432,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2609,7 +2651,7 @@
                 },
                 {
                   "branch": "selectedRun.runKind === 'orphan'",
-                  "line": 310,
+                  "line": 327,
                   "name": "humanizeOrphanRecovery",
                   "target": {
                     "file": "src/observability/orphan-markers.ts"
@@ -2618,20 +2660,29 @@
                 },
                 {
                   "branch": "selectedRun.runKind === 'orphan'",
-                  "line": 352,
+                  "line": 358,
+                  "name": "resolveContainedPath",
+                  "target": {
+                    "file": "src/observability/fs-safe.ts"
+                  },
+                  "via": "handleOrphanPick"
+                },
+                {
+                  "branch": "selectedRun.runKind === 'orphan'",
+                  "line": 375,
                   "name": "show",
                   "target": null,
                   "via": "handleOrphanPick"
                 },
                 {
                   "branch": "selectedRun.runKind === 'orphan'",
-                  "line": 353,
+                  "line": 376,
                   "name": "appendLine",
                   "target": null,
                   "via": "handleOrphanPick"
                 },
                 {
-                  "line": 186,
+                  "line": 191,
                   "name": "safeReadRunJson",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2640,7 +2691,7 @@
                 },
                 {
                   "branch": "!result.ok",
-                  "line": 189,
+                  "line": 194,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2648,7 +2699,7 @@
                   "via": "openRunSummary"
                 },
                 {
-                  "line": 197,
+                  "line": 202,
                   "name": "renderRunSummary",
                   "target": {
                     "file": "src/observability/render/run-summary.ts"
@@ -2656,7 +2707,7 @@
                   "via": "openRunSummary"
                 },
                 {
-                  "line": 199,
+                  "line": 204,
                   "name": "openMarkdownSummary",
                   "target": {
                     "file": "src/observability/open-summary.ts"
@@ -2664,7 +2715,7 @@
                   "via": "openRunSummary"
                 },
                 {
-                  "line": 210,
+                  "line": 215,
                   "name": "safeReadRunJson",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2673,7 +2724,7 @@
                 },
                 {
                   "branch": "!result.ok",
-                  "line": 213,
+                  "line": 218,
                   "name": "getActionableMessage",
                   "target": {
                     "file": "src/observability/fs-safe.ts"
@@ -2681,7 +2732,7 @@
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 221,
+                  "line": 226,
                   "name": "renderDiagnosticsSummary",
                   "target": {
                     "file": "src/observability/render/diagnostics-summary.ts"
@@ -2689,19 +2740,19 @@
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 224,
+                  "line": 229,
                   "name": "show",
                   "target": null,
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 225,
+                  "line": 230,
                   "name": "appendLine",
                   "target": null,
                   "via": "viewDiagnostics"
                 },
                 {
-                  "line": 229,
+                  "line": 234,
                   "name": "openMarkdownSummary",
                   "target": {
                     "file": "src/observability/open-summary.ts"
@@ -2710,6 +2761,14 @@
                 },
                 {
                   "line": 252,
+                  "name": "resolveRunArtifactPath",
+                  "target": {
+                    "file": "src/observability/fs-safe.ts"
+                  },
+                  "via": "inspectArtifact"
+                },
+                {
+                  "line": 269,
                   "name": "inspectArtifact",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2717,7 +2776,7 @@
                   "via": "inspectArtifact"
                 },
                 {
-                  "line": 259,
+                  "line": 276,
                   "name": "formatArtifactInspectResult",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2725,7 +2784,7 @@
                   "via": "inspectArtifact"
                 },
                 {
-                  "line": 260,
+                  "line": 277,
                   "name": "openInspectionInEditor",
                   "target": {
                     "file": "src/observability/artifact-inspect-command.ts"
@@ -2791,15 +2850,15 @@
             {
               "in": "readJsonSafe",
               "kind": "catch",
-              "line": 41
+              "line": 50
             },
             {
               "in": "buildMarkdown",
               "kind": "catch",
-              "line": 243
+              "line": 252
             }
           ],
-          "hash": "772b448dcfce93417ba7376ddcc9e5651c610cda6d0884ba396dfad9f4f6c98f",
+          "hash": "a6c286a2c4095fdf6036033ec4774d4dafa55d64f15aa4278b25f267af9127b0",
           "importNames": [
             {
               "form": "import",
@@ -2876,6 +2935,8 @@
             "getLatestRunDir",
             "readJsonFile",
             "readJsonFileSync",
+            "resolveContainedPath",
+            "resolveRunArtifactPath",
             "safeReadIndex",
             "safeReadRunJson"
           ],
@@ -2911,7 +2972,7 @@
               "line": 233
             }
           ],
-          "hash": "99f8652fca4f4996dbfb49ad3d3e8c266c2143947ff32d99ae3f4e6395c90d40",
+          "hash": "cdc12b829ecb148dc7e6a9b139037dbc96238f08917c7567a96cda7cac1b7323",
           "importsFiles": [
             "src/types.ts"
           ],
@@ -2928,19 +2989,27 @@
             {
               "in": "inspectDataset",
               "kind": "catch",
-              "line": 58
+              "line": 61
             }
           ],
-          "hash": "97a9b916d0dbeedded76dd734542153be81a06c3e86a26b802c1b972dcac067b",
+          "hash": "709d2c45f3ac3ea991e1f80a1f62c7bb1f50403429d0f75d885178e5ad3bb252",
           "importsFiles": [
-            "src/runner/python-runner.ts"
+            "src/runner/python-runner.ts",
+            "src/runner/runner-module.ts"
           ],
           "path": "src/observability/inspect-command.ts",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 39,
+                  "line": 33,
+                  "name": "resolveRunnerModule",
+                  "target": {
+                    "file": "src/runner/runner-module.ts"
+                  }
+                },
+                {
+                  "line": 42,
                   "name": "pythonSpawnEnv",
                   "target": {
                     "file": "src/runner/python-runner.ts"
@@ -3259,20 +3328,20 @@
             {
               "in": "recoverIndexForWorkspace",
               "kind": "catch",
-              "line": 247
+              "line": 249
             },
             {
               "in": "recoverIndex",
               "kind": "catch",
-              "line": 414
+              "line": 416
             },
             {
               "in": "recoverIndex",
               "kind": "catch",
-              "line": 439
+              "line": 441
             }
           ],
-          "hash": "8c26edd897392dfc1008e9269ef64edc45572eed60f9c9a37672e55525ada8d1",
+          "hash": "3135e651d4991defcf6144ac0eab1cab01c803693dbf3718e5cd3e64a209e66c",
           "importNames": [
             {
               "form": "import",
@@ -3456,8 +3525,13 @@
             "pythonSpawnEnv",
             "spawnRunner"
           ],
-          "hash": "347ecf664d615f3bd43a2eb49bb553f9965d8aa034716a3fa06292971143f80e",
+          "hash": "a1137e58762f7559d1d73137d5a27f5c7427023ebce28b0a2a8dc10aa36bf3a3",
+          "importOrder": [
+            "src/types.ts",
+            "src/runner/runner-module.ts"
+          ],
           "importsFiles": [
+            "src/runner/runner-module.ts",
             "src/types.ts"
           ],
           "path": "src/runner/python-runner.ts"
@@ -3481,55 +3555,55 @@
             {
               "in": "fileExists",
               "kind": "catch",
-              "line": 299
+              "line": 300
             },
             {
               "in": "executeRun",
               "kind": "catch",
-              "line": 492
+              "line": 493
             },
             {
               "in": "executeRun",
               "kind": "catch",
-              "line": 752
+              "line": 757
             },
             {
               "in": "executeRun",
               "kind": "catch",
-              "line": 812
+              "line": 817
             },
             {
               "in": "armEscalation",
               "kind": "catch",
-              "line": 848
+              "line": 853
             },
             {
               "in": "cancelActiveRun",
               "kind": "catch",
-              "line": 885
+              "line": 890
             },
             {
               "in": "killActiveRun",
               "kind": "catch",
-              "line": 923
+              "line": 928
             },
             {
               "in": "handleRunComplete",
               "kind": "catch",
-              "line": 1011
+              "line": 1016
             },
             {
               "in": "handleRunComplete",
               "kind": "catch",
-              "line": 1023
+              "line": 1028
             },
             {
               "in": "handleRunComplete",
               "kind": "catch",
-              "line": 1032
+              "line": 1037
             }
           ],
-          "hash": "f73aafeae42a811dc083dfb3cd39bce6146c1b54a62d596b90c643485b4f9462",
+          "hash": "4c4f0c4cffa96f937a5b3cef2e4b2961a174517f2f98772de92178e5caa2b5d6",
           "importNames": [
             {
               "form": "import",
@@ -3551,6 +3625,7 @@
             "src/presets/registry.ts",
             "src/runner/gpu-probe.ts",
             "src/runner/python-runner.ts",
+            "src/runner/runner-module.ts",
             "src/status-bar.ts",
             "src/types.ts",
             "src/utils/format.ts",
@@ -3568,7 +3643,7 @@
             {
               "calls": [
                 {
-                  "line": 267,
+                  "line": 268,
                   "name": "readCancelledMarker",
                   "target": {
                     "file": "src/observability/cancelled-marker-reader.ts"
@@ -3583,70 +3658,70 @@
             {
               "calls": [
                 {
-                  "line": 460,
+                  "line": 461,
                   "name": "checkPython",
                   "target": {
                     "file": "src/runner/python-runner.ts"
                   }
                 },
                 {
-                  "line": 491,
+                  "line": 492,
                   "name": "detectGpu",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 507,
+                  "line": 508,
                   "name": "selectDevice",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 512,
+                  "line": 513,
                   "name": "getPreset",
                   "target": {
                     "file": "src/presets/registry.ts"
                   }
                 },
                 {
-                  "line": 520,
+                  "line": 521,
                   "name": "getCpuFallbackMessage",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 524,
+                  "line": 525,
                   "name": "formatBytes",
                   "target": {
                     "file": "src/runner/gpu-probe.ts"
                   }
                 },
                 {
-                  "line": 532,
+                  "line": 533,
                   "name": "generateRunId",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 533,
+                  "line": 534,
                   "name": "createRunFolder",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 534,
+                  "line": 535,
                   "name": "createTimestamp",
                   "target": {
                     "file": "src/workspace/index-manager.ts"
                   }
                 },
                 {
-                  "line": 564,
+                  "line": 565,
                   "name": "writeRequest",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
@@ -3654,26 +3729,33 @@
                 },
                 {
                   "branch": "cancellationToken?.isCancellationRequested || isRunning()",
-                  "line": 568,
+                  "line": 569,
                   "name": "writeResult",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 733,
+                  "line": 734,
+                  "name": "resolveRunnerModule",
+                  "target": {
+                    "file": "src/runner/runner-module.ts"
+                  }
+                },
+                {
+                  "line": 738,
                   "name": "spawnRunner",
                   "target": {
                     "file": "src/runner/python-runner.ts"
                   }
                 },
                 {
-                  "line": 747,
+                  "line": 752,
                   "name": "onCancellationRequested",
                   "target": null
                 },
                 {
-                  "line": 267,
+                  "line": 268,
                   "name": "readCancelledMarker",
                   "target": {
                     "file": "src/observability/cancelled-marker-reader.ts"
@@ -3681,7 +3763,7 @@
                   "via": "detectCancelTerminalState"
                 },
                 {
-                  "line": 1022,
+                  "line": 1027,
                   "name": "writeResult",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
@@ -3689,7 +3771,7 @@
                   "via": "handleRunComplete"
                 },
                 {
-                  "line": 1031,
+                  "line": 1036,
                   "name": "readMetrics",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
@@ -3697,7 +3779,7 @@
                   "via": "handleRunComplete"
                 },
                 {
-                  "line": 1041,
+                  "line": 1046,
                   "name": "formatDuration",
                   "target": {
                     "file": "src/utils/format.ts"
@@ -3713,13 +3795,13 @@
             {
               "calls": [
                 {
-                  "line": 875,
+                  "line": 880,
                   "name": "appendLine",
                   "target": null,
                   "via": "cancelActiveRun"
                 },
                 {
-                  "line": 847,
+                  "line": 852,
                   "name": "kill",
                   "target": null,
                   "via": "armEscalation"
@@ -3733,12 +3815,12 @@
             {
               "calls": [
                 {
-                  "line": 846,
+                  "line": 851,
                   "name": "appendLine",
                   "target": null
                 },
                 {
-                  "line": 847,
+                  "line": 852,
                   "name": "kill",
                   "target": null
                 }
@@ -3751,12 +3833,12 @@
             {
               "calls": [
                 {
-                  "line": 875,
+                  "line": 880,
                   "name": "appendLine",
                   "target": null
                 },
                 {
-                  "line": 847,
+                  "line": 852,
                   "name": "kill",
                   "target": null,
                   "via": "armEscalation"
@@ -3770,13 +3852,13 @@
             {
               "calls": [
                 {
-                  "line": 846,
+                  "line": 851,
                   "name": "appendLine",
                   "target": null,
                   "via": "armEscalation"
                 },
                 {
-                  "line": 847,
+                  "line": 852,
                   "name": "kill",
                   "target": null,
                   "via": "armEscalation"
@@ -3790,12 +3872,12 @@
             {
               "calls": [
                 {
-                  "line": 938,
+                  "line": 943,
                   "name": "appendLine",
                   "target": null
                 },
                 {
-                  "line": 847,
+                  "line": 852,
                   "name": "kill",
                   "target": null,
                   "via": "armEscalation"
@@ -3809,21 +3891,21 @@
             {
               "calls": [
                 {
-                  "line": 1022,
+                  "line": 1027,
                   "name": "writeResult",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 1031,
+                  "line": 1036,
                   "name": "readMetrics",
                   "target": {
                     "file": "src/workspace/run-folder.ts"
                   }
                 },
                 {
-                  "line": 1041,
+                  "line": 1046,
                   "name": "formatDuration",
                   "target": {
                     "file": "src/utils/format.ts"
@@ -3836,6 +3918,20 @@
               "name": "handleRunComplete"
             }
           ]
+        },
+        {
+          "exports": [
+            "resolveRunnerModule"
+          ],
+          "failurePaths": [
+            {
+              "in": "resolveRunnerModule",
+              "kind": "throw",
+              "line": 17
+            }
+          ],
+          "hash": "1b4f811b2a3da264105ee4375f23d45f677dd3f28d96c6a093bbea7077e26cf2",
+          "path": "src/runner/runner-module.ts"
         },
         {
           "hash": "40af2699524a039c98ab410b562cd62d93bb694b807fa7e87cb9afc10784ea41",
@@ -4030,7 +4126,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 53,
+      "testedBy": 54,
       "unresolvedSites": 0
     },
     {
@@ -4505,7 +4601,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "1dda35f0031a4ddeb9a913cdbb10c30cc7afae15bf6dab0d63275b2b927d1ba0",
+          "hash": "5b8ff3d7ae13826202887747b733ccfa90c85b1b10ce9092ff979d69aec75c88",
           "importNames": [
             {
               "form": "import",
@@ -4538,6 +4634,7 @@
           "importsFiles": [
             "src/observability/artifact-inspect-command.ts",
             "src/observability/export-markdown-command.ts",
+            "src/observability/fs-safe.ts",
             "src/observability/recover-index-command.ts"
           ],
           "packages": [
@@ -6514,6 +6611,51 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "5087325fd0d2bee6a76e605010a3fdc9c4e17b7a260477c42c6fc22a2bb7b907",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/runner/runner-module.ts",
+            "src/observability/inspect-command.ts"
+          ],
+          "importsFiles": [
+            "src/observability/inspect-command.ts",
+            "src/runner/runner-module.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/wave-g20-runner-module.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "9d347d100ba768dc716035271f0d8acb493c734ae84c671a943a9f84a2fe084d",
           "importNames": [
             {
@@ -6834,12 +6976,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 57
+          "files": 58
         }
       ],
       "readers": [],
@@ -7260,12 +7402,19 @@
         {
           "job": "quality-gates",
           "matched": true,
+          "path": "test/wave-g20-runner-module.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "quality-gates",
+          "matched": true,
           "path": "test/workspace-trust-guard.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 59,
+      "runsCount": 60,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -7288,7 +7437,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 55,
+          "files": 56,
           "job": "quality-gates",
           "runner": "vitest",
           "step": "Run tests",
@@ -7299,7 +7448,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 55,
+          "files": 56,
           "job": "quality-gates",
           "junit": true,
           "runner": "vitest",
@@ -7796,12 +7945,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 55
+          "files": 56
         },
         {
           "boundary": "python",
@@ -8209,12 +8358,19 @@
         {
           "job": "build",
           "matched": true,
+          "path": "test/wave-g20-runner-module.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "build",
+          "matched": true,
           "path": "test/workspace-trust-guard.test.ts",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 57,
+      "runsCount": 58,
       "secrets": [
         "GITHUB_TOKEN",
         "VSCE_PAT"
@@ -8233,7 +8389,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 55,
+          "files": 56,
           "job": "build",
           "runner": "vitest",
           "step": "Run tests",
@@ -8361,7 +8517,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "python",
@@ -8418,8 +8574,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "61690ccab697844e9a10f091e2f753db8d20894e",
-    "tracked": 259
+    "commit": "082d5f1ff5989f8675b391136e4fc6cae88d78a4",
+    "tracked": 261
   },
   "landings": [
     {
@@ -8936,6 +9092,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 89,
+  "testFiles": 90,
   "unassigned": []
 }

@@ -8,6 +8,7 @@
 import * as path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pythonSpawnEnv } from '../runner/python-runner.js';
+import { resolveRunnerModule } from '../runner/runner-module.js';
 
 export interface InspectResult {
   dataset_path: string;
@@ -26,11 +27,13 @@ export async function inspectDataset(
   pythonPath: string,
   runnerPath: string,
   datasetPath: string,
-  labelColumn: string = 'label'
+  labelColumn: string = 'label',
+  moduleName?: string
 ): Promise<InspectResult> {
+  const runnerModule = resolveRunnerModule(moduleName, 'ml_runner');
   return new Promise((resolve, reject) => {
     const proc = spawn(pythonPath, [
-      '-m', 'ml_runner',
+      '-m', runnerModule,
       'inspect',
       '--dataset', datasetPath,
       '--label', labelColumn,
