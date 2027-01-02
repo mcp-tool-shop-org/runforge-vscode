@@ -78,6 +78,12 @@ export async function inspectArtifact(
   basePath?: string,
   options?: { surfaceOrphanBanner?: boolean }
 ): Promise<ArtifactInspectResult> {
+  if (vscode.workspace.isTrusted === false) {
+    throw new Error(
+      'WORKSPACE_NOT_TRUSTED: Trust this workspace before running Python artifact inspection.'
+    );
+  }
+
   // FT-BRIDGE-004a: surface the orphan banner BEFORE shelling out to Python.
   // Only when we have a workspace root (basePath) — without it we have no
   // anchor for the orphan scan. Caller can opt out via the options flag.

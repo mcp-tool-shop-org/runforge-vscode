@@ -8,10 +8,19 @@
 import * as vscode from 'vscode';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { getLatestRunMetadataSafe, surfaceOrphanBannerIfAny } from './metadata-command.js';
-import { getLatestRunDir } from './fs-safe.js';
+import {
+  getLatestRunEntry,
+  getLatestRunMetadataSafe,
+  surfaceOrphanBannerIfAny,
+} from './metadata-command.js';
+import { getLatestRunDir, resolveContainedPath } from './fs-safe.js';
 import { escapeTableCell } from './render/escape.js';
-import { ARTIFACT_FILENAMES, type MetricsV1, type RunMetadata } from '../types.js';
+import {
+  ARTIFACT_FILENAMES,
+  WORKSPACE_PATHS,
+  type MetricsV1,
+  type RunMetadata,
+} from '../types.js';
 
 /**
  * One entry in the interpretability.index.v1.json artifacts array.
@@ -289,8 +298,26 @@ export async function exportLatestRunAsMarkdown(): Promise<void> {
 
   const metadata = metaResult.value;
 
-  // Find the run directory
-  const runDir = getLatestRunDir(workspaceRoot);
+  // Prefer the directory recorded by the latest indexed entry (contained inside
+  // `<workspaceRoot>/.ml/runs`) so exported metrics/artifacts always match the
+  // indexed run's metadata instead of drifting to whichever directory has the
+  // newest mtime.
+  let runDir: string | null = null;
+  const runsRoot = path.join(workspaceRoot, WORKSPACE_PATHS.RUNS_DIR);
+  const latestEntry = await getLatestRunEntry(workspaceRoot);
+  if (latestEntry?.run_dir) {
+    const candidate = resolveContainedPath(workspaceRoot, latestEntry.run_dir);
+    if (
+      candidate &&
+      resolveContainedPath(runsRoot, candidate) !== null &&
+      fs.existsSync(candidate)
+    ) {
+      runDir = candidate;
+    }
+  }
+  if (!runDir) {
+    runDir = getLatestRunDir(workspaceRoot);
+  }
   if (!runDir) {
     vscode.window.showErrorMessage('Could not locate run directory.');
     return;

@@ -64,9 +64,160 @@ class NotAPipelineError(ArtifactLoadError):
     pass
 
 
+_ALLOWED_BUILTINS = frozenset({
+    "bool",
+    "bytearray",
+    "bytes",
+    "complex",
+    "dict",
+    "float",
+    "frozenset",
+    "int",
+    "list",
+    "object",
+    "range",
+    "set",
+    "slice",
+    "str",
+    "tuple",
+})
+
+_ALLOWED_NUMPY_TOP = frozenset({
+    "bool_",
+    "bytes_",
+    "complex64",
+    "complex128",
+    "dtype",
+    "float16",
+    "float32",
+    "float64",
+    "int8",
+    "int16",
+    "int32",
+    "int64",
+    "matrix",
+    "ndarray",
+    "object_",
+    "str_",
+    "uint8",
+    "uint16",
+    "uint32",
+    "uint64",
+    "void",
+})
+
+_ALLOWED_NUMPY_MULTIARRAY = frozenset({
+    "_reconstruct",
+    "dtype",
+    "ndarray",
+    "scalar",
+})
+
+_ALLOWED_NUMPY_NUMERIC = frozenset({
+    "_frombuffer",
+})
+
+_ALLOWED_NUMPY_RANDOM = frozenset({
+    "MT19937",
+    "PCG64",
+    "PCG64DXSM",
+    "Philox",
+    "RandomState",
+    "SFC64",
+    "__bit_generator_ctor",
+    "__generator_ctor",
+    "__randomstate_ctor",
+})
+
+_ALLOWED_COLLECTIONS = frozenset({
+    "OrderedDict",
+    "defaultdict",
+    "deque",
+})
+
+_ALLOWED_SCIPY_SPARSE = frozenset({
+    "bsr_array",
+    "bsr_matrix",
+    "coo_array",
+    "coo_matrix",
+    "csc_array",
+    "csc_matrix",
+    "csr_array",
+    "csr_matrix",
+    "dia_array",
+    "dia_matrix",
+    "dok_array",
+    "dok_matrix",
+    "lil_array",
+    "lil_matrix",
+})
+
+_BLOCKED_ATTR_NAMES = frozenset({
+    "eval",
+    "exec",
+    "compile",
+    "getattr",
+    "import_module",
+    "open",
+    "popen",
+    "setattr",
+    "system",
+})
+
+
+class RestrictedPipelineUnpickler(pickle.Unpickler):
+    """Restricted unpickler that only resolves safe sklearn/numpy data types.
+
+    Refuses arbitrary Python callables (e.g. os.system, subprocess.Popen,
+    builtins.eval/exec/__import__) before any object reduction runs.
+    """
+
+    def find_class(self, module: str, name: str) -> Any:
+        if not isinstance(module, str) or not isinstance(name, str):
+            raise pickle.UnpicklingError(f"Disallowed pickle global: {module!r}.{name!r}")
+
+        if module == "builtins":
+            if name in _ALLOWED_BUILTINS:
+                return super().find_class(module, name)
+            raise pickle.UnpicklingError(f"Disallowed pickle global: {module}.{name}")
+
+        if module in {"copyreg", "copy_reg"} and name == "_reconstructor":
+            return super().find_class(module, name)
+
+        if module in {"_codecs", "codecs"} and name == "encode":
+            return super().find_class(module, name)
+
+        if module == "collections" and name in _ALLOWED_COLLECTIONS:
+            return super().find_class(module, name)
+
+        if module == "numpy" and name in _ALLOWED_NUMPY_TOP:
+            return super().find_class(module, name)
+
+        if module in {"numpy._core.multiarray", "numpy.core.multiarray"} and name in _ALLOWED_NUMPY_MULTIARRAY:
+            return super().find_class(module, name)
+
+        if module in {"numpy._core.numeric", "numpy.core.numeric"} and name in _ALLOWED_NUMPY_NUMERIC:
+            return super().find_class(module, name)
+
+        if module.startswith("numpy.random.") and name in _ALLOWED_NUMPY_RANDOM:
+            return super().find_class(module, name)
+
+        if module.startswith("scipy.sparse.") and name in _ALLOWED_SCIPY_SPARSE:
+            return super().find_class(module, name)
+
+        if (
+            module.startswith("sklearn.")
+            and not name.startswith("__")
+            and name not in _BLOCKED_ATTR_NAMES
+        ):
+            return super().find_class(module, name)
+
+        raise pickle.UnpicklingError(f"Disallowed pickle global: {module}.{name}")
+
+
 def load_artifact(artifact_path: Path) -> Any:
     """
-    Load a model artifact from disk (read-only).
+    Load a model artifact from disk (read-only) using RestrictedPipelineUnpickler.
 
     Args:
         artifact_path: Path to the model.pkl file
@@ -75,7 +226,7 @@ def load_artifact(artifact_path: Path) -> Any:
         The loaded Python object (expected to be an sklearn Pipeline)
 
     Raises:
-        ArtifactLoadError: If file cannot be read
+        ArtifactLoadError: If file cannot be read or contains disallowed pickle globals
         FileNotFoundError: If file does not exist
     """
     if not artifact_path.exists():
@@ -83,7 +234,7 @@ def load_artifact(artifact_path: Path) -> Any:
 
     try:
         with open(artifact_path, "rb") as f:
-            return pickle.load(f)
+            return RestrictedPipelineUnpickler(f).load()
     except Exception as e:
         raise ArtifactLoadError(f"Failed to load artifact: {e}") from e
 
