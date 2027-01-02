@@ -846,7 +846,7 @@ def run_training(
         # Phase 2.2.1: Build run metadata. (run_id was generated earlier so the
         # run_start event could carry it — see top of run_training.)
         # Phase 3.2: Get hyperparameter provenance for metadata
-        hyperparam_provenance = get_param_provenance(resolved) if resolved.hyperparameters else None
+        hyperparam_provenance = get_param_provenance(resolved, typed_values=typed_hyperparams)
 
         metadata = create_run_metadata(
             run_id=run_id,

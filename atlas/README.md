@@ -1,14 +1,14 @@
 # runforge-vscode: how it works
 
-Mapped at 2027-01-02 from commit 16ab44f by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 4ed4040 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly TypeScript (92 files), Python (48), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
+10 parts, mostly TypeScript (92 files), Python (49), JavaScript (4), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the runforge extension.
 
-## What changed since 2027-01-01 (9b01678)
+## What changed since 2027-01-02 (16ab44f)
 
-Nothing structural changed since 2027-01-01; 1 file added and 2 changed content.
+Nothing structural changed since 2027-01-02; 1 file added and 2 changed content.
 
 ## What comes in
 
